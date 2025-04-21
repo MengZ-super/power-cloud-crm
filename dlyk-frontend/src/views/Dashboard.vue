@@ -13,11 +13,13 @@ import {useRouter} from "vue-router";
 
 const isCollapse = ref<boolean>(false);
 const isRouterAlive = ref<boolean>(true)
-const user = ref<User>({
+
+// Partial<User> 表示 User 接口的所有属性都是可选的。
+const user = ref<Partial<User>>({
   name: '',
   loginAct: '',
   loginPwd: '',
-  menuPermissionList: []
+  menuPermissionList: [],
 })
 
 /**
@@ -42,6 +44,16 @@ const logout = async () => {
   useTokenStore().removeToken()
   await router.push('/')
 }
+/**
+ * 组件通信 提供者
+ * reload函数用于刷新路由页面
+ */
+provide('reload', () => {
+  isRouterAlive.value = false
+  nextTick(function () {
+    isRouterAlive.value = true
+  })
+})
 </script>
 
 <template>
@@ -86,7 +98,7 @@ const logout = async () => {
           </el-icon>
           <el-dropdown class="dash-dropdown">
           <span class="el-dropdown-link">
-          {{ user.name || '未登录'}}
+          {{ user.name || '未登录' }}
           <el-icon class="el-icon--right">
             <arrow-down/>
           </el-icon>
@@ -104,7 +116,8 @@ const logout = async () => {
 
       <el-main class="content">
         <div class="content-wrapper">
-          <router-view></router-view>
+          <!--页面刷新-->
+          <router-view v-if="isRouterAlive"></router-view>
         </div>
       </el-main>
 

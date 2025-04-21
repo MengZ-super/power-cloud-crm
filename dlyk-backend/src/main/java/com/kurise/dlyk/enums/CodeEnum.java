@@ -22,19 +22,22 @@ public enum CodeEnum {
 
     PAGE_IS_EMPTY(1001, "分页参数为空"),
 
+    PARAMS_IS_EMPTY(1002, "参数为空"),
+
     USER_LOGOUT(200, "注销登录"),
 
-    DATA_ACCESS_EXCEPTION(500,"数据库操作失败"),
+    ACCOUNT_IS_ENABLE_NOT_DELETE(1003, "账号已启用，不能删除"),
+    DATA_ACCESS_EXCEPTION(500, "数据库操作失败"),
 
     ACCESS_DENIED(500, "权限不足"),
 
 
     ;
 
-    //结果码
+    // 结果码
     private int code;
 
-    //结果信息
+    // 结果信息
     @NonNull
     private String msg;
 

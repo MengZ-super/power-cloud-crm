@@ -6,6 +6,7 @@ import java.util.Collection;
 import java.util.Date;
 import java.util.List;
 
+import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.core.toolkit.ArrayUtils;
 import com.baomidou.mybatisplus.core.toolkit.ObjectUtils;
@@ -77,21 +78,25 @@ public class TUser implements UserDetails, Serializable {
     /**
      * 创建时间
      */
+    @TableField(fill = FieldFill.INSERT)
     private Date createTime;
 
     /**
      * 创建人
      */
+    @TableField(fill = FieldFill.INSERT)
     private Integer createBy;
 
     /**
      * 编辑时间
      */
+    @TableField(fill = FieldFill.INSERT_UPDATE)
     private Date editTime;
 
     /**
      * 编辑人
      */
+    @TableField(fill = FieldFill.INSERT_UPDATE)
     private Integer editBy;
 
     /**
@@ -110,6 +115,12 @@ public class TUser implements UserDetails, Serializable {
      */
     @TableField(exist = false)
     private List<String> permissionList;
+
+    @TableField(exist = false)
+    private String createUser;
+
+    @TableField(exist = false)
+    private String editUser;
 
     private static final long serialVersionUID = 1L;
 

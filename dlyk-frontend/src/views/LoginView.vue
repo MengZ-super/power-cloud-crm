@@ -5,6 +5,7 @@
         <img src="@/assets/LoginBox.svg" alt="登录背景图"/>
       </el-aside>
       <el-main>
+        <!--   登录表单     -->
         <el-form
             ref="ruleFormRef"
             :model="LoginForm"

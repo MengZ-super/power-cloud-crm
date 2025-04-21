@@ -83,3 +83,52 @@ export async function getUserById(id: number) {
         console.error(err);
     }
 }
+
+/**
+ * 新增用户
+ * @param data
+ */
+export async function addUser(data: any) {
+    try {
+        console.group('data', data)
+        return await request.post('/user', data)
+    } catch (e) {
+        console.error(e)
+    }
+}
+
+/**
+ * 编辑用户
+ * @param data
+ */
+export async function editUser(data: any) {
+    try {
+        return await request.put('/user', data)
+    } catch (e) {
+        console.error(e)
+    }
+}
+
+/**
+ * 删除用户
+ * @param id
+ */
+export async function deleteUser(id: number) {
+    try {
+        return await request.delete(`/user/${id}`, {});
+    } catch (err) {
+        console.error(err);
+    }
+}
+
+/**
+ * 批量删除用户
+ * @param ids
+ */
+export async function batchDeleteUser(ids: number[]) {
+    try {
+        return await request.delete(`/user/batchDelete`, {data: ids});
+    } catch (err) {
+        console.error(err);
+    }
+}

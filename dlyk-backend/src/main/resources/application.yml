@@ -9,7 +9,7 @@ spring:
     url: jdbc:mysql://localhost:3306/dlyk?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai
     username: root
     password: root
-# 数据源配置
+  # 数据源配置
   hikari:
     #最大连接数，默认是10
     maximum-pool-size: 30
@@ -21,7 +21,7 @@ spring:
     idle-timeout: 0
     #一个连接的最大生命时间，超过该时间还没有使用就回收掉（单位毫秒），最好不要超过8小时
     max-lifetime: 18000000
-# redis配置 没有设置密码
+  # redis配置 没有设置密码
   data:
     redis:
       host: 127.0.0.1
@@ -39,11 +39,11 @@ spring:
   jackson:
     date-format: yyyy-MM-dd HH:mm:ss
     time-zone: GMT+8
-# Mybatis配置
-mybatis:
-  mapper-locations: classpath:mapper/*.xml
-  configuration:
-    #在控制台打印sql语句
-    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
 logging:
   config: classpath:logback/logback-spring.xml
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  mapper-locations: classpath*:/mapper/**/*.xml
