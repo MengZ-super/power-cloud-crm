@@ -3,6 +3,8 @@ package com.kurise.dlyk.pojo;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Date;
+
+import com.baomidou.mybatisplus.annotation.TableField;
 import lombok.Data;
 
 /**
@@ -65,6 +67,12 @@ public class TActivity implements Serializable {
      * 活动编辑人
      */
     private Integer editBy;
+
+    /**
+     * 活动负责人名称
+     */
+    @TableField(exist = false)
+    private String owner;
 
     private static final long serialVersionUID = 1L;
 }

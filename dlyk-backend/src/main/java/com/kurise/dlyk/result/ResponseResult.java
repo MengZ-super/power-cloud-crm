@@ -3,6 +3,8 @@ package com.kurise.dlyk.result;
 import com.kurise.dlyk.enums.CodeEnum;
 import lombok.*;
 
+import java.io.Serializable;
+
 /**
  * 统一封装web层向前端页面返回的结果
  */
@@ -10,7 +12,8 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 @Data
-public class ResponseResult {
+public class ResponseResult implements Serializable {
+    private static final long serialVersionUID = 1L;
 
     // 表示返回的结果码，比如200成功，500失败
     private int code;

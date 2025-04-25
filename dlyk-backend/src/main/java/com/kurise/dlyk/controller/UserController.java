@@ -76,6 +76,5 @@ public class UserController {
     @DeleteMapping("/batchDelete")
     public ResponseResult batchDeleteUser(@RequestBody List<Integer> ids) {
         return userService.batchDelUser(ids);
-
     }
 }

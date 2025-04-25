@@ -73,18 +73,17 @@ provide('reload', () => {
           :default-active="route.path"
           :default-openeds="['1']"
       >
-        <!--   todo     -->
         <el-sub-menu index="1">
+          <template #title>
+            <span>市场活动</span>
+          </template>
+          <el-menu-item index="/dashboard/activity">活动详情</el-menu-item>
+        </el-sub-menu>
+        <el-sub-menu index="2">
           <template #title>
             <span>用户管理</span>
           </template>
           <el-menu-item index="/dashboard/user">用户详情</el-menu-item>
-        </el-sub-menu>
-        <el-sub-menu index="2">
-          <template #title>
-            <span>活动管理</span>
-          </template>
-          <el-menu-item index="/dashboard/activity">活动详情</el-menu-item>
         </el-sub-menu>
       </el-menu>
 

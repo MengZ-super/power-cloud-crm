@@ -5,13 +5,19 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.kurise.dlyk.dto.PageQueryDto;
 import com.kurise.dlyk.dto.UserDto;
 import com.kurise.dlyk.enums.CodeEnum;
+import com.kurise.dlyk.mapper.TRoleMapper;
 import com.kurise.dlyk.mapper.TUserMapper;
+import com.kurise.dlyk.mapper.TUserRoleMapper;
 import com.kurise.dlyk.pojo.TUser;
+import com.kurise.dlyk.pojo.TUserRole;
 import com.kurise.dlyk.result.PageResponseResult;
 import com.kurise.dlyk.result.ResponseResult;
 import com.kurise.dlyk.service.UserService;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -26,6 +32,11 @@ public class UserServiceImpl implements UserService {
     @Autowired
     private TUserMapper tUserMapper;
 
+    @Autowired
+    private TUserRoleMapper tUserRoleMapper;
+
+    @Autowired
+    private TRoleMapper tRoleMapper;
     @Autowired
     private PasswordEncoder passwordEncoder;
 
@@ -53,14 +64,32 @@ public class UserServiceImpl implements UserService {
      * @return
      */
     @Override
+    @Cacheable(
+            value = "user:list:page",
+            key = "'page:' + #pageQueryDto.page + ':size:' + #pageQueryDto.pageSize"
+    )
     public PageResponseResult selectPage(PageQueryDto pageQueryDto) {
         if (pageQueryDto == null) {
             throw new RuntimeException(CodeEnum.PAGE_IS_EMPTY.getMsg());
         }
         pageQueryDto.checkParam();
 
+        // 分页参数
         Page<TUser> tUserPage = new Page<>(pageQueryDto.getPage(), pageQueryDto.getPageSize());
-        Page<TUser> paged = tUserMapper.selectPage(tUserPage, null);
+
+        // 从SpringSecurity上下文中获取当前登录用户信息
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+        TUser user = (TUser) authentication.getPrincipal();
+
+        LambdaQueryWrapper<TUser> queryWrapper = new LambdaQueryWrapper<>();
+
+        // 如果不是管理员则查询自己的信息;
+        if (!isAdmin(user)) {
+            queryWrapper.eq(TUser::getId, user.getId());
+        }
+        // 分页查询
+        Page<TUser> paged = tUserMapper.selectPage(tUserPage, queryWrapper);
         PageResponseResult result = new PageResponseResult();
 
         result.setCurrentPage(paged.getCurrent());
@@ -69,6 +98,11 @@ public class UserServiceImpl implements UserService {
         result.setTotal(paged.getTotal());
 
         return result;
+    }
+
+    private boolean isAdmin(TUser user) {
+        Integer roleId = tUserRoleMapper.selectRoleByUserId(user.getId());
+        return tRoleMapper.selectById(roleId).getRole().equals("admin");
     }
 
     @Override

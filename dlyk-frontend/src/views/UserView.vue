@@ -6,10 +6,11 @@ import type {FormInstance, FormRules} from "element-plus";
 import type {User} from "@/type/userType.ts";
 import {messageConfirm, messageTip} from "@/utils/message.ts";
 import {Check, Close, Delete, Edit, Plus, View} from "@element-plus/icons-vue";
+import type {Page} from "@/type/pageType.ts";
 // 用户列表表格
 const tableData = ref<Partial<User[]>>([])
 // 分页参数模型
-const pagination = ref({
+const pagination = ref<Page>({
   currentPage: 1,
   pageSize: 10,
   total: 0
@@ -99,7 +100,7 @@ const fetchData = async (page: number, pageSize?: number) => {
   const response = await getUserList(page, pageSize);
   tableData.value = response.data.records || []
   pagination.value = {
-    currentPage: response.data.currentPage || page,
+    page: response.data.currentPage || page,
     pageSize: response.data.pageSize || pageSize,
     total: response.data.total || 0
   }
@@ -204,7 +205,7 @@ const handleBatchDel = async () => {
     messageTip('批量删除失败', "error")
   }
   // 从当前页面重新获取数据 用户体验良好
-  await fetchData(pagination.value.currentPage)
+  await fetchData(pagination.value.page)
 }
 /**
  * 用户列表表格多选
@@ -249,7 +250,7 @@ onMounted(async () => {
         <el-table-column prop="phone" label="手机" show-overflow-tooltip align="center"/>
         <el-table-column prop="email" label="邮箱" show-overflow-tooltip align="center"/>
         <el-table-column prop="createTime" label="创建时间" show-overflow-tooltip align="center"/>
-        <el-table-column prop="operation" label="操作" width="180px" align="center">
+        <el-table-column prop="operation" label="操作" width="220" align="center">
           <template #default="scope">
             <el-button link type="primary" size="default" @click="detail(scope.row.id)" class="table-action-btn">
               <el-icon>

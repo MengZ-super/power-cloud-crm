@@ -1,7 +1,6 @@
 // 分页结果
-export interface page {
+export interface Page {
     page: number,
     pageSize: number,
     total: number,
-    data: []
 }

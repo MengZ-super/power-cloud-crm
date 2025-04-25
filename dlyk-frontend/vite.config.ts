@@ -57,7 +57,7 @@ export default defineConfig(({mode}) => {
         css: {
             preprocessorOptions: {
                 scss: {
-                    additionalData: `@import "@/assets/styles/main.scss";` // 引入全局SCSS文件
+                    additionalData: `@use "@/assets/styles/main.scss";` // 引入全局SCSS文件
                 }
             }
         }
