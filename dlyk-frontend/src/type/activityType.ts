@@ -55,3 +55,38 @@ export interface Activity {
     editBy: number;
 
 }
+
+/**
+ * 活动条件查询
+ */
+export interface SearchActivity {
+    /**
+     * 活动负责人
+     */
+    owner: string
+    /**
+     * 活动名称
+     */
+    name: string;
+
+    /**
+     * 活动开始时间
+     */
+    startTime: Date;
+
+    /**
+     * 活动结束时间
+     */
+    endTime: Date;
+
+    /**
+     * 活动预算
+     */
+    cost: number;
+
+    /**
+     * 活动创建时间
+     */
+    createTime: Date;
+
+}

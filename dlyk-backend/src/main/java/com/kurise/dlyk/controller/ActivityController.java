@@ -1,5 +1,6 @@
 package com.kurise.dlyk.controller;
 
+import com.kurise.dlyk.dto.ActivityPageQueryDto;
 import com.kurise.dlyk.dto.PageQueryDto;
 import com.kurise.dlyk.result.ResponseResult;
 import com.kurise.dlyk.service.ActivityService;
@@ -21,7 +22,7 @@ public class ActivityController {
      * @return
      */
     @GetMapping
-    public ResponseResult list(PageQueryDto pageQueryDto) {
+    public ResponseResult list(ActivityPageQueryDto pageQueryDto) {
         return activityService.list(pageQueryDto);
     }
 

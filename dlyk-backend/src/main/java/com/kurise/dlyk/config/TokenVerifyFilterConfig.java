@@ -4,9 +4,9 @@ import com.kurise.dlyk.constants.Constants;
 import com.kurise.dlyk.enums.CodeEnum;
 import com.kurise.dlyk.pojo.TUser;
 import com.kurise.dlyk.result.ResponseResult;
-import com.kurise.dlyk.service.RedisService;
 import com.kurise.dlyk.utils.JSONUtils;
 import com.kurise.dlyk.utils.JWTUtils;
+import com.kurise.dlyk.utils.RedisUtils;
 import com.kurise.dlyk.utils.ResponseUtils;
 import jakarta.annotation.Resource;
 import jakarta.servlet.FilterChain;
@@ -27,11 +27,12 @@ import java.util.concurrent.TimeUnit;
 public class TokenVerifyFilterConfig extends OncePerRequestFilter {
 
     @Resource
-    private RedisService redisService;
+    private RedisUtils redisService;
 
-    //spring boot框架的ioc容器中已经创建好了该线程池，可以注入直接使用
+    // spring boot框架的ioc容器中已经创建好了该线程池，可以注入直接使用
     @Resource
     private ThreadPoolTaskExecutor threadPoolTaskExecutor;
+
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
         // 1. 如果是登录请求，直接放行；
@@ -62,7 +63,7 @@ public class TokenVerifyFilterConfig extends OncePerRequestFilter {
             // 4. 解析token 获取user;
             TUser tUser = JWTUtils.parseUserFromJWT(token);
             // 5. 从redis中拿到user.id对应的token；
-            String redisToken = (String) redisService.getValue(Constants.REDIS_JWT_KEY + tUser.getId());
+            String redisToken = redisService.get(Constants.REDIS_JWT_KEY + tUser.getId());
             // 6.redis中的token是否存在；
             if (redisToken == null) {
                 ResponseResult result = ResponseResult.FAIL(CodeEnum.TOKEN_IS_EXPIRED);
@@ -78,18 +79,18 @@ public class TokenVerifyFilterConfig extends OncePerRequestFilter {
             SecurityContextHolder.getContext().setAuthentication(authenticationToken);
 
             // 9. 刷新token； 用户一直在操作的时候 token不会失效
-            //异步处理（更好的方式，使用线程池去执行）
+            // 异步处理（更好的方式，使用线程池去执行）
+            final Integer userId = tUser.getId();
+            final boolean rememberMe = Boolean.parseBoolean(request.getHeader("rememberMe"));
             threadPoolTaskExecutor.execute(() -> {
-                //刷新token
-                String rememberMe = request.getHeader("rememberMe");
-                if (Boolean.parseBoolean(rememberMe)) {
-                    redisService.expire(Constants.REDIS_JWT_KEY + tUser.getId(), Constants.EXPIRE_TIME, TimeUnit.SECONDS);
+                if (rememberMe) {
+                    redisService.expire(Constants.REDIS_JWT_KEY + userId, Constants.EXPIRE_TIME, TimeUnit.SECONDS);
                 } else {
-                    redisService.expire(Constants.REDIS_JWT_KEY + tUser.getId(), Constants.DEFAULT_EXPIRE_TIME, TimeUnit.SECONDS);
+                    redisService.expire(Constants.REDIS_JWT_KEY + userId, Constants.DEFAULT_EXPIRE_TIME, TimeUnit.SECONDS);
                 }
             });
 
-            //验证jwt通过了 ，让Filter链继续执行，也就是继续执行下一个Filter
+            // 验证jwt通过了 ，让Filter链继续执行，也就是继续执行下一个Filter
             filterChain.doFilter(request, response);
             // 10. 过滤器放行；
         }

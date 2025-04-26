@@ -1,10 +1,11 @@
 <script lang="ts" setup>
 
-import type {Activity} from "@/type/activityType.ts";
+import type {Activity, SearchActivity} from "@/type/activityType.ts";
 import {Delete, Edit, Plus, View} from "@element-plus/icons-vue";
 import {onMounted} from "vue";
 import {getActivityList, getActivityOwnerList} from "@/api/activity.ts";
 import type {Page} from "@/type/pageType.ts";
+import type {FormRules} from "element-plus";
 // 活动表单数据
 const activityForm = ref<Partial<Activity>>({
   owner: '',
@@ -12,9 +13,10 @@ const activityForm = ref<Partial<Activity>>({
   cost: undefined,
   startTime: undefined,
   endTime: undefined,
-  createTime: new Date(),
-  editTime: new Date(),
+  createTime: undefined,
+  editTime: undefined,
 })
+// 活动表格只需要少数字段 排除少数字段
 type SafeData = Omit<Activity, 'id' | 'editTime' | 'createBy' | 'editBy'>;
 // 活动表格数据
 const activityTableData = ref<SafeData[]>([])
@@ -31,20 +33,32 @@ const ownerOptions = ref([
     name: ''
   },
 ])
-// 禁用时间
+// 表单校验规则
+const rules = ref<FormRules<Activity>>({
+  cost: [
+    {
+      required: true,
+      pattern: /^[0-9]+(\.[0-9]{2})?$/,
+      message: '活动预算必须为数字值',
+      trigger: 'blur'
+    }
+  ]
+})
+// 日期时间选择器-禁用时间
 const disabledDate = (time: Date) => {
   return time.getTime() < Date.now()
 }
-const onSubmit = () => {
-  console.log('submit!')
+const onSearch = () => {
+  fetchData(1, 10, activityForm.value)
 }
 /**
  * 活动列表分页查询
- * @param page
- * @param pageSize
+ * @param page 页码
+ * @param pageSize 每页显示记录数
+ * @param conditions 搜索栏条件
  */
-const fetchData = async (page: number, pageSize: number) => {
-  const resp = await getActivityList(page, pageSize)
+const fetchData = async (page: number, pageSize: number, conditions?: Partial<SearchActivity>) => {
+  const resp = await getActivityList(page, pageSize, conditions)
   activityTableData.value = resp.data.records
   pagination.value = {
     page: resp.data.currentPage || page,
@@ -65,7 +79,22 @@ const loadOwner = async () => {
  * @param page
  */
 const handlePageChange = (page: number) => {
-  fetchData(page, pagination.value.pageSize)
+  fetchData(page, pagination.value.pageSize, activityForm.value)
+}
+/**
+ * 重置表单
+ */
+const resetForm = async () => {
+  activityForm.value = {
+    owner: '',
+    name: '',
+    cost: undefined,
+    startTime: undefined,
+    endTime: undefined,
+    createTime: undefined,
+    editTime: undefined,
+  }
+  await fetchData(1, 10)
 }
 onMounted(async () => {
   await fetchData(1, 10)
@@ -79,6 +108,7 @@ onMounted(async () => {
         :model="activityForm"
         class="enhanced-form-inline"
         label-position="top"
+        :rules="rules"
     >
       <el-form-item label="负责人" class="form-item-enhanced owner-item">
         <el-select
@@ -91,7 +121,7 @@ onMounted(async () => {
               v-for="item in ownerOptions"
               :key="item.id"
               :label="item.name"
-              :value="item.id"
+              :value="item.name"
           />
         </el-select>
       </el-form-item>
@@ -101,6 +131,7 @@ onMounted(async () => {
             v-model="activityForm.name"
             placeholder="请输入活动名称"
             class="form-input-enhanced"
+            clearable
         ></el-input>
       </el-form-item>
 
@@ -124,11 +155,12 @@ onMounted(async () => {
         />
       </el-form-item>
 
-      <el-form-item label="活动预算" class="form-item-enhanced">
+      <el-form-item label="活动预算" class="form-item-enhanced" prop="cost">
         <el-input
             v-model="activityForm.cost"
             placeholder="请输入活动预算"
             class="form-input-enhanced"
+            clearable
         />
       </el-form-item>
 
@@ -146,7 +178,7 @@ onMounted(async () => {
       <el-form-item class="form-button-group">
         <el-button
             type="primary"
-            @click="onSubmit"
+            @click="onSearch"
             class="action-button"
         >搜索
         </el-button>
@@ -476,148 +508,3 @@ onMounted(async () => {
   }
 }
 </style>
-
-<!--<style lang="scss" scoped>-->
-
-<!--.form-container {-->
-<!--  padding: 20px;-->
-<!--  background: #fff;-->
-<!--  border-radius: 4px;-->
-<!--  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);-->
-
-<!--  .uniform-form {-->
-<!--    display: flex;-->
-<!--    flex-wrap: wrap;-->
-<!--    align-items: stretch; // 关键修改点-->
-<!--    gap: 16px;-->
-
-<!--    .form-item {-->
-<!--      margin: 0;-->
-<!--      padding: 4px 0; // 统一垂直间距-->
-
-<!--      :deep(.el-form-item__label) {-->
-<!--        height: 22px;-->
-<!--        line-height: 22px;-->
-<!--        margin-bottom: 6px;-->
-<!--        font-size: 13px;-->
-<!--        display: block;-->
-<!--      }-->
-
-<!--      .form-input {-->
-<!--        width: 200px;-->
-
-<!--        // 统一所有输入控件高度-->
-<!--        :deep(.el-input__wrapper),-->
-<!--        :deep(.el-input__inner),-->
-<!--        :deep(.el-date-editor) {-->
-<!--          height: 36px;-->
-<!--          line-height: 36px;-->
-<!--        }-->
-
-<!--        // 统一选择器箭头位置-->
-<!--        :deep(.el-select .el-input__suffix) {-->
-<!--          line-height: 36px;-->
-<!--        }-->
-<!--      }-->
-<!--    }-->
-
-<!--    .action-group {-->
-<!--      display: flex;-->
-<!--      align-items: flex-end;-->
-<!--      margin-left: auto;-->
-<!--      gap: 12px;-->
-<!--      height: 62px; // 与表单项高度对齐-->
-
-<!--      .form-btn {-->
-<!--        height: 36px;-->
-<!--        padding: 0 16px;-->
-
-<!--        &.reset-btn {-->
-<!--          background: #f5f7fa;-->
-<!--          border-color: #e4e7ed;-->
-<!--        }-->
-<!--      }-->
-<!--    }-->
-<!--  }-->
-<!--}-->
-
-
-<!--.table-card {-->
-<!--  border-radius: 6px;-->
-<!--  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);-->
-
-<!--  :deep(.el-card__body) {-->
-<!--    padding: 0;-->
-<!--  }-->
-<!--}-->
-
-<!--.custom-table {-->
-<!--  font-size: 14px;-->
-
-<!--  :deep(.el-table__header) {-->
-<!--    th {-->
-<!--      background-color: #f8fafc;-->
-<!--      color: #333;-->
-<!--      font-weight: 500;-->
-<!--      padding: 8px 0;-->
-<!--    }-->
-<!--  }-->
-
-<!--  :deep(.el-table__cell) {-->
-<!--    padding: 10px 0;-->
-<!--  }-->
-
-<!--  .table-action-btn {-->
-<!--    display: inline-flex;-->
-<!--    align-items: center;-->
-<!--    margin: 0 2px;-->
-<!--    padding: 4px 6px;-->
-<!--    border-radius: 4px;-->
-
-<!--    .el-icon {-->
-<!--      margin-right: 4px;-->
-<!--      font-size: 16px;-->
-<!--    }-->
-
-<!--    &:hover {-->
-<!--      background-color: rgba(64, 158, 255, 0.1);-->
-<!--    }-->
-<!--  }-->
-<!--}-->
-
-<!--.action-buttons {-->
-<!--  margin-bottom: 20px;-->
-<!--  display: flex;-->
-<!--  gap: 12px;-->
-
-<!--  .action-btn {-->
-<!--    padding: 12px 20px;-->
-<!--    font-weight: 500;-->
-<!--    border-radius: 8px;-->
-<!--    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);-->
-
-<!--    .el-icon {-->
-<!--      margin-right: 6px;-->
-<!--    }-->
-<!--  }-->
-<!--}-->
-
-<!--.pagination-container {-->
-<!--  display: flex;-->
-<!--  justify-content: center;-->
-<!--  margin-top: 24px;-->
-<!--}-->
-
-<!--.custom-pagination {-->
-<!--  :deep(.number),-->
-<!--  :deep(.btn-prev),-->
-<!--  :deep(.btn-next) {-->
-<!--    font-size: 16px;-->
-<!--    min-width: 36px;-->
-<!--    height: 36px;-->
-<!--    line-height: 36px;-->
-<!--    border-radius: 6px;-->
-<!--    margin: 0 4px;-->
-<!--  }-->
-<!--}-->
-<!--</style>-->

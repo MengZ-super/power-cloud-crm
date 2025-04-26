@@ -13,6 +13,7 @@
         <result column="t_activity_create_by" jdbcType="INTEGER" property="createBy"/>
         <result column="t_activity_edit_time" jdbcType="TIMESTAMP" property="editTime"/>
         <result column="t_activity_edit_by" jdbcType="INTEGER" property="editBy"/>
+        <!--  负责人 数据库表中并不存在      -->
         <result column="owner" property="owner"/>
     </resultMap>
     <sql id="Base_Column_List">
@@ -32,14 +33,59 @@
         where t_activity.id = #{id,jdbcType=INTEGER}
     </select>
     <!--  查询活动负责人的姓名  -->
-<!--  limit #{page}, #{size}-->
     <select id="selectOwnerByIdPage" resultMap="BaseResultMap">
         select
         <include refid="Base_Column_List"/>,
         tu.`name` as owner
         from t_activity
         left join t_user tu on t_activity.owner_id = tu.id
+        <where>
+            <if test="dto.owner != null and dto.owner != ''">
+                and tu.`name` = #{dto.owner}
+            </if>
+            <if test="dto.name != null and dto.name != ''">
+                and t_activity.`name` like concat('%', #{dto.name}, '%')
+            </if>
+            <if test="dto.startTime != null">
+                and t_activity.start_time >= #{dto.startTime}
+            </if>
+            <if test="dto.endTime != null">
+                and t_activity.end_time &lt; #{dto.endTime}
+            </if>
+            <if test="dto.cost != null">
+                and t_activity.cost = #{dto.cost}
+            </if>
+            <if test="dto.createTime != null">
+                and t_activity.create_time >= #{dto.createTime}
+            </if>
+        </where>
         limit #{page}, #{size}
+    </select>
+    <!--  分页+条件查询总数  -->
+    <select id="selectCountByCondition" resultType="java.lang.Long">
+        select count(*)
+        from t_activity
+        left join t_user tu on t_activity.owner_id = tu.id
+        <where>
+            <if test="dto.owner != null and dto.owner != ''">
+                and tu.`name` = #{dto.owner}
+            </if>
+            <if test="dto.name != null and dto.name != ''">
+                and t_activity.`name` like concat('%', #{dto.name}, '%')
+            </if>
+            <if test="dto.startTime != null">
+                and t_activity.start_time >= #{dto.startTime}
+            </if>
+            <if test="dto.endTime != null">
+                and t_activity.end_time &lt; #{dto.endTime}
+            </if>
+            <if test="dto.cost != null">
+                and t_activity.cost = #{dto.cost}
+            </if>
+            <if test="dto.createTime != null">
+                and t_activity.create_time >= #{dto.createTime}
+            </if>
+        </where>
     </select>
 
     <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">

@@ -1,6 +1,8 @@
 package com.kurise.dlyk.service.impl;
 
-import com.kurise.dlyk.dto.PageQueryDto;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.kurise.dlyk.constants.Constants;
+import com.kurise.dlyk.dto.ActivityPageQueryDto;
 import com.kurise.dlyk.enums.CodeEnum;
 import com.kurise.dlyk.mapper.TActivityMapper;
 import com.kurise.dlyk.mapper.TUserMapper;
@@ -9,13 +11,17 @@ import com.kurise.dlyk.pojo.TUser;
 import com.kurise.dlyk.result.PageResponseResult;
 import com.kurise.dlyk.result.ResponseResult;
 import com.kurise.dlyk.service.ActivityService;
+import com.kurise.dlyk.utils.RedisUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
 
 @Service
 public class ActivityServiceImpl implements ActivityService {
@@ -23,35 +29,60 @@ public class ActivityServiceImpl implements ActivityService {
     private TActivityMapper activityMapper;
 
     @Autowired
+    private RedisUtils redisUtils;
+
+    @Autowired
     private TUserMapper tUserMapper;
 
     /**
-     * 活动列表分页查询
-     *
+     * 活动列表分页查询+条件查询
+     * 缓存思路：给每个分页构建一个缓存 key
      * @param pageQueryDto
      * @return
      */
     @Override
-    @Cacheable(
-            value = "activity:list:page",
-            key = "'page:' + #pageQueryDto.page + ':size:' + #pageQueryDto.pageSize"
-    )
-    public ResponseResult list(PageQueryDto pageQueryDto) {
+    @Cacheable(value = "activity:List", key = "#pageQueryDto.cacheKey()")
+    public ResponseResult list(ActivityPageQueryDto pageQueryDto) {
+        // 1. 检查分页参数
         if (pageQueryDto == null) {
             return ResponseResult.FAIL(CodeEnum.PAGE_IS_EMPTY);
         }
         pageQueryDto.checkParam();
 
-        List<TActivity> records = activityMapper.selectOwnerByIdPage(
-                (pageQueryDto.getPage() - 1) * pageQueryDto.getPageSize(), pageQueryDto.getPageSize()
-        );
-
+        // 2. 封装分页结果（页码 页大小）
         PageResponseResult result = new PageResponseResult();
         result.setCurrentPage(Long.valueOf(pageQueryDto.getPage()));
-        result.setRecords(records);
         result.setPageSize(Long.valueOf(pageQueryDto.getPageSize()));
 
-        result.setTotal(activityMapper.selectCount(null));
+        // 3. 从缓存中获取活动列表
+        // String buildCacheKey = buildCacheKey(pageQueryDto);
+        // List<Object> cachedList = redisUtils.lRangeObjects(buildCacheKey);
+
+        // 4. 如果缓存命中，直接返回
+        // if (!CollectionUtils.isEmpty(cachedList)) {
+        //     result.setRecords(cachedList);
+        //     result.setTotal(activityMapper.selectCountByCondition(pageQueryDto));
+        //     return ResponseResult.OK(result);
+        // }
+
+        // 5. 缓存不命中，从数据库查询
+        List<TActivity> records = activityMapper.selectOwnerByIdPage(
+                (pageQueryDto.getPage() - 1) * pageQueryDto.getPageSize(), pageQueryDto.getPageSize()
+                , pageQueryDto);
+
+        // 6. 封装分页结果
+        result.setRecords(records);
+        result.setPageSize(Long.valueOf(pageQueryDto.getPageSize()));
+        result.setTotal(activityMapper.selectCountByCondition(pageQueryDto));
+
+        // // 7. 删除旧缓存，避免脏数据
+        // redisUtils.delete(buildCacheKey);
+        //
+        // // 8. 把活动列表放入缓存
+        // redisUtils.lPushAll(buildCacheKey, records);
+        //
+        // // 9. 设置过期时间
+        // redisUtils.expire(buildCacheKey, 1, TimeUnit.DAYS);
 
         return ResponseResult.OK(result);
     }
@@ -63,16 +94,65 @@ public class ActivityServiceImpl implements ActivityService {
      */
     @Override
     public ResponseResult getOwnerList() {
-        List<TUser> userList = tUserMapper.selectList(null);
-        // 只收集id和name
-        List<Map<String, Object>> OwnerList = userList.stream().map(
-                        user -> {
-                            Map<String, Object> map = new HashMap<>();
-                            map.put("id", user.getId());
-                            map.put("name", user.getName());
-                            return map;
-                        })
-                .toList();
-        return ResponseResult.OK(OwnerList);
+        // 1. 从缓存获取完整列表
+        List<Object> cachedList = redisUtils.lRangeObjects(Constants.REDIS_OWNER_KEY);
+
+        // 1.1 缓存命中，直接返回
+        if (!CollectionUtils.isEmpty(cachedList)) {
+            return ResponseResult.OK(cachedList);
+        }
+
+        // 2. 缓存未命中，查询数据库
+        List<TUser> userList = tUserMapper.selectList(new QueryWrapper<TUser>()
+                .select("id", "name")
+                .orderByDesc("id"));
+
+        // 3. 获取负责人列表 筛选id name
+        List<Map<String, Object>> ownerList = userList.stream()
+                .map(user -> {
+                    Map<String, Object> map = new HashMap<>(2);
+                    map.put("id", user.getId());
+                    map.put("name", user.getName());
+                    return map;
+                })
+                .collect(Collectors.toList());
+
+        // 4. 删除旧缓存（直接存入对象，由配置的序列化器处理）避免脏数据
+        redisUtils.delete(Constants.REDIS_OWNER_KEY);
+
+        // 5. 把负责人列表放入缓存
+        redisUtils.lPushAll(Constants.REDIS_OWNER_KEY, ownerList);
+
+        // 6. 设置过期时间
+        redisUtils.expire(Constants.REDIS_OWNER_KEY, 1, TimeUnit.DAYS);
+
+        return ResponseResult.OK(ownerList);
+    }
+
+    // 构建缓存key，包含查询条件
+    private String buildCacheKey(ActivityPageQueryDto dto) {
+        StringBuilder keyBuilder = new StringBuilder(Constants.REDIS_ACTIVITY_KEY);
+        // 解决了切换分数据不发生变化的bug
+        keyBuilder.append(":page:").append(dto.getPage());
+        keyBuilder.append(":size:").append(dto.getPageSize());
+        if (dto.getOwner() != null) {
+            keyBuilder.append(":owner:").append(dto.getOwner());
+        }
+        if (dto.getName() != null) {
+            keyBuilder.append(":name:").append(dto.getName());
+        }
+        if (dto.getStartTime() != null) {
+            keyBuilder.append(":startTime:").append(dto.getStartTime());
+        }
+        if (dto.getEndTime() != null) {
+            keyBuilder.append(":endTime:").append(dto.getEndTime());
+        }
+        if (dto.getCost() != null) {
+            keyBuilder.append(":cost:").append(dto.getCost());
+        }
+        if (dto.getCreateTime() != null) {
+            keyBuilder.append(":createTime:").append(dto.getCreateTime());
+        }
+        return keyBuilder.toString();
     }
 }

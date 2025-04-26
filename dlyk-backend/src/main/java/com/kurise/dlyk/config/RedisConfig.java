@@ -26,6 +26,7 @@ public class RedisConfig {
         ObjectMapper om = new ObjectMapper();
         om.registerModule(new JavaTimeModule());
         om.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
+
         template.setValueSerializer(new GenericJackson2JsonRedisSerializer(om));
         template.setHashValueSerializer(new GenericJackson2JsonRedisSerializer(om));
 

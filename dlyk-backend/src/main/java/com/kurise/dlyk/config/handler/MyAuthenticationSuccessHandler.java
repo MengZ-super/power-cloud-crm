@@ -3,9 +3,9 @@ package com.kurise.dlyk.config.handler;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.kurise.dlyk.constants.Constants;
 import com.kurise.dlyk.pojo.TUser;
-import com.kurise.dlyk.service.RedisService;
 import com.kurise.dlyk.utils.JSONUtils;
 import com.kurise.dlyk.utils.JWTUtils;
+import com.kurise.dlyk.utils.RedisUtils;
 import jakarta.annotation.Resource;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -27,8 +27,9 @@ import java.util.concurrent.TimeUnit;
 public class MyAuthenticationSuccessHandler implements AuthenticationSuccessHandler {
     @Autowired
     private ObjectMapper objectMapper;
-    @Resource
-    private RedisService redisService;
+
+    @Autowired
+    private RedisUtils redisUtils;
 
     @Override
     public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response, Authentication authentication) throws IOException, ServletException {
@@ -42,12 +43,12 @@ public class MyAuthenticationSuccessHandler implements AuthenticationSuccessHand
 
         String rememberMe = request.getParameter("rememberMe");
 
-        redisService.setValue(Constants.REDIS_JWT_KEY + user.getId(), token);
+        redisUtils.set(Constants.REDIS_JWT_KEY + user.getId(), token);
         try {
             if (Boolean.parseBoolean(rememberMe)) {
-                redisService.expire(Constants.REDIS_JWT_KEY + user.getId(), Constants.EXPIRE_TIME, TimeUnit.DAYS);
+                redisUtils.expire(Constants.REDIS_JWT_KEY + user.getId(), Constants.EXPIRE_TIME, TimeUnit.DAYS);
             } else {
-                redisService.expire(Constants.REDIS_JWT_KEY + user.getId(), Constants.DEFAULT_EXPIRE_TIME, TimeUnit.MINUTES);
+                redisUtils.expire(Constants.REDIS_JWT_KEY + user.getId(), Constants.DEFAULT_EXPIRE_TIME, TimeUnit.MINUTES);
             }
         } catch (Exception e) {
             throw new RuntimeException(e);

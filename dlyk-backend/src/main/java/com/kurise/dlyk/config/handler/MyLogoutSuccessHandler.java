@@ -4,8 +4,8 @@ import com.kurise.dlyk.constants.Constants;
 import com.kurise.dlyk.enums.CodeEnum;
 import com.kurise.dlyk.pojo.TUser;
 import com.kurise.dlyk.result.ResponseResult;
-import com.kurise.dlyk.service.RedisService;
 import com.kurise.dlyk.utils.JSONUtils;
+import com.kurise.dlyk.utils.RedisUtils;
 import com.kurise.dlyk.utils.ResponseUtils;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -24,7 +24,7 @@ import java.io.IOException;
 public class MyLogoutSuccessHandler implements LogoutSuccessHandler {
 
     @Autowired
-    private RedisService redisService;
+    private RedisUtils redisService;
 
     @Override
     public void onLogoutSuccess(HttpServletRequest request, HttpServletResponse response, Authentication authentication) throws IOException, ServletException {
@@ -33,7 +33,7 @@ public class MyLogoutSuccessHandler implements LogoutSuccessHandler {
             ResponseResult result = ResponseResult.OK(CodeEnum.FAIL);
             ResponseUtils.write(response, JSONUtils.toJSON(result));
         }
-        redisService.removeValue(Constants.REDIS_JWT_KEY + user.getId());
+        redisService.delete(Constants.REDIS_JWT_KEY + user.getId());
         ResponseResult result = ResponseResult.OK(CodeEnum.USER_LOGOUT);
         ResponseUtils.write(response, JSONUtils.toJSON(result));
     }
