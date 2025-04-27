@@ -53,7 +53,7 @@
                 and t_activity.end_time &lt; #{dto.endTime}
             </if>
             <if test="dto.cost != null">
-                and t_activity.cost = #{dto.cost}
+                and t_activity.cost &lt;#{dto.cost}
             </if>
             <if test="dto.createTime != null">
                 and t_activity.create_time >= #{dto.createTime}
@@ -77,10 +77,10 @@
                 and t_activity.start_time >= #{dto.startTime}
             </if>
             <if test="dto.endTime != null">
-                and t_activity.end_time &lt; #{dto.endTime}
+                and t_activity.end_time &lt;#{dto.endTime}
             </if>
             <if test="dto.cost != null">
-                and t_activity.cost = #{dto.cost}
+                and t_activity.cost &lt;#{dto.cost}
             </if>
             <if test="dto.createTime != null">
                 and t_activity.create_time >= #{dto.createTime}

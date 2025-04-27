@@ -3,19 +3,27 @@
 import type {Activity, SearchActivity} from "@/type/activityType.ts";
 import {Delete, Edit, Plus, View} from "@element-plus/icons-vue";
 import {onMounted} from "vue";
-import {getActivityList, getActivityOwnerList} from "@/api/activity.ts";
+import {addActivity, editActivity, getActivityById, getActivityList, getActivityOwnerList} from "@/api/activity.ts";
 import type {Page} from "@/type/pageType.ts";
-import type {FormRules} from "element-plus";
+import type {FormInstance, FormRules} from "element-plus";
+import {cloneDeep} from 'lodash';
+import {messageTip} from "@/utils/message.ts";
+// 表单引用对象
+const ruleFormRef = ref<FormInstance>()
 // 活动表单数据
 const activityForm = ref<Partial<Activity>>({
   owner: '',
+  ownerId: undefined,
   name: '',
   cost: undefined,
   startTime: undefined,
   endTime: undefined,
   createTime: undefined,
   editTime: undefined,
+  description: ''
 })
+// 活动表单数据 深拷贝-用于新增和编辑活动对话框
+const activityDialogForm = ref<Partial<Activity>>(cloneDeep(activityForm.value))
 // 活动表格只需要少数字段 排除少数字段
 type SafeData = Omit<Activity, 'id' | 'editTime' | 'createBy' | 'editBy'>;
 // 活动表格数据
@@ -26,7 +34,7 @@ const pagination = ref<Page>({
   pageSize: 10,
   total: 0,
 })
-// 负责人选型
+// 负责人选项
 const ownerOptions = ref([
   {
     id: 0,
@@ -37,19 +45,58 @@ const ownerOptions = ref([
 const rules = ref<FormRules<Activity>>({
   cost: [
     {
-      required: true,
+      required: false,
       pattern: /^[0-9]+(\.[0-9]{2})?$/,
       message: '活动预算必须为数字值',
       trigger: 'blur'
     }
+  ],
+  startTime: [
+    {
+      required: true,
+      message: '活动开始时间不能为空',
+      trigger: 'blur'
+    }
+  ],
+  endTime: [
+    {
+      required: true,
+      message: '活动结束时间不能为空',
+      trigger: 'blur'
+    }
+  ],
+  name: [
+    {
+      required: true,
+      message: '活动名称不能为空',
+      trigger: 'blur'
+    }
+  ],
+  ownerId: [
+    {
+      required: true,
+      message: '负责人不能为空',
+      trigger: 'blur'
+    }
   ]
 })
+// 控制对话框弹出
+const dialogFormVisible = ref(false);
+// 接收reload函数 新增用户成功后刷新页面
+const reload = inject<Function>('reload');
 // 日期时间选择器-禁用时间
 const disabledDate = (time: Date) => {
   return time.getTime() < Date.now()
 }
-const onSearch = () => {
-  fetchData(1, 10, activityForm.value)
+const onSearch = async (ruleFormRef: FormInstance | undefined) => {
+  if (!ruleFormRef) return
+  await ruleFormRef.validate(async (valid: boolean, fields: any) => {
+    if (valid) {
+      await fetchData(1, 10, activityForm.value)
+    } else {
+      console.log('提交失败!', fields)
+    }
+  })
 }
 /**
  * 活动列表分页查询
@@ -83,8 +130,11 @@ const handlePageChange = (page: number) => {
 }
 /**
  * 重置表单
+ * @description 顶部条件搜索只有cost进行表单验证
+ * (只有cost加了prop选型，条件搜索不是每个字段都必须的，而在新增或者编辑时，所有字段是必须的)
+ * 所以重置表单时，其他字段无法通过 resetFields重置，因此手动重置
  */
-const resetForm = async () => {
+const resetForm = async (ruleFormRef: FormInstance | undefined) => {
   activityForm.value = {
     owner: '',
     name: '',
@@ -94,7 +144,69 @@ const resetForm = async () => {
     createTime: undefined,
     editTime: undefined,
   }
+  if (!ruleFormRef) return
+  // 清空表单校验提示
+  ruleFormRef?.clearValidate()
   await fetchData(1, 10)
+}
+/**
+ * 打开新增活动对话框
+ */
+const handleAdd = () => {
+  // nextTick函数确保回调函数会在DOM更新完成后执行，从而保证回调函数能够获取到最新的DOM状态
+  activityDialogForm.value = {}
+  activityForm.value = {
+    owner: '',
+    name: '',
+    cost: undefined,
+    startTime: undefined,
+    endTime: undefined,
+    createTime: undefined,
+    editTime: undefined,
+  }
+  dialogFormVisible.value = true
+}
+// 打开编辑活动对话框
+const handleEdit = async (id: number) => {
+  const resp = await getActivityById(id);
+  activityDialogForm.value = resp.data
+  dialogFormVisible.value = true
+}
+/**
+ * 新增或者编辑活动
+ */
+const submitActivityForm = async (ruleFormRef: FormInstance | undefined) => {
+  if (!ruleFormRef) return
+  await ruleFormRef.validate(async (valid: boolean, fields: any) => {
+    // 表单校验通过则处理业务逻辑
+    if (valid) {
+      // 编辑活动 先根据Id查询详情 是根据活动Id查询的 如果有id就是编辑活动
+      if (activityDialogForm.value.id ?? 0 > 0) {
+        // todo
+        const resp = await editActivity(activityDialogForm.value);
+        if (resp.code == 200) {
+          messageTip('修改成功', "success")
+          dialogFormVisible.value = false
+        } else {
+          messageTip(resp.msg, "error")
+        }
+        // 路由页面刷新
+        reload?.()
+        return
+      }
+      const resp = await addActivity(activityDialogForm.value)
+      if (resp.code == 200) {
+        messageTip('录入成功', "success")
+      } else {
+        messageTip(resp.msg, "error")
+      }
+      // 路由页面刷新
+      reload?.()
+      dialogFormVisible.value = false
+    } else {
+      console.log('提交失败!', fields)
+    }
+  })
 }
 onMounted(async () => {
   await fetchData(1, 10)
@@ -102,12 +214,14 @@ onMounted(async () => {
 })
 </script>
 <template>
+  <!-- 顶部搜索栏 -->
   <div class="search-form-container">
     <el-form
         :inline="true"
         :model="activityForm"
         class="enhanced-form-inline"
         label-position="top"
+        ref="ruleFormRef"
         :rules="rules"
     >
       <el-form-item label="负责人" class="form-item-enhanced owner-item">
@@ -178,12 +292,12 @@ onMounted(async () => {
       <el-form-item class="form-button-group">
         <el-button
             type="primary"
-            @click="onSearch"
+            @click="onSearch(ruleFormRef)"
             class="action-button"
         >搜索
         </el-button>
         <el-button
-            @click="resetForm"
+            @click="resetForm(ruleFormRef)"
             class="action-button reset-button"
             plain
         >重置
@@ -191,9 +305,9 @@ onMounted(async () => {
       </el-form-item>
     </el-form>
   </div>
-
+  <!--新增 批量删除按钮-->
   <div class="action-buttons">
-    <el-button type="primary" @click="handleAdd()" size="large" class="action-btn">
+    <el-button type="primary" @click="handleAdd" size="large" class="action-btn">
       <el-icon>
         <Plus/>
       </el-icon>
@@ -206,7 +320,7 @@ onMounted(async () => {
       批量删除
     </el-button>
   </div>
-
+  <!--活动列表表格-->
   <el-card class="table-card">
     <el-table
         :data="activityTableData"
@@ -264,6 +378,59 @@ onMounted(async () => {
           @current-change="handlePageChange"/>
     </div>
   </el-card>
+
+  <!-- 新增 编辑活动对话框 -->
+  <el-dialog v-model="dialogFormVisible" :title="activityDialogForm.id ? '编辑活动' : '新增活动'" width="55%">
+    <el-form :model="activityDialogForm" label-position="left" :rules="rules" ref="ruleFormRef">
+      <el-form-item label="负责人" label-width="60" prop="ownerId">
+        <el-select v-model="activityDialogForm.ownerId" placeholder="请选择负责人" clearable>
+          <el-option
+              v-for="item in ownerOptions"
+              :key="item.id"
+              :label="item.name"
+              :value="item.id"
+          />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="活动名称" :label-width="formLabelWidth" prop="name">
+        <el-input v-model="activityDialogForm.name" placeholder="请输入活动名称"/>
+      </el-form-item>
+      <el-form-item label="开始时间" class="form-item-enhanced" prop="startTime">
+        <el-date-picker
+            v-model="activityDialogForm.startTime"
+            type="date"
+            placeholder="请选择开始时间"
+            clearable
+            value-format="YYYY-MM-DD HH:mm:ss"
+            class="form-input-enhanced"
+        />
+      </el-form-item>
+      <el-form-item label="结束时间" class="form-item-enhanced" prop="endTime">
+        <el-date-picker
+            v-model="activityDialogForm.endTime"
+            type="date"
+            placeholder="请选择结束时间"
+            clearable
+            value-format="YYYY-MM-DD HH:mm:ss"
+            class="form-input-enhanced"
+        />
+      </el-form-item>
+      <el-form-item label="活动预算" prop="cost" class="form-item-enhanced">
+        <el-input v-model="activityDialogForm.cost" placeholder="请输入活动预算"/>
+      </el-form-item>
+      <el-form-item label="活动描述" class="form-item-enhanced">
+        <el-input v-model="activityDialogForm.description" placeholder="填写活动信息" type="textarea"/>
+      </el-form-item>
+    </el-form>
+    <template #footer>
+      <div class="dialog-footer">
+        <el-button @click="submitActivityForm(ruleFormRef)" type="primary">提交</el-button>
+        <el-button type="info" @click="dialogFormVisible=false">
+          取消
+        </el-button>
+      </div>
+    </template>
+  </el-dialog>
 </template>
 
 
@@ -505,6 +672,24 @@ onMounted(async () => {
   :deep(.el-pagination__total) {
     font-size: 13px;
     color: #606266;
+  }
+}
+
+.dialog-footer {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+
+  .el-button {
+    padding: 10px 24px;
+    border-radius: 6px;
+    font-weight: 500;
+
+    .el-icon {
+      margin-right: 3px;
+    }
   }
 }
 </style>

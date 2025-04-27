@@ -1,11 +1,9 @@
 package com.kurise.dlyk.dto;
 
 import lombok.Data;
-import org.springframework.util.ObjectUtils;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
-import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Objects;
@@ -46,7 +44,7 @@ public class ActivityPageQueryDto implements Serializable {
         // 线程安全的日期格式化（每次调用new实例）
         SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMdd");
 
-        return String.format("activity:list:%s:%s:%s:%s:%s:%d:%d",
+        return String.format("%s:%s:%s:%s:%s:%d:%d",
                 Objects.toString(owner, "null"),       // 处理String
                 Objects.toString(name, "null"),
                 startTime != null ? sdf.format(startTime) : "null",

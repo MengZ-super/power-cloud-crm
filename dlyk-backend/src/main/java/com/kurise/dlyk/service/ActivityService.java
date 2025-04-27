@@ -1,5 +1,6 @@
 package com.kurise.dlyk.service;
 
+import com.kurise.dlyk.dto.ActivityDto;
 import com.kurise.dlyk.dto.ActivityPageQueryDto;
 import com.kurise.dlyk.dto.PageQueryDto;
 import com.kurise.dlyk.result.ResponseResult;
@@ -17,4 +18,25 @@ public interface ActivityService {
      * @return
      */
     ResponseResult getOwnerList();
+
+    /**
+     * 录入市场活动
+     * @param activityDto
+     * @return
+     */
+    ResponseResult addActivity(ActivityDto activityDto);
+
+    /**
+     * 查询活动详情
+     * @param id
+     * @return
+     */
+    ResponseResult getActivityById(Integer id);
+
+    /**
+     * 更新活动信息
+     * @param activityDto
+     * @return
+     */
+    ResponseResult updateActivity(ActivityDto activityDto);
 }

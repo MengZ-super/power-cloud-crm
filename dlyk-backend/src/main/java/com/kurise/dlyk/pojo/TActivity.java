@@ -4,6 +4,7 @@ import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.TableField;
 import lombok.Data;
 
@@ -51,21 +52,25 @@ public class TActivity implements Serializable {
     /**
      * 活动创建时间
      */
+    @TableField(fill = FieldFill.INSERT)
     private Date createTime;
 
     /**
      * 活动创建人
      */
+    @TableField(fill = FieldFill.INSERT)
     private Integer createBy;
 
     /**
      * 活动编辑时间
      */
+    @TableField(fill = FieldFill.INSERT_UPDATE)
     private Date editTime;
 
     /**
      * 活动编辑人
      */
+    @TableField(fill = FieldFill.INSERT_UPDATE)
     private Integer editBy;
 
     /**

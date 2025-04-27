@@ -11,7 +11,7 @@ import type {Page} from "@/type/pageType.ts";
 const tableData = ref<Partial<User[]>>([])
 // 分页参数模型
 const pagination = ref<Page>({
-  currentPage: 1,
+  page: 1,
   pageSize: 10,
   total: 0
 })
@@ -32,7 +32,7 @@ const userForm = ref<Partial<User>>({
   accountNoLocked: 1,
   accountEnabled: 1,
 })
-// 表单校验规则模型
+// 表单校验规则
 const userRules = ref<FormRules<User>>({
   name: [
     {required: true, message: '请输入姓名', trigger: 'blur'},
@@ -123,22 +123,24 @@ const detail = (id: number) => {
 /**
  * 跳转到新增用户表单页面
  */
-const handleAdd = () => {
+const handleAdd = (userFormRef: FormInstance | undefined) => {
   nextTick(() => {
     /*
      Element UI/Element Plus 中，resetFields()
      是表单组件提供的一个内置方法，用于重置表单字段为初始值
      */
-    userForm.value = {}
-    userFormRef.value?.resetFields();
+    userFormRef?.resetFields();
   })
   dialogVisible.value = true
 }
 /**
- * 编辑用户
+ * 跳转到编辑用户表单页面
  * @param id
+ * @param userFormRef
  */
-const handleEdit = async (id: number) => {
+const handleEdit = async (id: number, userFormRef: FormInstance | undefined) => {
+  // 清空校验状态
+  userFormRef?.clearValidate()
   dialogVisible.value = true
   const resp = await getUserById(id);
   userForm.value = resp.data
@@ -146,22 +148,31 @@ const handleEdit = async (id: number) => {
 /**
  * 新增用户 或者 编辑用户
  */
-const submitUserForm = async () => {
-  // resp已经是后端的响应了 code、data、msg
-  if (userForm.value.id ?? 0 > 0) {
-    const resp = await editUser(userForm.value)
-    if (resp.code == 200) {
-      messageTip(resp.data, "success")
+const submitUserForm = async (userFormRef: FormInstance | undefined) => {
+  if (!userFormRef) return
+
+  await userFormRef.validate(async (valid: boolean, fields: any) => {
+    // 表单校验通过则处理业务逻辑
+    if (valid) {
+      // resp已经是后端的响应了 code、data、msg
+      if (userForm.value.id ?? 0 > 0) {
+        const resp = await editUser(userForm.value)
+        if (resp.code == 200) {
+          messageTip(resp.data, "success")
+        }
+      } else {
+        const resp = await addUser(userForm.value);
+        if (resp.code == 200) {
+          messageTip(resp.data, "success")
+        }
+      }
+      // 路由页面刷新
+      reload?.()
+      dialogVisible.value = false
+    } else {
+      console.log('表单校验失败', fields)
     }
-  } else {
-    const resp = await addUser(userForm.value);
-    if (resp.code == 200) {
-      messageTip(resp.data, "success")
-    }
-  }
-  // 路由页面刷新
-  reload?.()
-  dialogVisible.value = false
+  })
 }
 /**
  * 删除用户
@@ -222,9 +233,10 @@ onMounted(async () => {
 })
 </script>
 <template>
+  <!-- 按钮 -->
   <div class="user-list-container">
     <div class="action-buttons">
-      <el-button type="primary" @click="handleAdd()" size="large" class="action-btn">
+      <el-button type="primary" @click="handleAdd(userFormRef)" size="large" class="action-btn">
         <el-icon>
           <Plus/>
         </el-icon>
@@ -258,7 +270,8 @@ onMounted(async () => {
               </el-icon>
               详情
             </el-button>
-            <el-button link type="warning" size="default" @click="handleEdit(scope.row.id)" class="table-action-btn">
+            <el-button link type="warning" size="default" @click="handleEdit(scope.row.id,userFormRef)"
+                       class="table-action-btn">
               <el-icon>
                 <Edit/>
               </el-icon>
@@ -284,7 +297,7 @@ onMounted(async () => {
           layout="prev, pager, next, jumper, total"
           :total="pagination.total"
           :page-size="pagination.pageSize"
-          :current-page="pagination.currentPage"
+          :current-page="pagination.page"
           @prev-click="handlePageChange"
           @next-click="handlePageChange"
           @current-change="handlePageChange"/>
@@ -394,9 +407,11 @@ onMounted(async () => {
         </el-select>
       </el-form-item>
     </el-form>
+
+    <!--  提交 取消按钮  -->
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="submitUserForm" type="primary" size="large" class="submit-btn">
+        <el-button @click="submitUserForm(userFormRef)" type="primary" size="large" class="submit-btn">
           <el-icon>
             <Check/>
           </el-icon>

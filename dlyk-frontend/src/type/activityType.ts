@@ -5,10 +5,14 @@ export interface Activity {
     id: number;
 
     /**
-     * 活动所属人ID
+     * 活动负责人名称
      */
     owner: string;
 
+    /**
+     * 活动负责人ID
+     */
+    ownerId: number;
     /**
      * 活动名称
      */

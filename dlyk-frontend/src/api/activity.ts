@@ -1,5 +1,5 @@
 import request from "@/utils/request.ts";
-import type {SearchActivity} from "@/type/activityType.ts";
+import type {Activity, SearchActivity} from "@/type/activityType.ts";
 
 /**
  * 活动列表分页查询
@@ -35,6 +35,41 @@ export async function getActivityList(page: number, pageSize: number, conditions
 export async function getActivityOwnerList() {
     try {
         return await request.get('/activity/owner')
+    } catch (e) {
+        console.log(e)
+    }
+}
+
+/**
+ * 录入市场活动
+ * @param activityForm
+ */
+export async function addActivity(activityForm: Partial<Activity>) {
+    try {
+        return await request.post('/activity', activityForm)
+    } catch (e) {
+        console.log(e)
+    }
+}
+/**
+ * 编辑市场活动
+ * @param activityForm
+ */
+export async function editActivity(activityForm: Partial<Activity>) {
+    try {
+        return await request.put('/activity', activityForm)
+    } catch (e) {
+        console.log(e)
+    }
+}
+
+/**
+ * 根据id查询市场活动
+ * @param id
+ */
+export async function getActivityById(id: number) {
+    try {
+        return await request.get(`/activity/${id}`)
     } catch (e) {
         console.log(e)
     }

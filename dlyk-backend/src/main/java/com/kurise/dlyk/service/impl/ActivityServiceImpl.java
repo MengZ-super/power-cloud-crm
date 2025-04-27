@@ -1,18 +1,26 @@
 package com.kurise.dlyk.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.kurise.dlyk.constants.Constants;
+import com.kurise.dlyk.dto.ActivityDto;
 import com.kurise.dlyk.dto.ActivityPageQueryDto;
 import com.kurise.dlyk.enums.CodeEnum;
 import com.kurise.dlyk.mapper.TActivityMapper;
+import com.kurise.dlyk.mapper.TActivityRemarkMapper;
 import com.kurise.dlyk.mapper.TUserMapper;
 import com.kurise.dlyk.pojo.TActivity;
+import com.kurise.dlyk.pojo.TActivityRemark;
 import com.kurise.dlyk.pojo.TUser;
 import com.kurise.dlyk.result.PageResponseResult;
 import com.kurise.dlyk.result.ResponseResult;
 import com.kurise.dlyk.service.ActivityService;
 import com.kurise.dlyk.utils.RedisUtils;
+import com.kurise.dlyk.vo.ActivityDetailsRespVO;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.CachePut;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
@@ -20,6 +28,7 @@ import org.springframework.util.CollectionUtils;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
@@ -34,9 +43,13 @@ public class ActivityServiceImpl implements ActivityService {
     @Autowired
     private TUserMapper tUserMapper;
 
+    @Autowired
+    private TActivityRemarkMapper tActivityRemarkMapper;
+
     /**
      * 活动列表分页查询+条件查询
      * 缓存思路：给每个分页构建一个缓存 key
+     *
      * @param pageQueryDto
      * @return
      */
@@ -127,6 +140,78 @@ public class ActivityServiceImpl implements ActivityService {
         redisUtils.expire(Constants.REDIS_OWNER_KEY, 1, TimeUnit.DAYS);
 
         return ResponseResult.OK(ownerList);
+    }
+
+    /**
+     * 录入市场活动
+     *
+     * @param activityDto
+     * @return
+     */
+    @Override
+    @CacheEvict(value = "activity:List", allEntries = true)
+    public ResponseResult addActivity(ActivityDto activityDto) {
+        if (activityDto == null) {
+            ResponseResult.FAIL(CodeEnum.PARAMS_IS_EMPTY);
+        }
+        assert activityDto != null;
+        activityDto.setId(null);
+        TActivity tActivity = new TActivity();
+        BeanUtils.copyProperties(activityDto, tActivity);
+        activityMapper.insert(tActivity);
+        return ResponseResult.OK();
+    }
+
+    /**
+     * 根据活动Id查询活动详情
+     *
+     * @param id 活动Id
+     * @return
+     */
+    @Override
+    public ResponseResult getActivityById(Integer id) {
+        // 活动Id判空
+        if (id == null) {
+            return ResponseResult.FAIL(CodeEnum.PARAMS_IS_EMPTY);
+        }
+        // 返回到前端的VO对象
+        ActivityDetailsRespVO activityDetailsRespVO = new ActivityDetailsRespVO();
+
+        TActivity tActivity = activityMapper.selectByPrimaryKey(id);
+        BeanUtils.copyProperties(tActivity, activityDetailsRespVO);
+        // 根据活动负责人Id查询活动负责人
+        TUser tUser = tUserMapper.selectById(tActivity.getOwnerId());
+        activityDetailsRespVO.setOwner(tUser.getName());
+
+        LambdaQueryWrapper<TActivityRemark> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(TActivityRemark::getActivityId, id);
+        // 查询活动对应的备注列表，一个活动可以对应多个备注
+        List<TActivityRemark> tActivityRemarks = tActivityRemarkMapper.selectList(wrapper);
+        // 备注列表返回到前端
+        activityDetailsRespVO.setNoteContent(tActivityRemarks.stream().map(TActivityRemark::getNoteContent).collect(Collectors.toList()));
+
+        return ResponseResult.OK(activityDetailsRespVO);
+    }
+
+    /**
+     * 更新活动信息
+     *
+     * @param activityDto
+     * @return
+     */
+    @Override
+    @CacheEvict(value = "activity:List", allEntries = true)
+    public ResponseResult updateActivity(ActivityDto activityDto) {
+        if (activityDto == null) {
+            return ResponseResult.FAIL(CodeEnum.PARAMS_IS_EMPTY);
+        }
+        TActivity tActivity = new TActivity();
+        BeanUtils.copyProperties(activityDto, tActivity);
+        int updated = activityMapper.updateById(tActivity);
+        if (updated != 1) {
+            return ResponseResult.FAIL(CodeEnum.DATA_ACCESS_EXCEPTION);
+        }
+        return ResponseResult.OK();
     }
 
     // 构建缓存key，包含查询条件

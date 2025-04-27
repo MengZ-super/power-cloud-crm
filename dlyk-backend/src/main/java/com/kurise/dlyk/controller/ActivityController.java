@@ -1,13 +1,12 @@
 package com.kurise.dlyk.controller;
 
+import com.kurise.dlyk.dto.ActivityDto;
 import com.kurise.dlyk.dto.ActivityPageQueryDto;
 import com.kurise.dlyk.dto.PageQueryDto;
 import com.kurise.dlyk.result.ResponseResult;
 import com.kurise.dlyk.service.ActivityService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/activity")
@@ -33,5 +32,35 @@ public class ActivityController {
     @GetMapping("/owner")
     public ResponseResult getOwnerList() {
         return activityService.getOwnerList();
+    }
+
+    /**
+     * 录入市场活动
+     * @param activityDto
+     * @return
+     */
+    @PostMapping
+    public ResponseResult addActivity(@RequestBody ActivityDto activityDto) {
+        return activityService.addActivity(activityDto);
+    }
+
+    /**
+     * 根据活动Id查询活动详情
+     * @param id
+     * @return
+     */
+    @GetMapping("/{id}")
+    public ResponseResult getActivityById(@PathVariable Integer id) {
+        return activityService.getActivityById(id);
+    }
+    /**
+     * 更新活动信息
+     *
+     * @param activityDto
+     * @return
+     */
+    @PutMapping
+    public ResponseResult updateActivity(@RequestBody ActivityDto activityDto) {
+        return activityService.updateActivity(activityDto);
     }
 }

@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class UserInfoRespVO extends TUser {
+public class UserDetailsRespVO extends TUser {
 
     private String createUser;
 

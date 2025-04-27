@@ -31,11 +31,16 @@ const routes: Array<RouteRecordRaw> = [
             {
                 path: 'activity',
                 name: 'ActivityView',
-                component: () => import('@/views/ActivityView.vue'),
+                component: () => import('@/views/activity/ActivityView.vue'),
                 meta: {
-                    title: '活动详情',
+                    title: '市场活动',
                 },
             },
+            {
+                path: 'activity/:id',
+                name: 'ActivityDetailView',
+                component: () => import('@/views/activity/ActivityDetailView.vue'),
+            }
         ]
     },
 ];
