@@ -3,13 +3,16 @@ package com.kurise.dlyk.vo;
 import com.kurise.dlyk.pojo.TActivity;
 import lombok.Data;
 
-import java.util.List;
-
 @Data
 public class ActivityDetailsRespVO extends TActivity {
 
     /**
-     * 活动备注
+     * 该条活动记录的创建人
      */
-    private List<String> noteContent;
+    private String createActivityUser;
+
+    /**
+     * 该条活动记录的最近编辑人
+     */
+    private String editActivityUser;
 }

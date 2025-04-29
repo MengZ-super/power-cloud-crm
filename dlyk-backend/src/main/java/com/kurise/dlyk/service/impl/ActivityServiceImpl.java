@@ -1,16 +1,14 @@
 package com.kurise.dlyk.service.impl;
 
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.kurise.dlyk.constants.Constants;
-import com.kurise.dlyk.dto.ActivityDto;
-import com.kurise.dlyk.dto.ActivityPageQueryDto;
+import com.kurise.dlyk.dto.request.ActivityAddOrUpdateDto;
+import com.kurise.dlyk.dto.query.ActivityPageQueryDto;
 import com.kurise.dlyk.enums.CodeEnum;
 import com.kurise.dlyk.mapper.TActivityMapper;
 import com.kurise.dlyk.mapper.TActivityRemarkMapper;
 import com.kurise.dlyk.mapper.TUserMapper;
 import com.kurise.dlyk.pojo.TActivity;
-import com.kurise.dlyk.pojo.TActivityRemark;
 import com.kurise.dlyk.pojo.TUser;
 import com.kurise.dlyk.result.PageResponseResult;
 import com.kurise.dlyk.result.ResponseResult;
@@ -20,7 +18,6 @@ import com.kurise.dlyk.vo.ActivityDetailsRespVO;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CacheEvict;
-import org.springframework.cache.annotation.CachePut;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
@@ -28,7 +25,6 @@ import org.springframework.util.CollectionUtils;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
@@ -54,7 +50,7 @@ public class ActivityServiceImpl implements ActivityService {
      * @return
      */
     @Override
-    @Cacheable(value = "activity:List", key = "#pageQueryDto.cacheKey()")
+    // @Cacheable(value = "activity:List", key = "#pageQueryDto.cacheKey()")
     public ResponseResult list(ActivityPageQueryDto pageQueryDto) {
         // 1. 检查分页参数
         if (pageQueryDto == null) {
@@ -150,7 +146,7 @@ public class ActivityServiceImpl implements ActivityService {
      */
     @Override
     @CacheEvict(value = "activity:List", allEntries = true)
-    public ResponseResult addActivity(ActivityDto activityDto) {
+    public ResponseResult addActivity(ActivityAddOrUpdateDto activityDto) {
         if (activityDto == null) {
             ResponseResult.FAIL(CodeEnum.PARAMS_IS_EMPTY);
         }
@@ -169,27 +165,14 @@ public class ActivityServiceImpl implements ActivityService {
      * @return
      */
     @Override
+    // @Cacheable(value = "activity:Details", key = "#id")
     public ResponseResult getActivityById(Integer id) {
         // 活动Id判空
         if (id == null) {
             return ResponseResult.FAIL(CodeEnum.PARAMS_IS_EMPTY);
         }
         // 返回到前端的VO对象
-        ActivityDetailsRespVO activityDetailsRespVO = new ActivityDetailsRespVO();
-
-        TActivity tActivity = activityMapper.selectByPrimaryKey(id);
-        BeanUtils.copyProperties(tActivity, activityDetailsRespVO);
-        // 根据活动负责人Id查询活动负责人
-        TUser tUser = tUserMapper.selectById(tActivity.getOwnerId());
-        activityDetailsRespVO.setOwner(tUser.getName());
-
-        LambdaQueryWrapper<TActivityRemark> wrapper = new LambdaQueryWrapper<>();
-        wrapper.eq(TActivityRemark::getActivityId, id);
-        // 查询活动对应的备注列表，一个活动可以对应多个备注
-        List<TActivityRemark> tActivityRemarks = tActivityRemarkMapper.selectList(wrapper);
-        // 备注列表返回到前端
-        activityDetailsRespVO.setNoteContent(tActivityRemarks.stream().map(TActivityRemark::getNoteContent).collect(Collectors.toList()));
-
+        ActivityDetailsRespVO activityDetailsRespVO = activityMapper.selectDetailsById(id);
         return ResponseResult.OK(activityDetailsRespVO);
     }
 
@@ -201,7 +184,7 @@ public class ActivityServiceImpl implements ActivityService {
      */
     @Override
     @CacheEvict(value = "activity:List", allEntries = true)
-    public ResponseResult updateActivity(ActivityDto activityDto) {
+    public ResponseResult updateActivity(ActivityAddOrUpdateDto activityDto) {
         if (activityDto == null) {
             return ResponseResult.FAIL(CodeEnum.PARAMS_IS_EMPTY);
         }

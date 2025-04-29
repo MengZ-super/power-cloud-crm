@@ -1,7 +1,7 @@
 package com.kurise.dlyk.service;
 
-import com.kurise.dlyk.dto.PageQueryDto;
-import com.kurise.dlyk.dto.UserDto;
+import com.kurise.dlyk.dto.query.PageQueryDto;
+import com.kurise.dlyk.dto.request.UserAddOrUpdateDto;
 import com.kurise.dlyk.pojo.TUser;
 import com.kurise.dlyk.result.PageResponseResult;
 import com.kurise.dlyk.result.ResponseResult;
@@ -19,9 +19,9 @@ public interface UserService extends UserDetailsService {
 
     TUser getById(Integer id);
 
-    void addUser(UserDto userDto);
+    void addUser(UserAddOrUpdateDto userAddOrUpdateDto);
 
-    void updateUser(UserDto userDto);
+    void updateUser(UserAddOrUpdateDto userAddOrUpdateDto);
 
     void deleteUserById(Integer id);
 

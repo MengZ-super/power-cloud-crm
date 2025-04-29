@@ -118,7 +118,6 @@ const handlePageChange = (page: number) => {
  */
 const detail = (id: number) => {
   router.push('/dashboard/user/' + id)
-  console.log('id=' + id)
 }
 /**
  * 跳转到新增用户表单页面

@@ -8,6 +8,7 @@ import type {Page} from "@/type/pageType.ts";
 import type {FormInstance, FormRules} from "element-plus";
 import {cloneDeep} from 'lodash';
 import {messageTip} from "@/utils/message.ts";
+import router from "@/router";
 // 表单引用对象
 const ruleFormRef = ref<FormInstance>()
 // 活动表单数据
@@ -166,7 +167,9 @@ const handleAdd = () => {
   }
   dialogFormVisible.value = true
 }
-// 打开编辑活动对话框
+/**
+ * 打开编辑活动对话框
+ */
 const handleEdit = async (id: number) => {
   const resp = await getActivityById(id);
   activityDialogForm.value = resp.data
@@ -182,7 +185,6 @@ const submitActivityForm = async (ruleFormRef: FormInstance | undefined) => {
     if (valid) {
       // 编辑活动 先根据Id查询详情 是根据活动Id查询的 如果有id就是编辑活动
       if (activityDialogForm.value.id ?? 0 > 0) {
-        // todo
         const resp = await editActivity(activityDialogForm.value);
         if (resp.code == 200) {
           messageTip('修改成功', "success")
@@ -207,6 +209,9 @@ const submitActivityForm = async (ruleFormRef: FormInstance | undefined) => {
       console.log('提交失败!', fields)
     }
   })
+}
+const detail = (id: number) => {
+  router.push('/dashboard/activity/' + id)
 }
 onMounted(async () => {
   await fetchData(1, 10)
@@ -330,6 +335,7 @@ onMounted(async () => {
         size="small"
         class="custom-table"
         v-loading="loading"
+        height="500px"
     >
       <el-table-column type="selection" width="55" align="center"/>
       <el-table-column type="index" label="序号" width="60" align="center"/>
@@ -341,6 +347,7 @@ onMounted(async () => {
       <el-table-column prop="createTime" label="创建时间" show-overflow-tooltip align="center"/>
       <el-table-column prop="options" label="操作" width="240" align="center">
         <template #default="scope">
+          <!--  (scope.row.id)指当前表格行数据对象中的id字段  前面已经使用了分页查询查后端的数据返回前端的表格上 因此 scope.row.id与后端的活动的Id对应上      -->
           <el-button link type="primary" size="default" @click="detail(scope.row.id)" class="table-action-btn">
             <el-icon>
               <View/>

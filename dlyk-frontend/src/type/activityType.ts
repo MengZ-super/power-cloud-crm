@@ -46,7 +46,7 @@ export interface Activity {
     /**
      * 活动创建人
      */
-    createBy: number;
+    createActivityUser: string;
 
     /**
      * 活动编辑时间
@@ -56,7 +56,7 @@ export interface Activity {
     /**
      * 活动编辑人
      */
-    editBy: number;
+    editActivityUser: string;
 
 }
 

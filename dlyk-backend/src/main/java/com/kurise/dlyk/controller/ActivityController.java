@@ -1,8 +1,7 @@
 package com.kurise.dlyk.controller;
 
-import com.kurise.dlyk.dto.ActivityDto;
-import com.kurise.dlyk.dto.ActivityPageQueryDto;
-import com.kurise.dlyk.dto.PageQueryDto;
+import com.kurise.dlyk.dto.request.ActivityAddOrUpdateDto;
+import com.kurise.dlyk.dto.query.ActivityPageQueryDto;
 import com.kurise.dlyk.result.ResponseResult;
 import com.kurise.dlyk.service.ActivityService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -40,7 +39,7 @@ public class ActivityController {
      * @return
      */
     @PostMapping
-    public ResponseResult addActivity(@RequestBody ActivityDto activityDto) {
+    public ResponseResult addActivity(@RequestBody ActivityAddOrUpdateDto activityDto) {
         return activityService.addActivity(activityDto);
     }
 
@@ -60,7 +59,8 @@ public class ActivityController {
      * @return
      */
     @PutMapping
-    public ResponseResult updateActivity(@RequestBody ActivityDto activityDto) {
+    public ResponseResult updateActivity(@RequestBody ActivityAddOrUpdateDto activityDto) {
         return activityService.updateActivity(activityDto);
     }
+
 }

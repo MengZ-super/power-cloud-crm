@@ -1,4 +1,4 @@
-package com.kurise.dlyk.dto;
+package com.kurise.dlyk.dto.query;
 
 import lombok.Data;
 
@@ -42,7 +42,7 @@ public class ActivityPageQueryDto implements Serializable {
      */
     public String cacheKey() {
         // 线程安全的日期格式化（每次调用new实例）
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMdd");
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
 
         return String.format("%s:%s:%s:%s:%s:%d:%d",
                 Objects.toString(owner, "null"),       // 处理String

@@ -1,9 +1,9 @@
-package com.kurise.dlyk.dto;
+package com.kurise.dlyk.dto.request;
 
 import lombok.Data;
 
 @Data
-public class UserDto {
+public class UserAddOrUpdateDto {
     /**
      * 主键
      */

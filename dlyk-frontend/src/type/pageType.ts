@@ -3,4 +3,5 @@ export interface Page {
     page: number,
     pageSize: number,
     total: number,
+    // records: any[]
 }

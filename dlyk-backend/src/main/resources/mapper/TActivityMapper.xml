@@ -87,6 +87,18 @@
             </if>
         </where>
     </select>
+<!--  根据活动Id查询活动详情=>单次JOIN查询<=活动单表全部字段、活动负责人 记录创建人 记录编辑人  -->
+    <select id="selectDetailsById" resultType="com.kurise.dlyk.vo.ActivityDetailsRespVO">
+        select ta.*,
+               tu1.name as owner,
+               tu2.name as createActivityUser,
+               tu3.name as editActivityUser
+        from t_activity ta
+                 left join t_user tu1 on ta.owner_id = tu1.id
+                 left join t_user tu2 on ta.create_by = tu2.id
+                 left join t_user tu3 on ta.edit_by = tu3.id
+        where ta.id = #{id}
+    </select>
 
     <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
         delete

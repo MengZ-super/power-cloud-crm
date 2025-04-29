@@ -89,7 +89,7 @@ const rules = ref<FormRules<LoginFormData>>({
 const login = async () => {
   // 调用表单引用ruleFormRef的验证方法( validate)
   if (!ruleFormRef.value) return;
-  ruleFormRef.value.validate(async (valid) => {
+  await ruleFormRef.value.validate(async (valid) => {
     if (valid) {
       try {
         const response = await userLogin({

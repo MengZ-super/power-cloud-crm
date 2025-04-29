@@ -1,6 +1,5 @@
-package com.kurise.dlyk.dto;
+package com.kurise.dlyk.dto.request;
 
-import com.kurise.dlyk.pojo.TActivity;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -12,7 +11,7 @@ import java.util.List;
  * 新增或编辑活动 DTO
  */
 @Data
-public class ActivityDto  implements Serializable {
+public class ActivityAddOrUpdateDto implements Serializable {
 
     private Integer id;
 

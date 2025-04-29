@@ -23,6 +23,40 @@
     from t_activity_remark t_activity_remark
     where t_activity_remark.id = #{id,jdbcType=INTEGER}
   </select>
+<!--  查询当前活动的备注列表 （包括备注人和编辑人） 以及只查看当前登录用户的备注，其他用户备注的不可以看-->
+    <select id="selectRemarkPage" resultType="com.kurise.dlyk.vo.ActivityRemarkListRespVO">
+        select tr.*,
+        tu1.name as createUser,
+        tu2.name as editUser
+        from t_activity_remark tr
+        left join t_user tu1 on tr.create_by = tu1.id
+        left join t_user tu2 on tr.edit_by = tu2.id
+        <where>
+            <if test="activityId != null">
+                and tr.activity_id = #{activityId,jdbcType=INTEGER}
+            </if>
+            <if test="userId != null">
+                and tr.create_by = #{userId}
+            </if>
+            and (tr.deleted = 0 or tr.deleted is null)  <!-- 添加括号确保逻辑正确 -->
+        </where>
+        limit #{page,jdbcType=INTEGER}, #{pageSize,jdbcType=INTEGER}
+    </select>
+  <select id="selectRemarkCounts" resultType="java.lang.Long">
+    select count(*)
+    from t_activity_remark tr
+    left join t_user tu1 on tr.create_by = tu1.id
+    left join t_user tu2 on tr.edit_by = tu2.id
+    <where>
+      <if test="dto.activityId != null">
+        and tr.activity_id = #{dto.activityId}
+      </if>
+      <if test="userId != null">
+        and tr.create_by = #{userId}
+      </if>
+      and (tr.deleted = 0 or tr.deleted is null)
+    </where>
+  </select>
   <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
     delete from t_activity_remark
     where id = #{id,jdbcType=INTEGER}

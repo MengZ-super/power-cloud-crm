@@ -2,14 +2,13 @@ package com.kurise.dlyk.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.kurise.dlyk.dto.PageQueryDto;
-import com.kurise.dlyk.dto.UserDto;
+import com.kurise.dlyk.dto.query.PageQueryDto;
+import com.kurise.dlyk.dto.request.UserAddOrUpdateDto;
 import com.kurise.dlyk.enums.CodeEnum;
 import com.kurise.dlyk.mapper.TRoleMapper;
 import com.kurise.dlyk.mapper.TUserMapper;
 import com.kurise.dlyk.mapper.TUserRoleMapper;
 import com.kurise.dlyk.pojo.TUser;
-import com.kurise.dlyk.pojo.TUserRole;
 import com.kurise.dlyk.result.PageResponseResult;
 import com.kurise.dlyk.result.ResponseResult;
 import com.kurise.dlyk.service.UserService;
@@ -119,14 +118,14 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public void addUser(UserDto userDto) {
-        if (userDto == null) {
+    public void addUser(UserAddOrUpdateDto userAddOrUpdateDto) {
+        if (userAddOrUpdateDto == null) {
             throw new RuntimeException(CodeEnum.PARAMS_IS_EMPTY.getMsg());
         }
         // 防止主键重复
-        userDto.setId(null);
+        userAddOrUpdateDto.setId(null);
         TUser tUser = new TUser();
-        BeanUtils.copyProperties(userDto, tUser);
+        BeanUtils.copyProperties(userAddOrUpdateDto, tUser);
         tUser.setLoginPwd(passwordEncoder.encode(tUser.getLoginPwd()));
         int insert = tUserMapper.insert(tUser);
         if (insert != 1) {
@@ -135,12 +134,12 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public void updateUser(UserDto userDto) {
-        if (userDto == null) {
+    public void updateUser(UserAddOrUpdateDto userAddOrUpdateDto) {
+        if (userAddOrUpdateDto == null) {
             throw new RuntimeException(CodeEnum.PARAMS_IS_EMPTY.getMsg());
         }
         TUser tUser = new TUser();
-        BeanUtils.copyProperties(userDto, tUser);
+        BeanUtils.copyProperties(userAddOrUpdateDto, tUser);
         int update = tUserMapper.updateById(tUser);
         if (update != 1) {
             throw new RuntimeException(CodeEnum.DATA_ACCESS_EXCEPTION.getMsg());

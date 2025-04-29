@@ -5,12 +5,10 @@ import {onMounted} from "vue";
 import {getUserInfo, userLogout} from "@/api/user.ts";
 import type {User} from "@/type/userType.ts";
 import router from "@/router";
-
-const route = useRoute();
 import {useTokenStore} from "@/store/userStore.ts";
 import {messageTip} from "@/utils/message.ts";
-import {useRouter} from "vue-router";
 
+const route = useRoute();
 const isCollapse = ref<boolean>(false);
 const isRouterAlive = ref<boolean>(true)
 
@@ -116,7 +114,7 @@ provide('reload', () => {
       <el-main class="content">
         <div class="content-wrapper">
           <!--页面刷新-->
-          <router-view v-if="isRouterAlive"></router-view>
+          <router-view v-if="isRouterAlive"  :key="route.fullPath"></router-view>
         </div>
       </el-main>
 

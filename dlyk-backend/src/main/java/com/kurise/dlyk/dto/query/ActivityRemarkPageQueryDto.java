@@ -1,0 +1,9 @@
+package com.kurise.dlyk.dto.query;
+
+import lombok.Data;
+
+@Data
+public class ActivityRemarkPageQueryDto extends PageQueryDto {
+    // 活动备注Id
+    private Integer activityId;
+}

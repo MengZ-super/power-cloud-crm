@@ -1,8 +1,9 @@
 package com.kurise.dlyk.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.kurise.dlyk.dto.ActivityPageQueryDto;
+import com.kurise.dlyk.dto.query.ActivityPageQueryDto;
 import com.kurise.dlyk.pojo.TActivity;
+import com.kurise.dlyk.vo.ActivityDetailsRespVO;
 import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
@@ -35,4 +36,11 @@ public interface TActivityMapper extends BaseMapper<TActivity> {
      * @return
      */
     Long selectCountByCondition(@Param("dto") ActivityPageQueryDto pageQueryDto);
+
+    /**
+     * 根据Id查询活动详情
+     * @param id
+     * @return
+     */
+    ActivityDetailsRespVO selectDetailsById(Integer id);
 }

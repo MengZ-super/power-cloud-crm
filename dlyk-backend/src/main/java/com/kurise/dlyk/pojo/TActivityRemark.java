@@ -2,6 +2,9 @@ package com.kurise.dlyk.pojo;
 
 import java.io.Serializable;
 import java.util.Date;
+
+import com.baomidou.mybatisplus.annotation.FieldFill;
+import com.baomidou.mybatisplus.annotation.TableField;
 import lombok.Data;
 
 /**
@@ -28,21 +31,25 @@ public class TActivityRemark implements Serializable {
     /**
      * 备注创建时间
      */
+    @TableField(fill = FieldFill.INSERT)
     private Date createTime;
 
     /**
      * 备注创建人
      */
+    @TableField(fill = FieldFill.INSERT)
     private Integer createBy;
 
     /**
      * 备注编辑时间
      */
+    @TableField(fill = FieldFill.INSERT_UPDATE)
     private Date editTime;
 
     /**
      * 备注编辑人
      */
+    @TableField(fill = FieldFill.INSERT_UPDATE)
     private Integer editBy;
 
     /**
