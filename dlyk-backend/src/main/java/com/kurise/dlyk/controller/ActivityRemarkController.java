@@ -7,7 +7,7 @@ import com.kurise.dlyk.result.ResponseResult;
 import com.kurise.dlyk.service.ActivityRemarkService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-
+// todo 2025年4月30日 添加逻辑删除
 @RestController
 @RequestMapping("/activity/remark")
 public class ActivityRemarkController {

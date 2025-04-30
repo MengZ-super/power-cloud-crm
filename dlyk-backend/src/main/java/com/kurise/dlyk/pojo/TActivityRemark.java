@@ -5,6 +5,7 @@ import java.util.Date;
 
 import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableLogic;
 import lombok.Data;
 
 /**
@@ -53,8 +54,10 @@ public class TActivityRemark implements Serializable {
     private Integer editBy;
 
     /**
+     * 逻辑删除
      * 删除状态（0或者null正常，1删除）
      */
+    @TableLogic
     private Integer deleted;
 
     private static final long serialVersionUID = 1L;
