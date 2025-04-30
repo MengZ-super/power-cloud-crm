@@ -124,6 +124,10 @@ export async function deleteUser(id: number) {
 /**
  * 批量删除用户
  * @param ids
+ * @description delete请求是这样定义的 :
+ * return service.delete<ApiResponse<T>>(url, config).then((res) => res.data as T); // 强制类型断言
+ * 这里为什么要使用 data 因为 ids在这里当做请求体去发送 如果直接传ids会被当成config对象 无法正常处理
+ * 所以使用data封装 后在service.delete中会自动处理成请求体
  */
 export async function batchDeleteUser(ids: number[]) {
     try {

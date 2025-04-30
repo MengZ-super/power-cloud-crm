@@ -14,7 +14,9 @@ import com.kurise.dlyk.result.ResponseResult;
 import com.kurise.dlyk.service.UserService;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
+import org.springframework.dao.DataAccessException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -156,7 +158,7 @@ public class UserServiceImpl implements UserService {
         if (Optional.ofNullable(tUser).isPresent()) {
             tUserMapper.deleteById(tUser.getId());
         } else {
-
+            throw new RuntimeException(CodeEnum.DATA_ACCESS_EXCEPTION.getMsg());
         }
     }
 
@@ -168,6 +170,7 @@ public class UserServiceImpl implements UserService {
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
+    @CacheEvict(value = "user:list:page", allEntries = true)
     public ResponseResult batchDelUser(List<Integer> ids) {
         ids.forEach(id -> {
             TUser tUser = tUserMapper.selectById(id);
@@ -177,7 +180,7 @@ public class UserServiceImpl implements UserService {
         });
         // 批量删除
         int i = tUserMapper.deleteByIds(ids);
-        if (i == 0) {
+        if (i != ids.size()) {
             return ResponseResult.FAIL(CodeEnum.DATA_ACCESS_EXCEPTION);
         }
         return ResponseResult.OK();

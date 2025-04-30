@@ -51,6 +51,7 @@ export async function addActivity(activityForm: Partial<Activity>) {
         console.log(e)
     }
 }
+
 /**
  * 编辑市场活动
  * @param activityForm
@@ -70,6 +71,34 @@ export async function editActivity(activityForm: Partial<Activity>) {
 export async function getActivityById(id: number) {
     try {
         return await request.get(`/activity/${id}`)
+    } catch (e) {
+        console.log(e)
+    }
+}
+
+/**
+ * 批量删除市场活动
+ * @param ids
+ * @description delete请求是这样定义的 :
+ * return service.delete<ApiResponse<T>>(url, config).then((res) => res.data as T); // 强制类型断言
+ * 这里为什么要使用 data 因为 ids在这里当做请求体去发送 如果直接传ids会被当成config对象 无法正常处理
+ * 所以使用data封装 后在service.delete中会自动处理成请求体
+ */
+export async function deleteBatchActivity(ids: number[]) {
+    try {
+        return await request.delete('/activity/batch', {data: ids})
+    } catch (e) {
+        console.log(e)
+    }
+}
+
+/**
+ * 根据活动ID删除活动
+ * @param id
+ */
+export async function deleteActivity(id: number) {
+    try {
+        return await request.delete(`/activity/${id}`)
     } catch (e) {
         console.log(e)
     }

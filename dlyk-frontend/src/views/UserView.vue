@@ -212,7 +212,7 @@ const handleBatchDel = async () => {
     console.log('code', resp.code)
     messageTip('批量删除成功', "success")
   } else {
-    messageTip('批量删除失败', "error")
+    messageTip(resp.msg, "error")
   }
   // 从当前页面重新获取数据 用户体验良好
   await fetchData(pagination.value.page)

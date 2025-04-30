@@ -197,6 +197,43 @@ public class ActivityServiceImpl implements ActivityService {
         return ResponseResult.OK();
     }
 
+    /**
+     * 批量删除活动
+     *
+     * @param ids
+     * @return
+     */
+    @Override
+    public ResponseResult batchDeleteActivity(List<Integer> ids) {
+        if (ids == null || ids.isEmpty()) {
+            return ResponseResult.FAIL(CodeEnum.PARAMS_IS_EMPTY);
+        }
+        // 返回成功删除的记录数
+        int deleted = activityMapper.deleteByIds(ids);
+        if (deleted != ids.size()) {
+            return ResponseResult.FAIL(CodeEnum.DATA_ACCESS_EXCEPTION);
+        }
+        return ResponseResult.OK();
+    }
+
+    /**
+     * 根据活动Id删除活动
+     *
+     * @param id
+     * @return
+     */
+    @Override
+    public ResponseResult deleteActivity(Integer id) {
+        if (id == null) {
+            return ResponseResult.FAIL(CodeEnum.PARAMS_IS_EMPTY);
+        }
+        int deleted = activityMapper.deleteById(id);
+        if (deleted != 1) {
+            return ResponseResult.FAIL(CodeEnum.DATA_ACCESS_EXCEPTION);
+        }
+        return ResponseResult.OK();
+    }
+
     // 构建缓存key，包含查询条件
     private String buildCacheKey(ActivityPageQueryDto dto) {
         StringBuilder keyBuilder = new StringBuilder(Constants.REDIS_ACTIVITY_KEY);

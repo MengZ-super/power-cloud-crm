@@ -3,14 +3,24 @@
 import type {Activity, SearchActivity} from "@/type/activityType.ts";
 import {Delete, Edit, Plus, View} from "@element-plus/icons-vue";
 import {onMounted} from "vue";
-import {addActivity, editActivity, getActivityById, getActivityList, getActivityOwnerList} from "@/api/activity.ts";
+import {
+  addActivity, deleteActivity,
+  deleteBatchActivity,
+  editActivity,
+  getActivityById,
+  getActivityList,
+  getActivityOwnerList
+} from "@/api/activity.ts";
 import type {Page} from "@/type/pageType.ts";
 import type {FormInstance, FormRules} from "element-plus";
 import {cloneDeep} from 'lodash';
-import {messageTip} from "@/utils/message.ts";
+import {messageAlert, messageTip} from "@/utils/message.ts";
 import router from "@/router";
+import {usePaginationStore} from "@/store/paginationStore.ts";
 // 表单引用对象
 const ruleFormRef = ref<FormInstance>()
+// 分页信息store
+const paginationStore = usePaginationStore();
 // 活动表单数据
 const activityForm = ref<Partial<Activity>>({
   owner: '',
@@ -26,7 +36,7 @@ const activityForm = ref<Partial<Activity>>({
 // 活动表单数据 深拷贝-用于新增和编辑活动对话框
 const activityDialogForm = ref<Partial<Activity>>(cloneDeep(activityForm.value))
 // 活动表格只需要少数字段 排除少数字段
-type SafeData = Omit<Activity, 'id' | 'editTime' | 'createBy' | 'editBy'>;
+type SafeData = Omit<Activity, 'editTime' | 'createBy' | 'editBy'>;
 // 活动表格数据
 const activityTableData = ref<SafeData[]>([])
 // 分页参数模型
@@ -175,6 +185,31 @@ const handleEdit = async (id: number) => {
   activityDialogForm.value = resp.data
   dialogFormVisible.value = true
 }
+// 搜集活动Id 用于批量删除
+const activityIds = ref<number[]>([])
+/**
+ * 活动表格多选
+ * @param selection
+ */
+const handleSelectionChange = (selection: any[]) => {
+  activityIds.value = []
+  selection.forEach(data => {
+    activityIds.value.push(data.id)
+  })
+}
+/**
+ * 活动批量删除
+ */
+const handleBatchDel = async () => {
+  const resp = await deleteBatchActivity(activityIds.value);
+  if (resp.code == 200) {
+    messageAlert('已删除多个市场活动', "系统提醒")
+  } else {
+    messageTip('批量删除失败', "error")
+  }
+  // 路由页面刷新
+  reload?.()
+}
 /**
  * 新增或者编辑活动
  */
@@ -210,8 +245,28 @@ const submitActivityForm = async (ruleFormRef: FormInstance | undefined) => {
     }
   })
 }
+/**
+ * 活动详情
+ * @param id
+ */
 const detail = (id: number) => {
   router.push('/dashboard/activity/' + id)
+}
+/**
+ * 单个删除活动
+ * @param id
+ */
+const handleDel = async (id: number) => {
+  paginationStore.setPage(pagination.value.page)
+
+  const resp = await deleteActivity(id);
+  if (resp.code == 200) {
+    messageTip('删除成功', "success")
+  } else {
+    messageTip(resp.msg, "error")
+  }
+  // 回到之前删除备注所在的页码 用户体验良好
+  handlePageChange(paginationStore.getPage())
 }
 onMounted(async () => {
   await fetchData(1, 10)
@@ -330,6 +385,7 @@ onMounted(async () => {
     <el-table
         :data="activityTableData"
         stripe
+        highlight-current-row
         style="width: 100%"
         @selection-change="handleSelectionChange"
         size="small"

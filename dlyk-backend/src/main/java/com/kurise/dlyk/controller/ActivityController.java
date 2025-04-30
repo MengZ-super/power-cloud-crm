@@ -7,6 +7,8 @@ import com.kurise.dlyk.service.ActivityService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/activity")
 public class ActivityController {
@@ -16,6 +18,7 @@ public class ActivityController {
 
     /**
      * 活动列表分页查询
+     *
      * @param pageQueryDto
      * @return
      */
@@ -26,6 +29,7 @@ public class ActivityController {
 
     /**
      * 获取负责人列表
+     *
      * @return
      */
     @GetMapping("/owner")
@@ -35,6 +39,7 @@ public class ActivityController {
 
     /**
      * 录入市场活动
+     *
      * @param activityDto
      * @return
      */
@@ -45,6 +50,7 @@ public class ActivityController {
 
     /**
      * 根据活动Id查询活动详情
+     *
      * @param id
      * @return
      */
@@ -52,6 +58,7 @@ public class ActivityController {
     public ResponseResult getActivityById(@PathVariable Integer id) {
         return activityService.getActivityById(id);
     }
+
     /**
      * 更新活动信息
      *
@@ -63,4 +70,24 @@ public class ActivityController {
         return activityService.updateActivity(activityDto);
     }
 
+    /**
+     * 批量删除活动
+     *
+     * @param ids
+     * @return
+     */
+    @DeleteMapping("/batch")
+    public ResponseResult batchDeleteActivity(@RequestBody List<Integer> ids) {
+        return activityService.batchDeleteActivity(ids);
+    }
+    /**
+     * 根据活动Id删除活动
+     *
+     * @param id
+     * @return
+     */
+    @DeleteMapping("/{id}")
+    public ResponseResult deleteActivity(@PathVariable Integer id) {
+        return activityService.deleteActivity(id);
+    }
 }

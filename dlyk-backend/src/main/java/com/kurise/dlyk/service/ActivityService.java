@@ -4,6 +4,8 @@ import com.kurise.dlyk.dto.request.ActivityAddOrUpdateDto;
 import com.kurise.dlyk.dto.query.ActivityPageQueryDto;
 import com.kurise.dlyk.result.ResponseResult;
 
+import java.util.List;
+
 public interface ActivityService {
     /**
      * 活动列表分页查询
@@ -38,4 +40,17 @@ public interface ActivityService {
      * @return
      */
     ResponseResult updateActivity(ActivityAddOrUpdateDto activityDto);
+    /**
+     * 批量删除活动
+     * @param ids
+     * @return
+     */
+    ResponseResult batchDeleteActivity(List<Integer> ids);
+    /**
+     * 根据活动Id删除活动
+     *
+     * @param id
+     * @return
+     */
+    ResponseResult deleteActivity(Integer id);
 }
