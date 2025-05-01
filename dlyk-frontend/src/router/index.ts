@@ -12,7 +12,7 @@ const routes: Array<RouteRecordRaw> = [
         path: '/dashboard',
         name: 'Dashboard',
         component: () => import('@/views/Dashboard.vue'),
-        redirect: '/dashboard/user',
+        redirect: '/dashboard/clue',
         children: [
             {
                 path: 'user',
@@ -40,6 +40,11 @@ const routes: Array<RouteRecordRaw> = [
                 path: 'activity/:id',
                 name: 'ActivityDetailView',
                 component: () => import('@/views/activity/ActivityDetailView.vue'),
+            },
+            {
+                path: 'clue',
+                name: 'ClueView',
+                component: () => import('@/views/clue/ClueView.vue'),
             }
         ]
     },

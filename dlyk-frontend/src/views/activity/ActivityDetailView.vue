@@ -12,7 +12,7 @@ import {
   getActivityRemarkById,
   getActivityRemarkList
 } from "@/api/activityRemark.ts";
-import type {Page} from "@/type/pageType.ts";
+import type {Pagination} from "@/type/pageType.ts";
 import {usePaginationStore} from "@/store/paginationStore.ts";
 
 // 路由参数
@@ -56,7 +56,7 @@ const activityRemarkTableData = ref<ActivityRemark[]>([
   }
 ])
 // 分页参数模型
-const pagination = ref<Page>({
+const pagination = ref<Pagination>({
   page: 1,
   pageSize: 10,
   total: 0,

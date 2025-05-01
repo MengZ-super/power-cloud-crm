@@ -69,7 +69,7 @@ provide('reload', () => {
           :collapse="isCollapse"
           :collapse-transition="false"
           :default-active="route.path"
-          :default-openeds="['1']"
+          :default-openeds="['3']"
       >
         <el-sub-menu index="1">
           <template #title>
@@ -82,6 +82,12 @@ provide('reload', () => {
             <span>用户管理</span>
           </template>
           <el-menu-item index="/dashboard/user">用户详情</el-menu-item>
+        </el-sub-menu>
+        <el-sub-menu index="3">
+          <template #title>
+            <span>线索管理</span>
+          </template>
+          <el-menu-item index="/dashboard/clue">线索管理</el-menu-item>
         </el-sub-menu>
       </el-menu>
 

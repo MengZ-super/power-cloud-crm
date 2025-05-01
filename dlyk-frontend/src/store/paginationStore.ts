@@ -1,11 +1,11 @@
 import {defineStore} from "pinia";
-import type {Page} from "@/type/pageType.ts";
+import type {Pagination} from "@/type/pageType.ts";
 
 /**
  * 存储分页信息
  */
 export const usePaginationStore = defineStore('pagination', () => {
-    const pagination = ref<Page>({
+    const pagination = ref<Pagination>({
         page: 1,
         pageSize: 10,
         total: 0

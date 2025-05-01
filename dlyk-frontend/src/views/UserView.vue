@@ -6,11 +6,11 @@ import type {FormInstance, FormRules} from "element-plus";
 import type {User} from "@/type/userType.ts";
 import {messageConfirm, messageTip} from "@/utils/message.ts";
 import {Check, Close, Delete, Edit, Plus, View} from "@element-plus/icons-vue";
-import type {Page} from "@/type/pageType.ts";
+import type {Pagination} from "@/type/pageType.ts";
 // 用户列表表格
 const tableData = ref<Partial<User[]>>([])
 // 分页参数模型
-const pagination = ref<Page>({
+const pagination = ref<Pagination>({
   page: 1,
   pageSize: 10,
   total: 0

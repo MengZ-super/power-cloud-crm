@@ -1,5 +1,6 @@
 package com.kurise.dlyk.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.kurise.dlyk.constants.Constants;
 import com.kurise.dlyk.dto.request.ActivityAddOrUpdateDto;
@@ -9,6 +10,7 @@ import com.kurise.dlyk.mapper.TActivityMapper;
 import com.kurise.dlyk.mapper.TActivityRemarkMapper;
 import com.kurise.dlyk.mapper.TUserMapper;
 import com.kurise.dlyk.pojo.TActivity;
+import com.kurise.dlyk.pojo.TActivityRemark;
 import com.kurise.dlyk.pojo.TUser;
 import com.kurise.dlyk.result.PageResponseResult;
 import com.kurise.dlyk.result.ResponseResult;
@@ -20,6 +22,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 
 import java.util.HashMap;
@@ -204,16 +207,23 @@ public class ActivityServiceImpl implements ActivityService {
      * @return
      */
     @Override
+    @Transactional
     public ResponseResult batchDeleteActivity(List<Integer> ids) {
-        if (ids == null || ids.isEmpty()) {
+        if (CollectionUtils.isEmpty(ids)) {
             return ResponseResult.FAIL(CodeEnum.PARAMS_IS_EMPTY);
         }
-        // 返回成功删除的记录数
+        // 删除对应的活动备注 使用in语句 debug发现备注已经逻辑删除 没有问题
+        tActivityRemarkMapper.delete(
+                new LambdaQueryWrapper<>(TActivityRemark.class)
+                        .in(TActivityRemark::getActivityId, ids)
+        );
+        // todo 还需要删除互动线索
+        // 返回成功删除的记录数 这里报错
         int deleted = activityMapper.deleteByIds(ids);
-        if (deleted != ids.size()) {
+        if (deleted <= 0) {
             return ResponseResult.FAIL(CodeEnum.DATA_ACCESS_EXCEPTION);
         }
-        return ResponseResult.OK();
+        return ResponseResult.OK(deleted);
     }
 
     /**

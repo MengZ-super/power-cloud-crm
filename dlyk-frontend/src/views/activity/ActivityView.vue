@@ -11,16 +11,23 @@ import {
   getActivityList,
   getActivityOwnerList
 } from "@/api/activity.ts";
-import type {Page} from "@/type/pageType.ts";
+import type {Pagination} from "@/type/pageType.ts";
 import type {FormInstance, FormRules} from "element-plus";
 import {cloneDeep} from 'lodash';
-import {messageAlert, messageTip} from "@/utils/message.ts";
+import {messageAlert, messageConfirm, messageTip} from "@/utils/message.ts";
 import router from "@/router";
 import {usePaginationStore} from "@/store/paginationStore.ts";
-// 表单引用对象
-const ruleFormRef = ref<FormInstance>()
+
+// ==================== 1. 类型定义 ====================
+
+// 活动表格只需要少数字段 排除少数字段
+type SafeData = Omit<Activity, 'editTime' | 'createBy' | 'editBy'>;
+
+// ==================== 2. 状态管理 ====================
 // 分页信息store
 const paginationStore = usePaginationStore();
+// 表单引用对象
+const ruleFormRef = ref<FormInstance>()
 // 活动表单数据
 const activityForm = ref<Partial<Activity>>({
   owner: '',
@@ -35,12 +42,11 @@ const activityForm = ref<Partial<Activity>>({
 })
 // 活动表单数据 深拷贝-用于新增和编辑活动对话框
 const activityDialogForm = ref<Partial<Activity>>(cloneDeep(activityForm.value))
-// 活动表格只需要少数字段 排除少数字段
-type SafeData = Omit<Activity, 'editTime' | 'createBy' | 'editBy'>;
+
 // 活动表格数据
 const activityTableData = ref<SafeData[]>([])
 // 分页参数模型
-const pagination = ref<Page>({
+const pagination = ref<Pagination>({
   page: 1,
   pageSize: 10,
   total: 0,
@@ -95,6 +101,9 @@ const rules = ref<FormRules<Activity>>({
 const dialogFormVisible = ref(false);
 // 接收reload函数 新增用户成功后刷新页面
 const reload = inject<Function>('reload');
+
+// ==================== 3. 业务逻辑 ====================
+
 // 日期时间选择器-禁用时间
 const disabledDate = (time: Date) => {
   return time.getTime() < Date.now()
@@ -198,17 +207,36 @@ const handleSelectionChange = (selection: any[]) => {
   })
 }
 /**
+ * 单个删除活动
+ * @param id
+ */
+const handleDel = async (id: number) => {
+  paginationStore.setPage(pagination.value.page)
+
+  const resp = await deleteActivity(id);
+  if (resp.code == 200) {
+    messageTip('删除成功', "success")
+  } else {
+    messageTip(resp.msg, "error")
+  }
+  // 回到之前删除所在的页码 用户体验良好
+  handlePageChange(paginationStore.getPage())
+}
+/**
  * 活动批量删除
  */
 const handleBatchDel = async () => {
-  const resp = await deleteBatchActivity(activityIds.value);
-  if (resp.code == 200) {
-    messageAlert('已删除多个市场活动', "系统提醒")
-  } else {
-    messageTip('批量删除失败', "error")
-  }
-  // 路由页面刷新
-  reload?.()
+  paginationStore.setPage(pagination.value.page)
+  await messageConfirm('确定删除活动?相关备注也将一并删除！操作不可逆!').then(async () => {
+    const resp = await deleteBatchActivity(activityIds.value);
+    if (resp.code == 200) {
+      messageAlert('已删除' + resp.data + '个市场活动', "系统提醒")
+    } else {
+      messageTip('批量删除失败', "error")
+    }
+  })
+  // 回到之前删除所在的页码 用户体验良好
+  handlePageChange(paginationStore.getPage())
 }
 /**
  * 新增或者编辑活动
@@ -252,22 +280,7 @@ const submitActivityForm = async (ruleFormRef: FormInstance | undefined) => {
 const detail = (id: number) => {
   router.push('/dashboard/activity/' + id)
 }
-/**
- * 单个删除活动
- * @param id
- */
-const handleDel = async (id: number) => {
-  paginationStore.setPage(pagination.value.page)
 
-  const resp = await deleteActivity(id);
-  if (resp.code == 200) {
-    messageTip('删除成功', "success")
-  } else {
-    messageTip(resp.msg, "error")
-  }
-  // 回到之前删除备注所在的页码 用户体验良好
-  handlePageChange(paginationStore.getPage())
-}
 onMounted(async () => {
   await fetchData(1, 10)
   await loadOwner()
