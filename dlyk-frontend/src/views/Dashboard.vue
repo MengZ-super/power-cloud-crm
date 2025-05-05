@@ -58,38 +58,40 @@ provide('reload', () => {
   <el-container class="dashboard-layout">
     <el-aside class="sidebar" :width="isCollapse?'64px':'200px'">
       <span class="top-title" v-if="!isCollapse">@动力云客系统</span>
+      <el-scrollbar>
+        <el-menu
+            active-text-color="#ffd04b"
+            background-color="#334157"
+            class="el-menu-vertical-demo"
+            text-color="#fff"
+            style="border-right: solid 0"
+            :router="true"
+            :collapse="isCollapse"
+            :collapse-transition="false"
+            :default-active="route.path"
+            :default-openeds="['3']"
+        >
+          <el-sub-menu index="1">
+            <template #title>
+              <span>市场活动</span>
+            </template>
+            <el-menu-item index="/dashboard/activity">活动详情</el-menu-item>
+          </el-sub-menu>
+          <el-sub-menu index="2">
+            <template #title>
+              <span>用户管理</span>
+            </template>
+            <el-menu-item index="/dashboard/user">用户详情</el-menu-item>
+          </el-sub-menu>
+          <el-sub-menu index="3">
+            <template #title>
+              <span>线索管理</span>
+            </template>
+            <el-menu-item index="/dashboard/clue">线索管理</el-menu-item>
+          </el-sub-menu>
+        </el-menu>
+      </el-scrollbar>
 
-      <el-menu
-          active-text-color="#ffd04b"
-          background-color="#334157"
-          class="el-menu-vertical-demo"
-          text-color="#fff"
-          style="border-right: solid 0"
-          :router="true"
-          :collapse="isCollapse"
-          :collapse-transition="false"
-          :default-active="route.path"
-          :default-openeds="['3']"
-      >
-        <el-sub-menu index="1">
-          <template #title>
-            <span>市场活动</span>
-          </template>
-          <el-menu-item index="/dashboard/activity">活动详情</el-menu-item>
-        </el-sub-menu>
-        <el-sub-menu index="2">
-          <template #title>
-            <span>用户管理</span>
-          </template>
-          <el-menu-item index="/dashboard/user">用户详情</el-menu-item>
-        </el-sub-menu>
-        <el-sub-menu index="3">
-          <template #title>
-            <span>线索管理</span>
-          </template>
-          <el-menu-item index="/dashboard/clue">线索管理</el-menu-item>
-        </el-sub-menu>
-      </el-menu>
 
     </el-aside>
 

@@ -1,6 +1,9 @@
 package com.kurise.dlyk.pojo;
 
 import java.io.Serializable;
+import java.util.List;
+
+import com.baomidou.mybatisplus.annotation.TableField;
 import lombok.Data;
 
 /**
@@ -28,6 +31,13 @@ public class TDicType implements Serializable {
      * 备注
      */
     private String remark;
+
+    /**
+     *
+     * 字典值集合
+     */
+    @TableField(exist = false)
+    private List<TDicValue> dicValues;
 
     private static final long serialVersionUID = 1L;
 }

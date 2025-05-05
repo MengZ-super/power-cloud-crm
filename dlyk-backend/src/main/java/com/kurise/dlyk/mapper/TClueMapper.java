@@ -1,13 +1,14 @@
 package com.kurise.dlyk.mapper;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.Constants;
 import com.kurise.dlyk.pojo.TClue;
 import com.kurise.dlyk.vo.CluePageQueryVO;
 import org.apache.ibatis.annotations.Param;
 
-public interface TClueMapper {
+public interface TClueMapper extends BaseMapper<TClue> {
     int deleteByPrimaryKey(Integer id);
 
     int insert(TClue record);

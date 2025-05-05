@@ -1,4 +1,4 @@
-package com.kurise.dlyk.config;
+package com.kurise.dlyk.config.mybatisplus;
 
 import com.baomidou.mybatisplus.core.handlers.MetaObjectHandler;
 import com.kurise.dlyk.pojo.TUser;

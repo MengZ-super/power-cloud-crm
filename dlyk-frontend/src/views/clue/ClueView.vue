@@ -1,9 +1,16 @@
 <script lang="ts" setup>
-import {Delete, Edit, View} from "@element-plus/icons-vue";
+import {Delete, Edit, UploadFilled, View} from "@element-plus/icons-vue";
 import type {Pagination} from "@/type/pageType.ts";
 import {usePaginationStore} from "@/store/paginationStore.ts";
 import type {Clue} from "@/type/clueType.ts";
-import {getClueList} from "@/api/clue.ts";
+import {getClueList, uploadClue} from "@/api/clue.ts";
+import type {UploadInstance, UploadRequestOptions} from "element-plus";
+import {messageTip} from "@/utils/message.ts";
+
+// ==================== 1. 类型定义 ====================
+
+
+// ==================== 2. 状态管理 ====================
 
 // 分页信息store
 const paginationStore = usePaginationStore();
@@ -13,10 +20,30 @@ const pagination = ref<Pagination>({
   pageSize: 10,
   total: 0,
 })
+const reload = inject<Function>('reload');
+// 录入线索(excel)对话框
+const importExcelDialogFormVisible = ref(false)
+// 线索表格数据模型
 const clueTableData = ref<Clue[]>()
-const handlePageChange = (page: number) => {
-  fetchClueListData(page,pagination.value.pageSize)
+// 文件上传引用对象
+const uploadRef = ref<UploadInstance>()
+
+// ==================== 3. 业务逻辑 ====================
+/**
+ * 导入线索Excel按钮
+ */
+const importExcel = () => {
+  importExcelDialogFormVisible.value = true
 }
+/**
+ * 分页组件处理
+ */
+const handlePageChange = (page: number) => {
+  fetchClueListData(page, pagination.value.pageSize)
+}
+/**
+ * 分页查询线索数据
+ */
 const fetchClueListData = async (page: number, pageSize: number) => {
   const resp = await getClueList(page, pageSize);
   pagination.value = {
@@ -26,6 +53,33 @@ const fetchClueListData = async (page: number, pageSize: number) => {
   }
   clueTableData.value = resp.data.records
 }
+/**
+ * 提交文件(对应导入按钮)
+ */
+const submitUpload = () => {
+  uploadRef.value!.submit()
+}
+/**
+ * 真正的上传文件业务逻辑
+ */
+const uploadFile = async (param: UploadRequestOptions) => {
+  // console.group('param', param)
+  const fileObj = param.file;
+  // FormData 仍然是文件上传最通用和推荐的方式
+  const formData = new FormData();
+  formData.append('file', fileObj);
+  const resp = await uploadClue(formData);
+  if (resp.code === 200) {
+    messageTip("导入成功", "success");
+  } else {
+    messageTip(resp.msg, "error");
+  }
+  uploadRef.value!.clearFiles();
+  reload?.()
+}
+/**
+ * 页面加载时获取数据
+ */
 onMounted(async () => {
   await fetchClueListData(1, 10)
 })
@@ -104,6 +158,49 @@ onMounted(async () => {
         @next-click="handlePageChange"
         @current-change="handlePageChange"/>
   </div>
+
+  <el-dialog v-model="importExcelDialogFormVisible" title="导入线索(Excel)" width="60%" draggable center>
+    <el-upload
+        class="upload-demo"
+        ref="uploadRef"
+        drag
+        multiple
+        :auto-upload="false"
+        :http-request="uploadFile"
+    >
+      <el-icon class="el-icon--upload">
+        <upload-filled/>
+      </el-icon>
+      <div class="el-upload__text">
+        拖拽文件到此处，或 <em>点击上传</em>
+      </div>
+      <template #tip>
+        <div class="el-upload__tip">
+          <el-card shadow="hover" style="border-radius: 8px;">
+            <div style="padding: 15px;">
+        <span>
+          重要提示
+        </span>
+              <ul class="ul-tip">
+                <li style="color: red">上传仅支持后缀名为
+                  <code class="li-code">.xls</code>或 <code class="li-code">.xlsx</code>的文件
+                </li>
+                <li>给定 Excel 文件的第一行将视为字段名</li>
+                <li>文件大小需 <strong style="color: #409EFF;">不超过 50MB</strong></li>
+                <li>日期格式：<code class="li-code">yyyy-MM-dd</code>
+                </li>
+                <li>日期时间格式：<code class="li-code">yyyy-MM-dd HH:mm:ss</code></li>
+              </ul>
+            </div>
+          </el-card>
+        </div>
+      </template>
+    </el-upload>
+    <el-button-group>
+      <el-button type="primary" @click="submitUpload">导入</el-button>
+      <el-button @click="importExcelDialogFormVisible = false">取消</el-button>
+    </el-button-group>
+  </el-dialog>
 </template>
 
 <style lang="scss" scoped>
@@ -170,6 +267,29 @@ onMounted(async () => {
   :deep(.el-pagination__total) {
     font-size: 13px;
     color: #606266;
+  }
+}
+
+span {
+  font-size: 18px;
+  font-weight: 600;
+  color: #303133;
+  font-family: 'Inter', 'PingFang SC', sans-serif;
+}
+
+.ul-tip {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #606266;
+  margin-top: 12px;
+  padding-left: 20px;
+  font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+
+  .li-code {
+    font-family: 'Courier New';
+    background: #f5f7fa;
+    padding: 2px 4px;
+    border-radius: 3px;
   }
 }
 </style>
