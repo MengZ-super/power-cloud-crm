@@ -58,6 +58,15 @@ const checkPhone = async (rule: any, value: string, callback: any) => {
   // 发送请求查询手机号是否存在
   resp.code === 200 ? callback() : callback(new Error(resp.msg))
 }
+/**
+ * 下次联系时间-日期时间选择器 禁掉过去的时间
+ * @param time
+ */
+const disabledDate = (time:Date) => {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return time.getTime() < today.getTime()
+}
 // 表单验证规则
 const clueRules = ref<FormRules<Clue>>({
   phone: [
@@ -449,9 +458,11 @@ onMounted(() => {
             <el-form-item label="下次联系时间" prop="nextContactTime" class="form-item">
               <el-date-picker
                   v-model="clueAddForm.nextContactTime"
-                  type="date"
+                  type="datetime"
+                  :disabled-date="disabledDate"
                   placeholder="请选择下次联系时间"
                   clearable
+                  value-format="YYYY-MM-DD h:m:s"
                   class="form-input-enhanced"
               />
             </el-form-item>
