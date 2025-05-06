@@ -53,4 +53,10 @@ public interface ActivityService {
      * @return
      */
     ResponseResult deleteActivity(Integer id);
+
+    /**
+     * 获取活动负责人的下拉选项（id，name）
+     * @return
+     */
+    ResponseResult getActivityNameOptions();
 }

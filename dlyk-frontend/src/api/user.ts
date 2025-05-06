@@ -36,7 +36,7 @@ export async function userLogin(data: any) {
 }
 
 /**
- * 获取登录用户信息接口
+ * 获取登录用户信息
  */
 export async function getUserInfo() {
     try {

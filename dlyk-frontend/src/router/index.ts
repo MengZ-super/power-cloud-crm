@@ -23,7 +23,6 @@ const routes: Array<RouteRecordRaw> = [
                 },
             },
             {
-                // 动态路由
                 path: 'user/:id',
                 name: 'UserDetailView',
                 component: () => import('@/views/UserDetailView.vue'),
@@ -45,7 +44,13 @@ const routes: Array<RouteRecordRaw> = [
                 path: 'clue',
                 name: 'ClueView',
                 component: () => import('@/views/clue/ClueView.vue'),
+            },
+            {
+                path:'clue/add',
+                name:'AddClueView',
+                component:()=>import('@/views/clue/AddClueView.vue')
             }
+
         ]
     },
 ];

@@ -103,3 +103,15 @@ export async function deleteActivity(id: number) {
         console.log(e)
     }
 }
+
+/**
+ * 获取活动名称下拉框选型
+ * @param id
+ */
+export async function getActivityNameOps() {
+    try {
+        return await request.get('/activity/nameOptions')
+    } catch (e) {
+        console.log(e)
+    }
+}

@@ -100,7 +100,7 @@ export interface Clue {
      */
     intentionProduct?: number;
     /**
-     * 意向产品鸣潮
+     * 意向产品名称
      */
     intentionProductName?: string;
 

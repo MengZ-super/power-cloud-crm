@@ -4,23 +4,33 @@ import com.alibaba.excel.EasyExcel;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.extension.toolkit.Db;
 import com.kurise.dlyk.dto.query.PageQueryDto;
+import com.kurise.dlyk.dto.request.ClueAddDto;
 import com.kurise.dlyk.enums.CodeEnum;
 import com.kurise.dlyk.listener.UploadDataListener;
 import com.kurise.dlyk.mapper.TClueMapper;
 import com.kurise.dlyk.pojo.TClue;
+import com.kurise.dlyk.pojo.TUser;
 import com.kurise.dlyk.result.PageResponseResult;
 import com.kurise.dlyk.result.ResponseResult;
 import com.kurise.dlyk.service.ClueService;
+import com.kurise.dlyk.utils.SpringContextHolder;
 import com.kurise.dlyk.vo.CluePageQueryVO;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.Cacheable;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.io.InputStream;
+import java.util.Optional;
 
 @Service
-public class ClueServiceImpl implements ClueService {
+public class ClueServiceImpl extends ServiceImpl<TClueMapper, TClue> implements ClueService {
 
     @Autowired
     private TClueMapper clueMapper;
@@ -33,11 +43,56 @@ public class ClueServiceImpl implements ClueService {
      */
     @Override
     public ResponseResult uploadClueExcel(InputStream inputStream) {
-        //链式编程，3个参数, 第一个参数是要读取的Excel文件，第二个参数是Excel模板类，第三个参数是文件读取的监听器
+        // 链式编程，3个参数, 第一个参数是要读取的Excel文件，第二个参数是Excel模板类，第三个参数是文件读取的监听器
         EasyExcel.read(inputStream, TClue.class, new UploadDataListener(clueMapper))
                 .sheet()
                 .doRead();
         return ResponseResult.OK();
+    }
+
+    /**
+     * 手机号是否已经录入过
+     *
+     * @param phone
+     */
+    @Override
+    public ResponseResult phoneExist(String phone) {
+        if (phone == null) {
+            return ResponseResult.FAIL(CodeEnum.PARAMS_IS_EMPTY);
+        }
+        Optional<TClue> tClue = lambdaQuery()
+                .eq(TClue::getPhone, phone)
+                .oneOpt();
+        if (tClue.isPresent()) {
+            return ResponseResult.FAIL(CodeEnum.PHONE_EXIST);
+        }
+        return ResponseResult.OK();
+    }
+
+    /**
+     * 录入线索
+     *
+     * @param dto
+     */
+    @Override
+    public ResponseResult addClue(ClueAddDto dto) {
+        // todo
+        if (dto == null) {
+            return ResponseResult.FAIL(CodeEnum.PARAMS_IS_EMPTY);
+        }
+        TClue tClue = new TClue();
+        BeanUtils.copyProperties(dto, tClue);
+        // 换个写法
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        // 匿名接口直接返回
+        if (authentication instanceof AnonymousAuthenticationToken) {
+            return null;
+        }
+        if (Optional.ofNullable(authentication).isPresent()) {
+            TUser user = (TUser) authentication.getPrincipal();
+            tClue.setOwnerId(user.getId());
+        }
+        return Db.save(tClue) ? ResponseResult.OK() : ResponseResult.FAIL();
     }
 
     /**
@@ -57,7 +112,7 @@ public class ClueServiceImpl implements ClueService {
         IPage<TClue> page = new Page<>(pageQueryDto.getPage(), pageQueryDto.getPageSize());
         LambdaQueryWrapper<TClue> wrapper = new LambdaQueryWrapper<>();
         // 拼接SQL片段
-        IPage<CluePageQueryVO> resultPage = clueMapper.selectCluePageWithJoin(page,wrapper);
+        IPage<CluePageQueryVO> resultPage = clueMapper.selectCluePageWithJoin(page, wrapper);
 
         PageResponseResult result = new PageResponseResult();
         result.setCurrentPage(resultPage.getCurrent());

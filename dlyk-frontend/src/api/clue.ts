@@ -1,4 +1,5 @@
 import request from "@/utils/request.ts";
+import type {Clue} from "@/type/clueType.ts";
 
 /**
  * 线索管理分页查询
@@ -20,6 +21,52 @@ export async function getClueList(page: number, pageSize: number) {
 export async function uploadClue(formData: FormData) {
     try {
         return request.post('/clue/upload', formData)
+    } catch (e) {
+        console.log(e)
+    }
+}
+
+/**
+ * 根据字典类型编码获取字典值 比如 根据 intentionState获取意向状态：无意向，有意向，意向不明
+ * @param typeCode
+ */
+export async function getDicValueByTypeCode(typeCode: string) {
+    try {
+        return request.get(`/dicValue/${typeCode}`)
+    } catch (e) {
+        console.log(e)
+    }
+}
+
+/**
+ * 获取意向产品
+ */
+export async function getProductOps(){
+    try {
+        return request.get('/product/nameOptions')
+    } catch (e) {
+        console.log(e)
+    }
+}
+
+/**
+ * 手机好是否已经录入过
+ * @param phone
+ */
+export async function phoneExist(phone: string) {
+    try {
+        return request.get('/clue/phone',{params:{phone}})
+    } catch (e) {
+        console.log(e)
+    }
+}
+/**
+ * 录入线索（新增）
+ * @param clueAddForm
+ */
+export async function addClue(clueAddForm: Clue) {
+    try {
+        return request.post('/clue',clueAddForm)
     } catch (e) {
         console.log(e)
     }

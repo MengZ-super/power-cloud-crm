@@ -14,7 +14,7 @@ import java.util.Collections;
 import java.util.List;
 
 @Service
-public class DicTypeServiceImpl extends ServiceImpl<TDicTypeMapper, TDicType> implements DicTypeService  {
+public class DicTypeServiceImpl extends ServiceImpl<TDicTypeMapper, TDicType> implements DicTypeService {
 
     @Autowired
     private TDicTypeMapper dicTypeMapper;
@@ -22,6 +22,7 @@ public class DicTypeServiceImpl extends ServiceImpl<TDicTypeMapper, TDicType> im
 
     /**
      * 刷新字典数据
+     *
      * @return
      */
     @Override
@@ -31,18 +32,20 @@ public class DicTypeServiceImpl extends ServiceImpl<TDicTypeMapper, TDicType> im
     }
 
     @Override
-    @Cacheable(value = "dicCache",key = "'allDicValues'")
-    public List<TDicType> selectAllDicValue(){
-       return dicTypeMapper.selectAll();
+    @Cacheable(value = "dicCache", key = "'allDicValues'")
+    public List<TDicType> selectAllDicValue() {
+        return dicTypeMapper.selectAll();
     }
 
     /**
      * 根据字典类型查询字典值（带缓存）
+     * 该方法作用：找到的 TDicType 对象中提取 dicValues 列表
+     *
      * @param typeCode
      * @return
      */
     @Override
-    @Cacheable(value = "dicCache", key = "#typeCode")
+    // @Cacheable(value = "dicCache", key = "#typeCode")
     public List<TDicValue> getDicValuesByType(String typeCode) {
         List<TDicType> allDicTypes = selectAllDicValue(); // 从缓存获取全部数据
         return allDicTypes.stream()
@@ -53,9 +56,10 @@ public class DicTypeServiceImpl extends ServiceImpl<TDicTypeMapper, TDicType> im
     }
 
     /**
-     * 按字典类型和名称查询 ID（带缓存）
+     * 按字典类型和名称查询 字典值表的ID（带缓存）
+     *
      * @param typeCode 字典类型，比如：称呼
-     * @param name 字典名称,比如：先生、女士等等
+     * @param name     字典名称,比如：先生、女士等等
      */
     @Override
     @Cacheable(value = "dicCache", key = "#typeCode+':'+#name")

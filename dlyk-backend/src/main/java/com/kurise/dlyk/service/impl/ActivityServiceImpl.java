@@ -244,6 +244,21 @@ public class ActivityServiceImpl implements ActivityService {
         return ResponseResult.OK();
     }
 
+    /**
+     * 获取活动负责人的下拉选项（id，name）
+     *
+     * @return
+     */
+    @Override
+    public ResponseResult getActivityNameOptions() {
+        List<TActivity> selectList = activityMapper.selectList(
+                new LambdaQueryWrapper<>(TActivity.class)
+                        .select(TActivity::getId,TActivity::getName)
+                        .orderByAsc(TActivity::getId)
+        );
+        return ResponseResult.OK(selectList);
+    }
+
     // 构建缓存key，包含查询条件
     private String buildCacheKey(ActivityPageQueryDto dto) {
         StringBuilder keyBuilder = new StringBuilder(Constants.REDIS_ACTIVITY_KEY);

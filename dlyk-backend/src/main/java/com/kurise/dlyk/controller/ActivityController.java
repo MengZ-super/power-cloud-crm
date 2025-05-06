@@ -90,4 +90,14 @@ public class ActivityController {
     public ResponseResult deleteActivity(@PathVariable Integer id) {
         return activityService.deleteActivity(id);
     }
+
+
+    /**
+     * 获取活动负责人的下拉选项（id，name）
+     * @return
+     */
+    @GetMapping("/nameOptions")
+    public ResponseResult getActivityNameOptions(){
+        return activityService.getActivityNameOptions();
+    }
 }

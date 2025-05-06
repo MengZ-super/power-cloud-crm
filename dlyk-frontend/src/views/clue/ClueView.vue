@@ -6,6 +6,7 @@ import type {Clue} from "@/type/clueType.ts";
 import {getClueList, uploadClue} from "@/api/clue.ts";
 import type {UploadInstance, UploadRequestOptions} from "element-plus";
 import {messageTip} from "@/utils/message.ts";
+import router from "@/router";
 
 // ==================== 1. 类型定义 ====================
 
@@ -34,6 +35,12 @@ const uploadRef = ref<UploadInstance>()
  */
 const importExcel = () => {
   importExcelDialogFormVisible.value = true
+}
+/**
+ * 录入线索按钮
+ */
+const addClue = () => {
+  router.push('/dashboard/clue/add')
 }
 /**
  * 分页组件处理

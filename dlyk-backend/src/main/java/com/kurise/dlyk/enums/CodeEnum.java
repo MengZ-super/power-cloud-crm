@@ -32,7 +32,7 @@ public enum CodeEnum {
     ACCESS_DENIED(500, "权限不足"),
 
 
-    ;
+    PHONE_EXIST(500, "手机号已经存在");
 
     // 结果码
     private int code;
