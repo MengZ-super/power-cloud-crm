@@ -11,7 +11,7 @@ import java.io.Serializable;
  * 分页查询
  */
 @Data
-public class PageQueryDto implements Serializable {
+public class BasePageQueryDto implements Serializable {
 
     private Integer page;
 

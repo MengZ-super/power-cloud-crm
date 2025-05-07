@@ -11,17 +11,6 @@ import java.util.List;
 
 @Mapper
 public interface TActivityRemarkMapper extends BaseMapper<TActivityRemark> {
-    int deleteByPrimaryKey(Integer id);
-
-    int insert(TActivityRemark record);
-
-    int insertSelective(TActivityRemark record);
-
-    TActivityRemark selectByPrimaryKey(Integer id);
-
-    int updateByPrimaryKeySelective(TActivityRemark record);
-
-    int updateByPrimaryKey(TActivityRemark record);
 
     /**
      * 备注列表分页查询

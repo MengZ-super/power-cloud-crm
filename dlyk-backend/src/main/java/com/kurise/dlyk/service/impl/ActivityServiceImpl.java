@@ -3,7 +3,7 @@ package com.kurise.dlyk.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.kurise.dlyk.constants.Constants;
-import com.kurise.dlyk.dto.request.ActivityAddOrUpdateDto;
+import com.kurise.dlyk.dto.request.ActivityAddOrUpdateDTO;
 import com.kurise.dlyk.dto.query.ActivityPageQueryDto;
 import com.kurise.dlyk.enums.CodeEnum;
 import com.kurise.dlyk.mapper.TActivityMapper;
@@ -20,7 +20,6 @@ import com.kurise.dlyk.vo.ActivityDetailsRespVO;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CacheEvict;
-import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
@@ -149,7 +148,7 @@ public class ActivityServiceImpl implements ActivityService {
      */
     @Override
     @CacheEvict(value = "activity:List", allEntries = true)
-    public ResponseResult addActivity(ActivityAddOrUpdateDto activityDto) {
+    public ResponseResult addActivity(ActivityAddOrUpdateDTO activityDto) {
         if (activityDto == null) {
             ResponseResult.FAIL(CodeEnum.PARAMS_IS_EMPTY);
         }
@@ -187,7 +186,7 @@ public class ActivityServiceImpl implements ActivityService {
      */
     @Override
     @CacheEvict(value = "activity:List", allEntries = true)
-    public ResponseResult updateActivity(ActivityAddOrUpdateDto activityDto) {
+    public ResponseResult updateActivity(ActivityAddOrUpdateDTO activityDto) {
         if (activityDto == null) {
             return ResponseResult.FAIL(CodeEnum.PARAMS_IS_EMPTY);
         }

@@ -17,7 +17,7 @@ const routes: Array<RouteRecordRaw> = [
             {
                 path: 'user',
                 name: 'UserView',
-                component: () => import('@/views/UserView.vue'),
+                component: () => import('@/views/user/UserView.vue'),
                 meta: {
                     title: '用户管理',
                 },
@@ -25,7 +25,7 @@ const routes: Array<RouteRecordRaw> = [
             {
                 path: 'user/:id',
                 name: 'UserDetailView',
-                component: () => import('@/views/UserDetailView.vue'),
+                component: () => import('@/views/user/UserDetailView.vue'),
             },
             {
                 path: 'activity',
@@ -49,6 +49,11 @@ const routes: Array<RouteRecordRaw> = [
                 path:'clue/add',
                 name:'AddClueView',
                 component:()=>import('@/views/clue/AddClueView.vue')
+            },
+            {
+                path:'clue/details/:id',
+                name:'ClueDetailsView',
+                component:()=>import('@/views/clue/ClueDetailsView.vue')
             }
 
         ]

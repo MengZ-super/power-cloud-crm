@@ -1,7 +1,7 @@
 package com.kurise.dlyk.service.impl;
 
 import com.kurise.dlyk.dto.query.ActivityRemarkPageQueryDto;
-import com.kurise.dlyk.dto.request.ActivityRemarkDto;
+import com.kurise.dlyk.dto.request.ActivityRemarkDTO;
 import com.kurise.dlyk.enums.CodeEnum;
 import com.kurise.dlyk.mapper.TActivityRemarkMapper;
 import com.kurise.dlyk.pojo.TActivityRemark;
@@ -91,7 +91,7 @@ public class ActivityRemarkServiceImpl implements ActivityRemarkService {
      * @return
      */
     @Override
-    public ResponseResult updateActivityRemark(ActivityRemarkDto dto) {
+    public ResponseResult updateActivityRemark(ActivityRemarkDTO dto) {
         if (dto == null) {
             return ResponseResult.FAIL(CodeEnum.PARAMS_IS_EMPTY);
         }

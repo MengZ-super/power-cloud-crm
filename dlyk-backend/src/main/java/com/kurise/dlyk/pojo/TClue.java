@@ -16,7 +16,7 @@ import lombok.Data;
  * t_clue
  */
 @Data
-// 未加上@ExcelProperty注解，不参与读写 todo 报错：无法转换为Integer类型
+// 未加上@ExcelProperty注解，不参与读写
 @ExcelIgnoreUnannotated
 public class TClue implements Serializable {
     /**

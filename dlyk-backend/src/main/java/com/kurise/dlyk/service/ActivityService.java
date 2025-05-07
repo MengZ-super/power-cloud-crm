@@ -1,6 +1,6 @@
 package com.kurise.dlyk.service;
 
-import com.kurise.dlyk.dto.request.ActivityAddOrUpdateDto;
+import com.kurise.dlyk.dto.request.ActivityAddOrUpdateDTO;
 import com.kurise.dlyk.dto.query.ActivityPageQueryDto;
 import com.kurise.dlyk.result.ResponseResult;
 
@@ -25,7 +25,7 @@ public interface ActivityService {
      * @param activityDto
      * @return
      */
-    ResponseResult addActivity(ActivityAddOrUpdateDto activityDto);
+    ResponseResult addActivity(ActivityAddOrUpdateDTO activityDto);
 
     /**
      * 查询活动详情
@@ -39,7 +39,7 @@ public interface ActivityService {
      * @param activityDto
      * @return
      */
-    ResponseResult updateActivity(ActivityAddOrUpdateDto activityDto);
+    ResponseResult updateActivity(ActivityAddOrUpdateDTO activityDto);
     /**
      * 批量删除活动
      * @param ids

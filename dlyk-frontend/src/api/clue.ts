@@ -41,7 +41,7 @@ export async function getDicValueByTypeCode(typeCode: string) {
 /**
  * 获取意向产品
  */
-export async function getProductOps(){
+export async function getProductOps() {
     try {
         return request.get('/product/nameOptions')
     } catch (e) {
@@ -55,18 +55,31 @@ export async function getProductOps(){
  */
 export async function phoneExist(phone: string) {
     try {
-        return request.get('/clue/phone',{params:{phone}})
+        return request.get('/clue/phone', {params: {phone}})
     } catch (e) {
         console.log(e)
     }
 }
+
 /**
  * 录入线索（新增）
  * @param clueAddForm
  */
 export async function addClue(clueAddForm: Clue) {
     try {
-        return request.post('/clue',clueAddForm)
+        return request.post('/clue', clueAddForm)
+    } catch (e) {
+        console.log(e)
+    }
+}
+
+/**
+ * 根据线索Id查询详情
+ * @param id
+ */
+export async function getClueById(id: number) {
+    try {
+        return await request.get(`/clue/${id}`)
     } catch (e) {
         console.log(e)
     }

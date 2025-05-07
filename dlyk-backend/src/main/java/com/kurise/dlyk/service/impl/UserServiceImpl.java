@@ -2,8 +2,8 @@ package com.kurise.dlyk.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.kurise.dlyk.dto.query.PageQueryDto;
-import com.kurise.dlyk.dto.request.UserAddOrUpdateDto;
+import com.kurise.dlyk.dto.query.BasePageQueryDto;
+import com.kurise.dlyk.dto.request.UserAddOrUpdateDTO;
 import com.kurise.dlyk.enums.CodeEnum;
 import com.kurise.dlyk.mapper.TRoleMapper;
 import com.kurise.dlyk.mapper.TUserMapper;
@@ -16,7 +16,6 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
-import org.springframework.dao.DataAccessException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -69,7 +68,7 @@ public class UserServiceImpl implements UserService {
             value = "user:list:page",
             key = "'page:' + #pageQueryDto.page + ':size:' + #pageQueryDto.pageSize"
     )
-    public PageResponseResult selectPage(PageQueryDto pageQueryDto) {
+    public PageResponseResult selectPage(BasePageQueryDto pageQueryDto) {
         if (pageQueryDto == null) {
             throw new RuntimeException(CodeEnum.PAGE_IS_EMPTY.getMsg());
         }
@@ -120,7 +119,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public void addUser(UserAddOrUpdateDto userAddOrUpdateDto) {
+    public void addUser(UserAddOrUpdateDTO userAddOrUpdateDto) {
         if (userAddOrUpdateDto == null) {
             throw new RuntimeException(CodeEnum.PARAMS_IS_EMPTY.getMsg());
         }
@@ -136,7 +135,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public void updateUser(UserAddOrUpdateDto userAddOrUpdateDto) {
+    public void updateUser(UserAddOrUpdateDTO userAddOrUpdateDto) {
         if (userAddOrUpdateDto == null) {
             throw new RuntimeException(CodeEnum.PARAMS_IS_EMPTY.getMsg());
         }

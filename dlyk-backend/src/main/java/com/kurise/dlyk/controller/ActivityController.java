@@ -1,6 +1,6 @@
 package com.kurise.dlyk.controller;
 
-import com.kurise.dlyk.dto.request.ActivityAddOrUpdateDto;
+import com.kurise.dlyk.dto.request.ActivityAddOrUpdateDTO;
 import com.kurise.dlyk.dto.query.ActivityPageQueryDto;
 import com.kurise.dlyk.result.ResponseResult;
 import com.kurise.dlyk.service.ActivityService;
@@ -44,7 +44,7 @@ public class ActivityController {
      * @return
      */
     @PostMapping
-    public ResponseResult addActivity(@RequestBody ActivityAddOrUpdateDto activityDto) {
+    public ResponseResult addActivity(@RequestBody ActivityAddOrUpdateDTO activityDto) {
         return activityService.addActivity(activityDto);
     }
 
@@ -66,7 +66,7 @@ public class ActivityController {
      * @return
      */
     @PutMapping
-    public ResponseResult updateActivity(@RequestBody ActivityAddOrUpdateDto activityDto) {
+    public ResponseResult updateActivity(@RequestBody ActivityAddOrUpdateDTO activityDto) {
         return activityService.updateActivity(activityDto);
     }
 

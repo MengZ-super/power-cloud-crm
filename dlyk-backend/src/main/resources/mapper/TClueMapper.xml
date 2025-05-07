@@ -52,6 +52,30 @@
         <result column="t_clue_create_by" jdbcType="INTEGER" property="createBy"/>
         <result column="t_clue_edit_time" jdbcType="TIMESTAMP" property="editTime"/>
     </resultMap>
+    <resultMap id="ClueDetailsResultMap" type="com.kurise.dlyk.vo.ClueDetailsRespVO">
+        <id column="t_clue_id" jdbcType="INTEGER" property="id"/>
+        <result column="t_clue_full_name" jdbcType="VARCHAR" property="fullName"/>
+        <result column="appellation" jdbcType="INTEGER" property="appellation"/>
+        <result column="t_clue_phone" jdbcType="VARCHAR" property="phone"/>
+        <result column="t_clue_weixin" jdbcType="VARCHAR" property="weixin"/>
+        <result column="t_clue_qq" jdbcType="VARCHAR" property="qq"/>
+        <result column="t_clue_email" jdbcType="VARCHAR" property="email"/>
+        <result column="t_clue_age" jdbcType="INTEGER" property="age"/>
+        <result column="t_clue_job" jdbcType="VARCHAR" property="job"/>
+        <result column="t_clue_year_income" jdbcType="DECIMAL" property="yearIncome"/>
+        <result column="t_clue_address" jdbcType="VARCHAR" property="address"/>
+        <result column="needLoan" jdbcType="INTEGER" property="needLoan"/>
+        <result column="intentionState" jdbcType="INTEGER" property="intentionState"/>
+        <result column="intentionProduct" jdbcType="INTEGER" property="intentionProduct"/>
+        <result column="state" jdbcType="INTEGER" property="state"/>
+        <result column="source" jdbcType="INTEGER" property="source"/>
+        <result column="t_clue_description" jdbcType="VARCHAR" property="description"/>
+        <result column="t_clue_next_contact_time" jdbcType="TIMESTAMP" property="nextContactTime"/>
+        <result column="t_clue_create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="createBy" jdbcType="INTEGER" property="createBy"/>
+        <result column="t_clue_edit_time" jdbcType="TIMESTAMP" property="editTime"/>
+        <result column="editBy" jdbcType="INTEGER" property="editBy"/>
+    </resultMap>
     <sql id="Base_Column_List">
         t_clue
         .
@@ -66,12 +90,6 @@
     t_clue.create_time as t_clue_create_time, t_clue.create_by as t_clue_create_by, t_clue.edit_time as t_clue_edit_time, 
     t_clue.edit_by as t_clue_edit_by
     </sql>
-    <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
-        select
-        <include refid="Base_Column_List"/>
-        from t_clue t_clue
-        where t_clue.id = #{id,jdbcType=INTEGER}
-    </select>
     <!--  线索管理分页查询-->
     <select id="selectCluePageWithJoin" resultMap="CluePageQueryVOResultMap">
         select
@@ -99,11 +117,39 @@
             </if>
         </where>
     </select>
-    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
-        delete
+
+    <!-- 根据线索Id查询详情   -->
+    <select id="getClueById" resultMap="ClueDetailsResultMap">
+        select
+        <include refid="Base_Column_List"/>,
+        tu.name as owner,
+        ta.name as activity,
+        tdv1.type_value as appellation,
+        tdv2.type_value as needLoan,
+        tdv3.type_value as intentionState,
+        tp.name as intentionProduct,
+        tdv4.type_value as state,
+        tdv5.type_value as source,
+        tu2.name as createBy,
+        tu3.name as editBy
         from t_clue
-        where id = #{id,jdbcType=INTEGER}
-    </delete>
+        left join t_user tu on t_clue.owner_id = tu.id
+        left join t_activity ta on t_clue.activity_id = ta.id
+        left join t_dic_value tdv1 on t_clue.appellation = tdv1.id
+        left join t_dic_value tdv2 on t_clue.need_loan = tdv2.id
+        left join t_dic_value tdv3 on t_clue.intention_state = tdv3.id
+        left join t_product tp on t_clue.intention_product = tp.id
+        left join t_dic_value tdv4 on t_clue.state = tdv4.id
+        left join t_dic_value tdv5 on t_clue.source = tdv5.id
+        left join t_user tu2 on t_clue.create_by = tu2.id
+        left join t_user tu3 on t_clue.edit_by = tu3.id
+        <where>
+            <if test="id!=null">
+                t_clue.id = #{id,jdbcType=INTEGER}
+            </if>
+        </where>
+    </select>
+
     <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.kurise.dlyk.pojo.TClue"
             useGeneratedKeys="true">
         insert into t_clue (owner_id, activity_id, full_name,
@@ -123,252 +169,5 @@
                 #{createTime,jdbcType=TIMESTAMP}, #{createBy,jdbcType=INTEGER}, #{editTime,jdbcType=TIMESTAMP},
                 #{editBy,jdbcType=INTEGER})
     </insert>
-    <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.kurise.dlyk.pojo.TClue"
-            useGeneratedKeys="true">
-        insert into t_clue
-        <trim prefix="(" suffix=")" suffixOverrides=",">
-            <if test="ownerId != null">
-                owner_id,
-            </if>
-            <if test="activityId != null">
-                activity_id,
-            </if>
-            <if test="fullName != null">
-                full_name,
-            </if>
-            <if test="appellation != null">
-                appellation,
-            </if>
-            <if test="phone != null">
-                phone,
-            </if>
-            <if test="weixin != null">
-                weixin,
-            </if>
-            <if test="qq != null">
-                qq,
-            </if>
-            <if test="email != null">
-                email,
-            </if>
-            <if test="age != null">
-                age,
-            </if>
-            <if test="job != null">
-                job,
-            </if>
-            <if test="yearIncome != null">
-                year_income,
-            </if>
-            <if test="address != null">
-                address,
-            </if>
-            <if test="needLoan != null">
-                need_loan,
-            </if>
-            <if test="intentionState != null">
-                intention_state,
-            </if>
-            <if test="intentionProduct != null">
-                intention_product,
-            </if>
-            <if test="state != null">
-                `state`,
-            </if>
-            <if test="source != null">
-                `source`,
-            </if>
-            <if test="description != null">
-                description,
-            </if>
-            <if test="nextContactTime != null">
-                next_contact_time,
-            </if>
-            <if test="createTime != null">
-                create_time,
-            </if>
-            <if test="createBy != null">
-                create_by,
-            </if>
-            <if test="editTime != null">
-                edit_time,
-            </if>
-            <if test="editBy != null">
-                edit_by,
-            </if>
-        </trim>
-        <trim prefix="values (" suffix=")" suffixOverrides=",">
-            <if test="ownerId != null">
-                #{ownerId,jdbcType=INTEGER},
-            </if>
-            <if test="activityId != null">
-                #{activityId,jdbcType=INTEGER},
-            </if>
-            <if test="fullName != null">
-                #{fullName,jdbcType=VARCHAR},
-            </if>
-            <if test="appellation != null">
-                #{appellation,jdbcType=INTEGER},
-            </if>
-            <if test="phone != null">
-                #{phone,jdbcType=VARCHAR},
-            </if>
-            <if test="weixin != null">
-                #{weixin,jdbcType=VARCHAR},
-            </if>
-            <if test="qq != null">
-                #{qq,jdbcType=VARCHAR},
-            </if>
-            <if test="email != null">
-                #{email,jdbcType=VARCHAR},
-            </if>
-            <if test="age != null">
-                #{age,jdbcType=INTEGER},
-            </if>
-            <if test="job != null">
-                #{job,jdbcType=VARCHAR},
-            </if>
-            <if test="yearIncome != null">
-                #{yearIncome,jdbcType=DECIMAL},
-            </if>
-            <if test="address != null">
-                #{address,jdbcType=VARCHAR},
-            </if>
-            <if test="needLoan != null">
-                #{needLoan,jdbcType=INTEGER},
-            </if>
-            <if test="intentionState != null">
-                #{intentionState,jdbcType=INTEGER},
-            </if>
-            <if test="intentionProduct != null">
-                #{intentionProduct,jdbcType=INTEGER},
-            </if>
-            <if test="state != null">
-                #{state,jdbcType=INTEGER},
-            </if>
-            <if test="source != null">
-                #{source,jdbcType=INTEGER},
-            </if>
-            <if test="description != null">
-                #{description,jdbcType=VARCHAR},
-            </if>
-            <if test="nextContactTime != null">
-                #{nextContactTime,jdbcType=TIMESTAMP},
-            </if>
-            <if test="createTime != null">
-                #{createTime,jdbcType=TIMESTAMP},
-            </if>
-            <if test="createBy != null">
-                #{createBy,jdbcType=INTEGER},
-            </if>
-            <if test="editTime != null">
-                #{editTime,jdbcType=TIMESTAMP},
-            </if>
-            <if test="editBy != null">
-                #{editBy,jdbcType=INTEGER},
-            </if>
-        </trim>
-    </insert>
-    <update id="updateByPrimaryKeySelective" parameterType="com.kurise.dlyk.pojo.TClue">
-        update t_clue
-        <set>
-            <if test="ownerId != null">
-                owner_id = #{ownerId,jdbcType=INTEGER},
-            </if>
-            <if test="activityId != null">
-                activity_id = #{activityId,jdbcType=INTEGER},
-            </if>
-            <if test="fullName != null">
-                full_name = #{fullName,jdbcType=VARCHAR},
-            </if>
-            <if test="appellation != null">
-                appellation = #{appellation,jdbcType=INTEGER},
-            </if>
-            <if test="phone != null">
-                phone = #{phone,jdbcType=VARCHAR},
-            </if>
-            <if test="weixin != null">
-                weixin = #{weixin,jdbcType=VARCHAR},
-            </if>
-            <if test="qq != null">
-                qq = #{qq,jdbcType=VARCHAR},
-            </if>
-            <if test="email != null">
-                email = #{email,jdbcType=VARCHAR},
-            </if>
-            <if test="age != null">
-                age = #{age,jdbcType=INTEGER},
-            </if>
-            <if test="job != null">
-                job = #{job,jdbcType=VARCHAR},
-            </if>
-            <if test="yearIncome != null">
-                year_income = #{yearIncome,jdbcType=DECIMAL},
-            </if>
-            <if test="address != null">
-                address = #{address,jdbcType=VARCHAR},
-            </if>
-            <if test="needLoan != null">
-                need_loan = #{needLoan,jdbcType=INTEGER},
-            </if>
-            <if test="intentionState != null">
-                intention_state = #{intentionState,jdbcType=INTEGER},
-            </if>
-            <if test="intentionProduct != null">
-                intention_product = #{intentionProduct,jdbcType=INTEGER},
-            </if>
-            <if test="state != null">
-                `state` = #{state,jdbcType=INTEGER},
-            </if>
-            <if test="source != null">
-                `source` = #{source,jdbcType=INTEGER},
-            </if>
-            <if test="description != null">
-                description = #{description,jdbcType=VARCHAR},
-            </if>
-            <if test="nextContactTime != null">
-                next_contact_time = #{nextContactTime,jdbcType=TIMESTAMP},
-            </if>
-            <if test="createTime != null">
-                create_time = #{createTime,jdbcType=TIMESTAMP},
-            </if>
-            <if test="createBy != null">
-                create_by = #{createBy,jdbcType=INTEGER},
-            </if>
-            <if test="editTime != null">
-                edit_time = #{editTime,jdbcType=TIMESTAMP},
-            </if>
-            <if test="editBy != null">
-                edit_by = #{editBy,jdbcType=INTEGER},
-            </if>
-        </set>
-        where id = #{id,jdbcType=INTEGER}
-    </update>
-    <update id="updateByPrimaryKey" parameterType="com.kurise.dlyk.pojo.TClue">
-        update t_clue
-        set owner_id          = #{ownerId,jdbcType=INTEGER},
-            activity_id       = #{activityId,jdbcType=INTEGER},
-            full_name         = #{fullName,jdbcType=VARCHAR},
-            appellation       = #{appellation,jdbcType=INTEGER},
-            phone             = #{phone,jdbcType=VARCHAR},
-            weixin            = #{weixin,jdbcType=VARCHAR},
-            qq                = #{qq,jdbcType=VARCHAR},
-            email             = #{email,jdbcType=VARCHAR},
-            age               = #{age,jdbcType=INTEGER},
-            job               = #{job,jdbcType=VARCHAR},
-            year_income       = #{yearIncome,jdbcType=DECIMAL},
-            address           = #{address,jdbcType=VARCHAR},
-            need_loan         = #{needLoan,jdbcType=INTEGER},
-            intention_state   = #{intentionState,jdbcType=INTEGER},
-            intention_product = #{intentionProduct,jdbcType=INTEGER},
-            `state`           = #{state,jdbcType=INTEGER},
-            `source`          = #{source,jdbcType=INTEGER},
-            description       = #{description,jdbcType=VARCHAR},
-            next_contact_time = #{nextContactTime,jdbcType=TIMESTAMP},
-            create_time       = #{createTime,jdbcType=TIMESTAMP},
-            create_by         = #{createBy,jdbcType=INTEGER},
-            edit_time         = #{editTime,jdbcType=TIMESTAMP},
-            edit_by           = #{editBy,jdbcType=INTEGER}
-        where id = #{id,jdbcType=INTEGER}
-    </update>
+
 </mapper>

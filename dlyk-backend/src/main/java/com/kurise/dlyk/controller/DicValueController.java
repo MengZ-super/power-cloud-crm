@@ -22,7 +22,6 @@ public class DicValueController {
      */
     @GetMapping("/{typeCode}")
     public ResponseResult getDicValueByName(@PathVariable String typeCode) {
-        // todo
         List<TDicValue> dicValuesByType = dicTypeService.getDicValuesByType(typeCode);
         return ResponseResult.OK(dicValuesByType);
     }

@@ -1,14 +1,13 @@
-package com.kurise.dlyk.dto.request;
+package com.kurise.dlyk.vo;
 
 import lombok.Data;
-import org.springframework.format.annotation.DateTimeFormat;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Date;
 
 @Data
-public class ClueAddDto implements Serializable {
+public class ClueDetailsRespVO implements Serializable {
     /**
      * 主键，自动增长，线索ID
      */
@@ -17,12 +16,11 @@ public class ClueAddDto implements Serializable {
     /**
      * 线索所属人ID
      */
-    private Integer ownerId;
-
+    private String owner;
     /**
      * 活动ID
      */
-    private Integer activityId;
+    private String activity;
 
     /**
      * 姓名
@@ -32,7 +30,7 @@ public class ClueAddDto implements Serializable {
     /**
      * 称呼
      */
-    private Integer appellation;
+    private String appellation;
 
     /**
      * 手机号
@@ -73,31 +71,30 @@ public class ClueAddDto implements Serializable {
      * 地址
      */
     private String address;
-
     /**
      * 是否需要贷款（0不需要，1需要）
      */
-    private Integer needLoan;
+    private String needLoan;
 
     /**
      * 意向状态
      */
-    private Integer intentionState;
+    private String intentionState;
 
     /**
      * 意向产品
      */
-    private Integer intentionProduct;
+    private String intentionProduct;
 
     /**
      * 线索状态
      */
-    private Integer state;
+    private String state;
 
     /**
      * 线索来源
      */
-    private Integer source;
+    private String source;
 
     /**
      * 线索描述
@@ -106,9 +103,27 @@ public class ClueAddDto implements Serializable {
 
     /**
      * 下次联系时间
-     *
-     * 前端提交过来了一个string的日期，后端使用Date接收，那么需要加个注解转换一下
      */
-    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date nextContactTime;
+
+    /**
+     * 创建时间
+     */
+    private Date createTime;
+
+    /**
+     * 创建人
+     */
+    private String createBy;
+
+    /**
+     * 编辑时间
+     */
+    private Date editTime;
+
+    /**
+     * 编辑人
+     */
+    private String editBy;
+
 }

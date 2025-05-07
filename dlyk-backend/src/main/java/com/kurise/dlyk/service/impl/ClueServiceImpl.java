@@ -6,8 +6,8 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.baomidou.mybatisplus.extension.toolkit.Db;
-import com.kurise.dlyk.dto.query.PageQueryDto;
-import com.kurise.dlyk.dto.request.ClueAddDto;
+import com.kurise.dlyk.dto.query.BasePageQueryDto;
+import com.kurise.dlyk.dto.request.ClueAddDTO;
 import com.kurise.dlyk.enums.CodeEnum;
 import com.kurise.dlyk.listener.UploadDataListener;
 import com.kurise.dlyk.mapper.TClueMapper;
@@ -16,7 +16,7 @@ import com.kurise.dlyk.pojo.TUser;
 import com.kurise.dlyk.result.PageResponseResult;
 import com.kurise.dlyk.result.ResponseResult;
 import com.kurise.dlyk.service.ClueService;
-import com.kurise.dlyk.utils.SpringContextHolder;
+import com.kurise.dlyk.vo.ClueDetailsRespVO;
 import com.kurise.dlyk.vo.CluePageQueryVO;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -75,7 +75,7 @@ public class ClueServiceImpl extends ServiceImpl<TClueMapper, TClue> implements 
      * @param dto
      */
     @Override
-    public ResponseResult addClue(ClueAddDto dto) {
+    public ResponseResult addClue(ClueAddDTO dto) {
         // todo
         if (dto == null) {
             return ResponseResult.FAIL(CodeEnum.PARAMS_IS_EMPTY);
@@ -96,6 +96,21 @@ public class ClueServiceImpl extends ServiceImpl<TClueMapper, TClue> implements 
     }
 
     /**
+     * 根据线索Id查询详情
+     *
+     * @param id
+     * @return
+     */
+    @Override
+    public ResponseResult getClueById(Integer id) {
+        if (id == null) {
+            return ResponseResult.FAIL(CodeEnum.PARAMS_IS_EMPTY);
+        }
+        ClueDetailsRespVO clueDetailsRespVO = clueMapper.getClueById(id);
+        return ResponseResult.OK(clueDetailsRespVO);
+    }
+
+    /**
      * 线索管理分页查询
      *
      * @param pageQueryDto
@@ -103,7 +118,7 @@ public class ClueServiceImpl extends ServiceImpl<TClueMapper, TClue> implements 
      */
     @Override
     @Cacheable(value = "clueCache", key = "#pageQueryDto.hashCode()")
-    public ResponseResult list(PageQueryDto pageQueryDto) {
+    public ResponseResult list(BasePageQueryDto pageQueryDto) {
         if (pageQueryDto == null) {
             return ResponseResult.FAIL(CodeEnum.PAGE_IS_EMPTY);
         }

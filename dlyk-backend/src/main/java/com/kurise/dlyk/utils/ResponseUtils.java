@@ -16,8 +16,8 @@ public class ResponseUtils {
     public static void write(HttpServletResponse response, String result) {
         // 1. 设置响应头，告诉浏览器返回的是 JSON 格式，并使用 UTF-8 编码
         response.setContentType("application/json;charset=UTF-8");
-
-        PrintWriter writer = null;  // 先声明，方便 finally 关闭
+        // 先声明，方便 finally 关闭
+        PrintWriter writer = null;
         try {
             // 2. 获取 PrintWriter，用于向浏览器写数据
             writer = response.getWriter();

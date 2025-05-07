@@ -11,7 +11,7 @@ import java.util.List;
  * 新增或编辑活动 DTO
  */
 @Data
-public class ActivityAddOrUpdateDto implements Serializable {
+public class ActivityAddOrUpdateDTO implements Serializable {
 
     private Integer id;
 

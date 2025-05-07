@@ -1,17 +1,21 @@
 package com.kurise.dlyk.mapper;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.core.toolkit.Constants;
 import com.kurise.dlyk.pojo.TClueRemark;
+import com.kurise.dlyk.vo.ClueRemarkPageQueryVO;
+import org.apache.ibatis.annotations.Param;
 
-public interface TClueRemarkMapper {
-    int deleteByPrimaryKey(Integer id);
+public interface TClueRemarkMapper extends BaseMapper<TClueRemark> {
 
-    int insert(TClueRemark record);
-
-    int insertSelective(TClueRemark record);
-
-    TClueRemark selectByPrimaryKey(Integer id);
-
-    int updateByPrimaryKeySelective(TClueRemark record);
-
-    int updateByPrimaryKey(TClueRemark record);
+    /**
+     * 线索备注分页查询
+     *
+     * @param page
+     * @param wrapper
+     * @return
+     */
+    IPage<ClueRemarkPageQueryVO> selectByPage(IPage<TClueRemark> page, @Param(Constants.WRAPPER) LambdaQueryWrapper<TClueRemark> wrapper);
 }

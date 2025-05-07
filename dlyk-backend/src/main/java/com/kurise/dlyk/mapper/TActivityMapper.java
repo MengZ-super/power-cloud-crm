@@ -9,17 +9,6 @@ import org.apache.ibatis.annotations.Param;
 import java.util.List;
 
 public interface TActivityMapper extends BaseMapper<TActivity> {
-    int deleteByPrimaryKey(Integer id);
-
-    int insert(TActivity record);
-
-    int insertSelective(TActivity record);
-
-    TActivity selectByPrimaryKey(Integer id);
-
-    int updateByPrimaryKeySelective(TActivity record);
-
-    int updateByPrimaryKey(TActivity record);
 
     /**
      * 分页查询

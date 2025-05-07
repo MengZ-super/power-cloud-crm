@@ -87,9 +87,12 @@ public class SpringSecurityConfig {
     @Bean
     public CorsConfigurationSource configurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(Arrays.asList("*")); // 允许任何来源，http://localhost:8081
-        configuration.setAllowedMethods(Arrays.asList("*")); // 允许任何请求方法，post、get、put、delete
-        configuration.setAllowedHeaders(Arrays.asList("*")); // 允许任何的请求头
+        // 允许任何来源，http://localhost:8081
+        configuration.setAllowedOrigins(Arrays.asList("*"));
+        // 允许任何请求方法，post、get、put、delete
+        configuration.setAllowedMethods(Arrays.asList("*"));
+        // 允许任何的请求头
+        configuration.setAllowedHeaders(Arrays.asList("*"));
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", configuration);

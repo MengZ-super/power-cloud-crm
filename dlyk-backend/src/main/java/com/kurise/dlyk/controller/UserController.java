@@ -1,7 +1,7 @@
 package com.kurise.dlyk.controller;
 
-import com.kurise.dlyk.dto.query.PageQueryDto;
-import com.kurise.dlyk.dto.request.UserAddOrUpdateDto;
+import com.kurise.dlyk.dto.query.BasePageQueryDto;
+import com.kurise.dlyk.dto.request.UserAddOrUpdateDTO;
 import com.kurise.dlyk.pojo.TUser;
 import com.kurise.dlyk.result.PageResponseResult;
 import com.kurise.dlyk.result.ResponseResult;
@@ -44,7 +44,7 @@ public class UserController {
      * @return
      */
     @GetMapping("/list")
-    public ResponseResult list(PageQueryDto pageQueryDto) {
+    public ResponseResult list(BasePageQueryDto pageQueryDto) {
         PageResponseResult pageResponseResult = userService.selectPage(pageQueryDto);
         return ResponseResult.OK(pageResponseResult);
     }
@@ -56,13 +56,13 @@ public class UserController {
     }
 
     @PostMapping
-    public ResponseResult addUser(@RequestBody UserAddOrUpdateDto userAddOrUpdateDto) {
+    public ResponseResult addUser(@RequestBody UserAddOrUpdateDTO userAddOrUpdateDto) {
         userService.addUser(userAddOrUpdateDto);
         return ResponseResult.OK("添加成功");
     }
 
     @PutMapping
-    public ResponseResult updateUser(@RequestBody UserAddOrUpdateDto userAddOrUpdateDto) {
+    public ResponseResult updateUser(@RequestBody UserAddOrUpdateDTO userAddOrUpdateDto) {
         userService.updateUser(userAddOrUpdateDto);
         return ResponseResult.OK("修改成功");
     }

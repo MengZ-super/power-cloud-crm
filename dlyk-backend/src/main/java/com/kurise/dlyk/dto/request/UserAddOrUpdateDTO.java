@@ -3,7 +3,7 @@ package com.kurise.dlyk.dto.request;
 import lombok.Data;
 
 @Data
-public class UserAddOrUpdateDto {
+public class UserAddOrUpdateDTO {
     /**
      * 主键
      */

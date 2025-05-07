@@ -85,6 +85,13 @@ const uploadFile = async (param: UploadRequestOptions) => {
   reload?.()
 }
 /**
+ * 线索详情
+ * @param id
+ */
+const view = (id: number) => {
+  router.push("/dashboard/clue/details/" + id)
+}
+/**
  * 页面加载时获取数据
  */
 onMounted(async () => {

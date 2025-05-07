@@ -1,8 +1,7 @@
 package com.kurise.dlyk.controller;
 
-import com.kurise.dlyk.dto.query.PageQueryDto;
-import com.kurise.dlyk.dto.request.ClueAddDto;
-import com.kurise.dlyk.pojo.TClue;
+import com.kurise.dlyk.dto.query.BasePageQueryDto;
+import com.kurise.dlyk.dto.request.ClueAddDTO;
 import com.kurise.dlyk.result.ResponseResult;
 import com.kurise.dlyk.service.ClueService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,7 +24,7 @@ public class ClueController {
      * @return
      */
     @GetMapping
-    public ResponseResult list(PageQueryDto pageQueryDto) {
+    public ResponseResult list(BasePageQueryDto pageQueryDto) {
         return clueService.list(pageQueryDto);
     }
 
@@ -42,7 +41,7 @@ public class ClueController {
     }
 
     /**
-     * 手机好是否已经录入过
+     * 验证手机号是否已经录入过
      *
      * @param phone
      */
@@ -57,8 +56,18 @@ public class ClueController {
      * @param dto
      */
     @PostMapping
-    public ResponseResult addClue(@RequestBody ClueAddDto dto) {
+    public ResponseResult addClue(@RequestBody ClueAddDTO dto) {
         return clueService.addClue(dto);
+    }
+
+    /**
+     * 根据线索Id查询详情
+     * @param id
+     * @return
+     */
+    @GetMapping("/{id}")
+    public ResponseResult getClueById(@PathVariable Integer id) {
+        return clueService.getClueById(id);
     }
 
 }

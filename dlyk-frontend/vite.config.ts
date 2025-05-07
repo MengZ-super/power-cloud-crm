@@ -25,6 +25,7 @@ export default defineConfig(({mode}) => {
                     rewrite: (path) => path.replace(/^\/api/, ""),
                 },
             },
+            hmr: true,// 禁用 HMR 覆盖层，有时能解决奇怪的路由问题
             cors: true,
         },
         plugins: [

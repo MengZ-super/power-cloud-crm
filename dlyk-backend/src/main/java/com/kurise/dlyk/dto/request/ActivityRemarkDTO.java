@@ -5,7 +5,7 @@ import lombok.Data;
 import java.io.Serializable;
 
 @Data
-public class ActivityRemarkDto implements Serializable {
+public class ActivityRemarkDTO implements Serializable {
 
     private Integer id;
 

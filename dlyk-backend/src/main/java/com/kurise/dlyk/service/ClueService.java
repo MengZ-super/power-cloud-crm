@@ -1,11 +1,10 @@
 package com.kurise.dlyk.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.kurise.dlyk.dto.query.PageQueryDto;
-import com.kurise.dlyk.dto.request.ClueAddDto;
+import com.kurise.dlyk.dto.query.BasePageQueryDto;
+import com.kurise.dlyk.dto.request.ClueAddDTO;
 import com.kurise.dlyk.pojo.TClue;
 import com.kurise.dlyk.result.ResponseResult;
-import org.springframework.web.multipart.MultipartFile;
 
 import java.io.InputStream;
 
@@ -15,7 +14,7 @@ public interface ClueService extends IService<TClue> {
      * @param pageQueryDto
      * @return
      */
-    ResponseResult list(PageQueryDto pageQueryDto);
+    ResponseResult list(BasePageQueryDto pageQueryDto);
     /**
      * 线索Excel导入
      * @param inputStream
@@ -33,5 +32,12 @@ public interface ClueService extends IService<TClue> {
      *
      * @param dto
      */
-    ResponseResult addClue(ClueAddDto dto);
+    ResponseResult addClue(ClueAddDTO dto);
+
+    /**
+     * 根据线索Id查询详情
+     * @param id
+     * @return
+     */
+    ResponseResult getClueById(Integer id);
 }

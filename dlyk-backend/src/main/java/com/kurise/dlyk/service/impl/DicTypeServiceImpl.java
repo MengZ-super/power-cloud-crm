@@ -28,7 +28,8 @@ public class DicTypeServiceImpl extends ServiceImpl<TDicTypeMapper, TDicType> im
     @Override
     @CachePut(value = "dicCache", key = "'allDicValues'")
     public List<TDicType> refreshAllDicValue() {
-        return dicTypeMapper.selectAll(); // 强制刷新缓存
+        // 强制刷新缓存
+        return dicTypeMapper.selectAll();
     }
 
     @Override
@@ -45,9 +46,10 @@ public class DicTypeServiceImpl extends ServiceImpl<TDicTypeMapper, TDicType> im
      * @return
      */
     @Override
-    // @Cacheable(value = "dicCache", key = "#typeCode")
+    @Cacheable(value = "dicCache", key = "#typeCode")
     public List<TDicValue> getDicValuesByType(String typeCode) {
-        List<TDicType> allDicTypes = selectAllDicValue(); // 从缓存获取全部数据
+        // 从缓存获取全部数据
+        List<TDicType> allDicTypes = selectAllDicValue();
         return allDicTypes.stream()
                 .filter(dic -> typeCode.equals(dic.getTypeCode()))
                 .findFirst()
@@ -64,11 +66,13 @@ public class DicTypeServiceImpl extends ServiceImpl<TDicTypeMapper, TDicType> im
     @Override
     @Cacheable(value = "dicCache", key = "#typeCode+':'+#name")
     public Integer getDicIdByName(String typeCode, String name) {
-        List<TDicValue> dicValues = getDicValuesByType(typeCode); // 从缓存获取
+        // 从缓存获取
+        List<TDicValue> dicValues = getDicValuesByType(typeCode);
         return dicValues.stream()
                 .filter(dic -> name.equals(dic.getTypeValue()))
                 .findFirst()
                 .map(TDicValue::getId)
-                .orElse(-1); // 未找到返回 -1
+                // 未找到返回 -1
+                .orElse(-1);
     }
 }

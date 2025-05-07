@@ -1,14 +1,12 @@
 package com.kurise.dlyk.controller;
 
 import com.kurise.dlyk.dto.query.ActivityRemarkPageQueryDto;
-import com.kurise.dlyk.dto.request.ActivityRemarkDto;
+import com.kurise.dlyk.dto.request.ActivityRemarkDTO;
 import com.kurise.dlyk.pojo.TActivityRemark;
 import com.kurise.dlyk.result.ResponseResult;
 import com.kurise.dlyk.service.ActivityRemarkService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 // todo 2025年4月30日 添加逻辑删除
 @RestController
@@ -57,7 +55,7 @@ public class ActivityRemarkController {
      * @return
      */
     @PutMapping
-    public ResponseResult updateActivityRemark(@RequestBody ActivityRemarkDto dto) {
+    public ResponseResult updateActivityRemark(@RequestBody ActivityRemarkDTO dto) {
         return activityRemarkService.updateActivityRemark(dto);
     }
 
