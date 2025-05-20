@@ -2,6 +2,7 @@ package com.kurise.dlyk.controller;
 
 import com.kurise.dlyk.dto.query.BasePageQueryDto;
 import com.kurise.dlyk.dto.request.ClueAddDTO;
+import com.kurise.dlyk.dto.request.ClueToCustomerDTO;
 import com.kurise.dlyk.result.ResponseResult;
 import com.kurise.dlyk.service.ClueService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -68,6 +69,17 @@ public class ClueController {
     @GetMapping("/{id}")
     public ResponseResult getClueById(@PathVariable Integer id) {
         return clueService.getClueById(id);
+    }
+
+
+    /**
+     * 线索转客户
+     * @param dto
+     * @return
+     */
+    @PostMapping("/transToCustomer")
+    public ResponseResult transToCustomer(@RequestBody ClueToCustomerDTO dto) {
+        return clueService.transToCustomer(dto);
     }
 
 }

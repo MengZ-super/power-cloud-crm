@@ -8,10 +8,13 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.baomidou.mybatisplus.extension.toolkit.Db;
 import com.kurise.dlyk.dto.query.BasePageQueryDto;
 import com.kurise.dlyk.dto.request.ClueAddDTO;
+import com.kurise.dlyk.dto.request.ClueToCustomerDTO;
 import com.kurise.dlyk.enums.CodeEnum;
 import com.kurise.dlyk.listener.UploadDataListener;
 import com.kurise.dlyk.mapper.TClueMapper;
+import com.kurise.dlyk.mapper.TCustomerMapper;
 import com.kurise.dlyk.pojo.TClue;
+import com.kurise.dlyk.pojo.TCustomer;
 import com.kurise.dlyk.pojo.TUser;
 import com.kurise.dlyk.result.PageResponseResult;
 import com.kurise.dlyk.result.ResponseResult;
@@ -34,6 +37,9 @@ public class ClueServiceImpl extends ServiceImpl<TClueMapper, TClue> implements 
 
     @Autowired
     private TClueMapper clueMapper;
+
+    @Autowired
+    private TCustomerMapper customerMapper;
 
     /**
      * 线索Excel导入
@@ -76,7 +82,6 @@ public class ClueServiceImpl extends ServiceImpl<TClueMapper, TClue> implements 
      */
     @Override
     public ResponseResult addClue(ClueAddDTO dto) {
-        // todo
         if (dto == null) {
             return ResponseResult.FAIL(CodeEnum.PARAMS_IS_EMPTY);
         }
@@ -108,6 +113,22 @@ public class ClueServiceImpl extends ServiceImpl<TClueMapper, TClue> implements 
         }
         ClueDetailsRespVO clueDetailsRespVO = clueMapper.getClueById(id);
         return ResponseResult.OK(clueDetailsRespVO);
+    }
+
+    /**
+     * 线索转客户
+     *
+     * @param dto
+     * @return
+     */
+    @Override
+    public ResponseResult transToCustomer(ClueToCustomerDTO dto) {
+        if (dto.getClueId() == null) {
+            return ResponseResult.FAIL(CodeEnum.PARAMS_IS_EMPTY);
+        }
+        TCustomer tCustomer = new TCustomer();
+        BeanUtils.copyProperties(dto, tCustomer);
+        return customerMapper.insert(tCustomer) > 0 ? ResponseResult.OK() : ResponseResult.FAIL();
     }
 
     /**

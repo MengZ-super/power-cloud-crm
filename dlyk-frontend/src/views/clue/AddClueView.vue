@@ -2,9 +2,9 @@
 import {reactive, ref} from 'vue'
 import {useRouter} from 'vue-router'
 import {type FormInstance, type FormRules} from 'element-plus'
-import type {Clue} from "@/type/clueType.ts";
+import type {Clue} from "@/type/clue/clueType.ts";
 import {addClue, getDicValueByTypeCode, getProductOps, phoneExist} from "@/api/clue.ts";
-import {getActivityNameOps} from "@/api/activity.ts";
+import {getActivityNameOps} from "@/api/actvity/activity.ts";
 import {getUserInfo} from "@/api/user.ts";
 import {messageTip} from "@/utils/message.ts";
 

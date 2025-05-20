@@ -24,6 +24,8 @@ service.interceptors.request.use(
         // 如果token存在，则添加到请求头中
         if (token) {
             config.headers.Authorization = `${token}`;
+        }else {
+            console.log('token不存在')
         }
         return config;
     },

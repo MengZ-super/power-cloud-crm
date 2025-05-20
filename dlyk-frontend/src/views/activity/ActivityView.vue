@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 
-import type {Activity, SearchActivity} from "@/type/activityType.ts";
+import type {Activity, SearchActivity} from "@/type/activity/activityType.ts";
 import {Delete, Edit, Plus, View} from "@element-plus/icons-vue";
 import {onMounted} from "vue";
 import {
@@ -10,7 +10,7 @@ import {
   getActivityById,
   getActivityList,
   getActivityOwnerList
-} from "@/api/activity.ts";
+} from "@/api/actvity/activity.ts";
 import type {Pagination} from "@/type/pageType.ts";
 import type {FormInstance, FormRules} from "element-plus";
 import {cloneDeep} from 'lodash';
@@ -403,7 +403,6 @@ onMounted(async () => {
         @selection-change="handleSelectionChange"
         size="small"
         class="custom-table"
-        v-loading="loading"
         height="500px"
     >
       <el-table-column type="selection" width="55" align="center"/>
@@ -468,7 +467,7 @@ onMounted(async () => {
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="活动名称" :label-width="formLabelWidth" prop="name">
+      <el-form-item label="活动名称"  prop="name">
         <el-input v-model="activityDialogForm.name" placeholder="请输入活动名称"/>
       </el-form-item>
       <el-form-item label="开始时间" class="form-item-enhanced" prop="startTime">

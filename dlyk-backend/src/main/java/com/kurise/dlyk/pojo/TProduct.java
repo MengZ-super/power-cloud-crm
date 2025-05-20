@@ -4,11 +4,13 @@ import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Date;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 /**
  * 产品表
  * t_product
  */
+@NoArgsConstructor
 @Data
 public class TProduct implements Serializable {
     /**

@@ -7,11 +7,13 @@ import java.util.Date;
 import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.TableField;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 /**
  * 市场活动表
  * t_activity
  */
+@NoArgsConstructor
 @Data
 public class TActivity implements Serializable {
     /**

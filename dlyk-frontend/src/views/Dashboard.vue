@@ -11,7 +11,7 @@ import {messageTip} from "@/utils/message.ts";
 const route = useRoute();
 const isCollapse = ref<boolean>(false);
 const isRouterAlive = ref<boolean>(true)
-
+const currentRoutePath = ref('')
 // Partial<User> 表示 User 接口的所有属性都是可选的。
 const user = ref<Partial<User>>({
   name: '',
@@ -27,11 +27,32 @@ const showMenu = () => {
   isCollapse.value = !isCollapse.value
 }
 /**
- * 获取当前登录用户的姓名
+ * 获取当前路由路径
+ * @description 这个方法的作用是获取前面两级路由的路径。那么菜单如果进入的是/dashboard/activity/add单独的页面
+ * 它会展开为/dashboard/activity菜单 用户体验良好
  */
-onMounted(async () => {
+const getCurrentRoutePath = () => {
+  //   /dashboard/activity/add
+  let path = route.path;
+  //   [,dashboard, activity, add]
+  let arr = path.split("/");
+  if (arr.length >= 3) {
+    // /dashboard/activity
+    currentRoutePath.value = "/" + arr[1] + "/" + arr[2]
+  } else {
+    currentRoutePath.value = path
+  }
+}
+const fetchUserInfo = async () => {
   const res = await getUserInfo();
   user.value = res.data
+}
+/**
+ * 获取当前登录用户的姓名
+ */
+onMounted( () => {
+  fetchUserInfo()
+  getCurrentRoutePath()
 })
 /**
  * 登出
@@ -68,8 +89,7 @@ provide('reload', () => {
             :router="true"
             :collapse="isCollapse"
             :collapse-transition="false"
-            :default-active="route.path"
-            :default-openeds="['3']"
+            :default-active="currentRoutePath"
         >
           <el-sub-menu index="1">
             <template #title>
@@ -88,6 +108,12 @@ provide('reload', () => {
               <span>线索管理</span>
             </template>
             <el-menu-item index="/dashboard/clue">线索管理</el-menu-item>
+          </el-sub-menu>
+          <el-sub-menu index="4">
+            <template #title>
+              <span>客户管理</span>
+            </template>
+            <el-menu-item index="/dashboard/customer">客户管理</el-menu-item>
           </el-sub-menu>
         </el-menu>
       </el-scrollbar>
@@ -122,7 +148,7 @@ provide('reload', () => {
       <el-main class="content">
         <div class="content-wrapper">
           <!--页面刷新-->
-          <router-view v-if="isRouterAlive"  :key="route.fullPath"></router-view>
+          <router-view v-if="isRouterAlive" :key="route.fullPath"></router-view>
         </div>
       </el-main>
 

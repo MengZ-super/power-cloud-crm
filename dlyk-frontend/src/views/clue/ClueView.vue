@@ -1,8 +1,8 @@
 <script lang="ts" setup>
 import {Delete, Edit, UploadFilled, View} from "@element-plus/icons-vue";
 import type {Pagination} from "@/type/pageType.ts";
-import {usePaginationStore} from "@/store/paginationStore.ts";
-import type {Clue} from "@/type/clueType.ts";
+
+import type {Clue} from "@/type/clue/clueType.ts";
 import {getClueList, uploadClue} from "@/api/clue.ts";
 import type {UploadInstance, UploadRequestOptions} from "element-plus";
 import {messageTip} from "@/utils/message.ts";
@@ -14,7 +14,7 @@ import router from "@/router";
 // ==================== 2. 状态管理 ====================
 
 // 分页信息store
-const paginationStore = usePaginationStore();
+// const paginationStore = usePaginationStore();
 // 分页参数模型
 const pagination = ref<Pagination>({
   page: 1,
@@ -91,6 +91,15 @@ const uploadFile = async (param: UploadRequestOptions) => {
 const view = (id: number) => {
   router.push("/dashboard/clue/details/" + id)
 }
+const batchDelClue = () => {
+  console.log("批量删除")
+}
+const handleEdit = (id: number) => {
+  console.log("编辑", id)
+}
+const handleDel = (id: number) => {
+  console.log("编辑", id)
+}
 /**
  * 页面加载时获取数据
  */
@@ -115,8 +124,7 @@ onMounted(async () => {
       highlight-current-row
       :data="clueTableData"
       stripe
-      style="width: 100%"
-      @selection-change="handleSelectChange">
+      style="width: 100%">
     <el-table-column type="selection"/>
     <el-table-column type="index" label="序号" fixed="left" width="60" align="center"/>
     <el-table-column property="owner" label="负责人"/>

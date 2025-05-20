@@ -1,5 +1,5 @@
 import request from "@/utils/request.ts";
-import type {Activity, SearchActivity} from "@/type/activityType.ts";
+import type {Activity, SearchActivity} from "@/type/activity/activityType.ts";
 
 /**
  * 活动列表分页查询

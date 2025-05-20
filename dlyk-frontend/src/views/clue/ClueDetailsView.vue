@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import type {FormInstance, FormRules} from "element-plus";
-import type {ClueRemark} from "@/type/clueRemarkType.ts";
+import type {ClueRemark} from "@/type/clue/clueRemarkType.ts";
 import type {Pagination} from "@/type/pageType.ts";
-import {getClueById, getDicValueByTypeCode} from "@/api/clue.ts";
+import {getClueById, getDicValueByTypeCode, getProductOps, transToCustomer} from "@/api/clue.ts";
 import {messageTip} from "@/utils/message.ts";
-import type {ClueDetails} from "@/type/clueDetailsType.ts";
+import type {ClueDetails} from "@/type/clue/clueDetailsType.ts";
 import {addClueRemark, getClueRemarkList} from "@/api/clueRemark.ts";
+import type {ClueToCustomer} from "@/type/clue/clueToCustomerType.ts";
 
 // ==================== 1. 类型定义 ====================
 // 分页参数模型
@@ -23,7 +24,10 @@ const router = useRouter();
 
 // ==================== 2. 状态管理 ====================
 // 线索跟踪表单引用
+const clueId = ref(Number(route.params.id))
 const clueRemarkFormRef = ref<FormInstance>();
+// 线索转换表单引用对象
+const convertCustomerFormRef = ref<FormInstance>();
 // 线索详情表单数据
 const clueDetail = ref<Partial<ClueDetails>>({})
 // 线索跟踪表单数据
@@ -42,6 +46,10 @@ const clueRemarkFormRules = ref<FormRules>({
 const clueRemarkList = ref<Partial<ClueRemark>[]>([])
 // 跟踪方式下拉选择器
 const noteWayOptions = ref([{id: 0, typeValue: ''}])
+// 意向产品下拉选择器
+const productOptions = ref([{id: 0, name: ''}])
+// 线索转换为客户的对话框
+const convertCustomerDialogVisible = ref<boolean>(false);
 //定义线索转换为客户的验证规则
 const convertCustomerRules = ref<FormRules>({
   product: [
@@ -55,7 +63,8 @@ const convertCustomerRules = ref<FormRules>({
     {required: true, message: '请选择下次联系时间', trigger: 'blur'}
   ]
 })
-
+// 定义线索转换为客户的表单
+const customerTraceForm = ref<ClueToCustomer>({})
 
 // ==================== 3. 业务逻辑 ====================
 /**
@@ -121,10 +130,54 @@ const clueRemarkSubmit = async (clueRemarkFormRef: FormInstance | undefined) => 
   })
 
 }
+/**
+ * 转为客户按钮
+ */
+const convertCustomer = () => {
+  convertCustomerDialogVisible.value = true;
+}
+/**
+ * 加载意向产品列表
+ */
+const loadProduct = async () => {
+  const resp = await getProductOps();
+  if (resp.code == 200) {
+    productOptions.value = resp.data
+  }
+}
+/**
+ * 线索转换为客户表单提交
+ * @param convertCustomerRefForm
+ */
+const convertCustomerSubmit = async (convertCustomerRefForm: FormInstance | undefined) => {
+  if (!convertCustomerRefForm) return
+  await convertCustomerRefForm.validate(async (valid: boolean) => {
+    if (valid) {
+      customerTraceForm.value.clueId = clueId.value
+      const resp = await transToCustomer(customerTraceForm.value);
+      if (resp.code == 200) {
+        messageTip('成功转换', 'success')
+        convertCustomerDialogVisible.value = false
+        reload?.()
+        return
+      }
+      messageTip(resp.msg, 'error')
+    } else {
+      console.log('表单验证失败')
+    }
+  })
+}
+const edit = (id:number) => {
+  console.log(id)
+}
+const del = (id:number) => {
+  console.log(id)
+}
 onMounted(() => {
   loadClueDetails()
   loadDicValue('noteWay')
   fetchClueRemarkList(Number(route.params.id), pagination.page, pagination.pageSize)
+  loadProduct()
 })
 
 </script>
@@ -259,7 +312,7 @@ onMounted(() => {
           <div class="form-actions">
             <el-button type="primary" @click="clueRemarkSubmit(clueRemarkFormRef)" class="action-btn">提交跟踪
             </el-button>
-            <el-button type="success" @click="convertCustomer" v-if="clueDetail.state !== -1" class="action-btn">
+            <el-button type="success" @click="convertCustomer" class="action-btn">
               转换客户
             </el-button>
             <el-button @click="goBack" class="action-btn">返回</el-button>
@@ -315,16 +368,15 @@ onMounted(() => {
         center
         class="convert-dialog">
       <el-form
-          ref="convertCustomerRefForm"
-          :model="customerQuery"
+          ref="convertCustomerFormRef"
+          :model="customerTraceForm"
           label-width="120px"
           :rules="convertCustomerRules">
         <el-form-item label="意向产品" prop="product">
           <el-select
-              v-model="customerQuery.product"
+              v-model="customerTraceForm.product"
               placeholder="请选择"
-              style="width: 100%;"
-              @click="loadDicValue('product')">
+              style="width: 100%;">
             <el-option
                 v-for="item in productOptions"
                 :key="item.id"
@@ -334,14 +386,14 @@ onMounted(() => {
         </el-form-item>
         <el-form-item label="客户描述" prop="description">
           <el-input
-              v-model="customerQuery.description"
+              v-model="customerTraceForm.description"
               :rows="6"
               type="textarea"
               placeholder="请输入客户描述"/>
         </el-form-item>
         <el-form-item label="下次跟踪时间" prop="nextContactTime">
           <el-date-picker
-              v-model="customerQuery.nextContactTime"
+              v-model="customerTraceForm.nextContactTime"
               type="datetime"
               style="width: 100%;"
               value-format="YYYY-MM-DD HH:mm:ss"
@@ -351,7 +403,7 @@ onMounted(() => {
       <template #footer>
         <span class="dialog-footer">
           <el-button @click="convertCustomerDialogVisible = false">关 闭</el-button>
-          <el-button type="primary" @click="convertCustomerSubmit">转 换</el-button>
+          <el-button type="primary" @click="convertCustomerSubmit(convertCustomerFormRef)">转 换</el-button>
         </span>
       </template>
     </el-dialog>

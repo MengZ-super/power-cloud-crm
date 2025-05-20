@@ -13,6 +13,7 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -24,6 +25,7 @@ import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 
 @Component
+@Slf4j
 public class TokenVerifyFilterConfig extends OncePerRequestFilter {
 
     @Resource
@@ -42,8 +44,9 @@ public class TokenVerifyFilterConfig extends OncePerRequestFilter {
         // 2. 否则从请求头中拿到token；
         else {
             String token = null;
-            // 2.1 如果是Excel相关的从路径参数获取token;
-            if (request.getRequestURI().equals(Constants.EXPORT_EXCEL_URI)) {
+            log.info("请求路径：{}", request.getRequestURI());
+            // 2.1 如果是Excel相关的从路径参数获取token; customer/exportExcel/Authorization=xxx
+            if (request.getRequestURI().contains(Constants.EXPORT_EXCEL_URI)) {
                 token = request.getParameter(Constants.TOKEN_NAME);
             }
             // 2.2 如果是其他请求 从请求头中获取；

@@ -61,6 +61,15 @@ export default defineConfig(({mode}) => {
                     additionalData: `@use "@/assets/styles/main.scss";` // 引入全局SCSS文件
                 }
             }
+        },
+        build: {
+            minify: 'terser',
+            terserOptions: {
+                compress: {
+                    warnings: false,
+                    unused: false // 保留未使用的函数
+                }
+            }
         }
     }
 });

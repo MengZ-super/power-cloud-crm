@@ -226,6 +226,8 @@ const handleSelectionChange = (selection: any[]) => {
   selection.forEach(data => {
     userIds.value.push(data.id)
   })
+  // alert(userIds.value)
+
 }
 onMounted(async () => {
   await fetchData(1, 10)

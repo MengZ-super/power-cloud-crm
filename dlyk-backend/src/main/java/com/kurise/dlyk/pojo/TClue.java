@@ -8,14 +8,16 @@ import com.alibaba.excel.annotation.ExcelIgnoreUnannotated;
 import com.alibaba.excel.annotation.ExcelProperty;
 import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.TableField;
-import com.kurise.dlyk.config.converters.*;
+import com.kurise.dlyk.excel.converters.*;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 /**
  * 线索表
  * t_clue
  */
 @Data
+@NoArgsConstructor
 // 未加上@ExcelProperty注解，不参与读写
 @ExcelIgnoreUnannotated
 public class TClue implements Serializable {

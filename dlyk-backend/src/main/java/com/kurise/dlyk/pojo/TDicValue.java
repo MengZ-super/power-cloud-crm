@@ -2,11 +2,13 @@ package com.kurise.dlyk.pojo;
 
 import java.io.Serializable;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 /**
  * 字典值表
  * t_dic_value
  */
+@NoArgsConstructor
 @Data
 public class TDicValue implements Serializable {
     /**

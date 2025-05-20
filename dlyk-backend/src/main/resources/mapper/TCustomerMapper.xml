@@ -1,136 +1,265 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.kurise.dlyk.mapper.TCustomerMapper">
-  <resultMap id="BaseResultMap" type="com.kurise.dlyk.pojo.TCustomer">
-    <id column="t_customer_id" jdbcType="INTEGER" property="id" />
-    <result column="t_customer_clue_id" jdbcType="INTEGER" property="clueId" />
-    <result column="t_customer_product" jdbcType="INTEGER" property="product" />
-    <result column="t_customer_description" jdbcType="VARCHAR" property="description" />
-    <result column="t_customer_next_contact_time" jdbcType="TIMESTAMP" property="nextContactTime" />
-    <result column="t_customer_create_time" jdbcType="TIMESTAMP" property="createTime" />
-    <result column="t_customer_create_by" jdbcType="INTEGER" property="createBy" />
-    <result column="t_customer_edit_time" jdbcType="TIMESTAMP" property="editTime" />
-    <result column="t_customer_edit_by" jdbcType="INTEGER" property="editBy" />
-  </resultMap>
-  <sql id="Base_Column_List">
-    t_customer.id as t_customer_id, t_customer.clue_id as t_customer_clue_id, t_customer.product as t_customer_product, 
+    <resultMap id="BaseResultMap" type="com.kurise.dlyk.pojo.TCustomer">
+        <id column="t_customer_id" jdbcType="INTEGER" property="id"/>
+        <result column="t_customer_clue_id" jdbcType="INTEGER" property="clueId"/>
+        <result column="t_customer_product" jdbcType="INTEGER" property="product"/>
+        <result column="t_customer_description" jdbcType="VARCHAR" property="description"/>
+        <result column="t_customer_next_contact_time" jdbcType="TIMESTAMP" property="nextContactTime"/>
+        <result column="t_customer_create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="t_customer_create_by" jdbcType="INTEGER" property="createBy"/>
+        <result column="t_customer_edit_time" jdbcType="TIMESTAMP" property="editTime"/>
+        <result column="t_customer_edit_by" jdbcType="INTEGER" property="editBy"/>
+    </resultMap>
+    <resultMap id="CustomerResultMap" type="com.kurise.dlyk.vo.CustomerPageQueryVO">
+        <!-- 继承BaseResultMap但重新映射到到 customer属性 -->
+        <association property="customer" resultMap="BaseResultMap"/>
+        <!-- 线索信息 (简单字段映射) -->
+        <association property="clue" javaType="com.kurise.dlyk.pojo.TClue">
+            <result column="full_name" property="fullName"/>
+            <result column="phone" property="phone"/>
+            <result column="weixin" property="weixin"/>
+        </association>
+        <!-- 关联用户表——负责人-->
+        <association property="user" javaType="com.kurise.dlyk.pojo.TUser">
+            <result column="owner" property="name"/>
+        </association>
+        <!-- 关联活动表——活动名称-->
+        <association property="activity" javaType="com.kurise.dlyk.pojo.TActivity">
+            <result column="activity" property="name"/>
+        </association>
+        <!-- 关联产品表——产品名称-->
+        <association property="product" javaType="com.kurise.dlyk.pojo.TProduct">
+            <result column="product" property="name"/>
+        </association>
+
+        <!-- 以下关联字典值表-->
+        <!-- 称呼-->
+        <association property="appellation" javaType="com.kurise.dlyk.pojo.TDicValue">
+            <result column="appellation" property="typeValue"/>
+        </association>
+        <!-- 贷款意向-->
+        <association property="needLoan" javaType="com.kurise.dlyk.pojo.TDicValue">
+            <result column="needLoan" property="typeValue"/>
+        </association>
+        <!-- 意向状态-->
+        <association property="intentionState" javaType="com.kurise.dlyk.pojo.TDicValue">
+            <result column="intentionState" property="typeValue"/>
+        </association>
+        <!-- 线索状态-->
+        <association property="state" javaType="com.kurise.dlyk.pojo.TDicValue">
+            <result column="state" property="typeValue"/>
+        </association>
+        <!-- 线索来源-->
+        <association property="source" javaType="com.kurise.dlyk.pojo.TDicValue">
+            <result column="source" property="typeValue"/>
+        </association>
+    </resultMap>
+    <!--  客户Excel导出功能使用的  -->
+    <resultMap id="CustomerExcelResultMap" type="com.kurise.dlyk.excel.CustomerExcel">
+        <id column="t_customer_id" jdbcType="INTEGER" property="id"/>
+        <result column="owner" property="owner" jdbcType="VARCHAR"/>
+        <result column="activity" property="activity" jdbcType="VARCHAR"/>
+        <result column="full_name" property="fullName" jdbcType="VARCHAR"/>
+        <result column="appellation" property="appellation" jdbcType="VARCHAR"/>
+        <result column="phone" property="phone" jdbcType="VARCHAR"/>
+        <result column="weixin" property="weixin" jdbcType="VARCHAR"/>
+        <result column="qq" property="qq" jdbcType="VARCHAR"/>
+        <result column="email" property="email" jdbcType="VARCHAR"/>
+        <result column="age" property="age" jdbcType="INTEGER"/>
+        <result column="job" property="job" jdbcType="VARCHAR"/>
+        <result column="year_income" property="yearIncome" jdbcType="DECIMAL"/>
+        <result column="address" property="address" jdbcType="VARCHAR"/>
+        <result column="needLoan" property="needLoan" jdbcType="VARCHAR"/>
+        <result column="product" property="product" jdbcType="VARCHAR"/>
+        <result column="source" property="source" jdbcType="VARCHAR"/>
+        <result column="t_customer_description" property="description" jdbcType="VARCHAR"/>
+        <result column="t_customer_next_contact_time" property="nextContactTime" jdbcType="TIMESTAMP"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+        t_customer
+        .
+        id
+        as t_customer_id, t_customer.clue_id as t_customer_clue_id, t_customer.product as t_customer_product,
     t_customer.description as t_customer_description, t_customer.next_contact_time as t_customer_next_contact_time, 
     t_customer.create_time as t_customer_create_time, t_customer.create_by as t_customer_create_by, 
     t_customer.edit_time as t_customer_edit_time, t_customer.edit_by as t_customer_edit_by
-  </sql>
-  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
-    select 
-    <include refid="Base_Column_List" />
-    from t_customer t_customer
-    where t_customer.id = #{id,jdbcType=INTEGER}
-  </select>
-  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
-    delete from t_customer
-    where id = #{id,jdbcType=INTEGER}
-  </delete>
-  <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.kurise.dlyk.pojo.TCustomer" useGeneratedKeys="true">
-    insert into t_customer (clue_id, product, description, 
-      next_contact_time, create_time, create_by, 
-      edit_time, edit_by)
-    values (#{clueId,jdbcType=INTEGER}, #{product,jdbcType=INTEGER}, #{description,jdbcType=VARCHAR}, 
-      #{nextContactTime,jdbcType=TIMESTAMP}, #{createTime,jdbcType=TIMESTAMP}, #{createBy,jdbcType=INTEGER}, 
-      #{editTime,jdbcType=TIMESTAMP}, #{editBy,jdbcType=INTEGER})
-  </insert>
-  <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.kurise.dlyk.pojo.TCustomer" useGeneratedKeys="true">
-    insert into t_customer
-    <trim prefix="(" suffix=")" suffixOverrides=",">
-      <if test="clueId != null">
-        clue_id,
-      </if>
-      <if test="product != null">
-        product,
-      </if>
-      <if test="description != null">
-        description,
-      </if>
-      <if test="nextContactTime != null">
-        next_contact_time,
-      </if>
-      <if test="createTime != null">
-        create_time,
-      </if>
-      <if test="createBy != null">
-        create_by,
-      </if>
-      <if test="editTime != null">
-        edit_time,
-      </if>
-      <if test="editBy != null">
-        edit_by,
-      </if>
-    </trim>
-    <trim prefix="values (" suffix=")" suffixOverrides=",">
-      <if test="clueId != null">
-        #{clueId,jdbcType=INTEGER},
-      </if>
-      <if test="product != null">
-        #{product,jdbcType=INTEGER},
-      </if>
-      <if test="description != null">
-        #{description,jdbcType=VARCHAR},
-      </if>
-      <if test="nextContactTime != null">
-        #{nextContactTime,jdbcType=TIMESTAMP},
-      </if>
-      <if test="createTime != null">
-        #{createTime,jdbcType=TIMESTAMP},
-      </if>
-      <if test="createBy != null">
-        #{createBy,jdbcType=INTEGER},
-      </if>
-      <if test="editTime != null">
-        #{editTime,jdbcType=TIMESTAMP},
-      </if>
-      <if test="editBy != null">
-        #{editBy,jdbcType=INTEGER},
-      </if>
-    </trim>
-  </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.kurise.dlyk.pojo.TCustomer">
-    update t_customer
-    <set>
-      <if test="clueId != null">
-        clue_id = #{clueId,jdbcType=INTEGER},
-      </if>
-      <if test="product != null">
-        product = #{product,jdbcType=INTEGER},
-      </if>
-      <if test="description != null">
-        description = #{description,jdbcType=VARCHAR},
-      </if>
-      <if test="nextContactTime != null">
-        next_contact_time = #{nextContactTime,jdbcType=TIMESTAMP},
-      </if>
-      <if test="createTime != null">
-        create_time = #{createTime,jdbcType=TIMESTAMP},
-      </if>
-      <if test="createBy != null">
-        create_by = #{createBy,jdbcType=INTEGER},
-      </if>
-      <if test="editTime != null">
-        edit_time = #{editTime,jdbcType=TIMESTAMP},
-      </if>
-      <if test="editBy != null">
-        edit_by = #{editBy,jdbcType=INTEGER},
-      </if>
-    </set>
-    where id = #{id,jdbcType=INTEGER}
-  </update>
-  <update id="updateByPrimaryKey" parameterType="com.kurise.dlyk.pojo.TCustomer">
-    update t_customer
-    set clue_id = #{clueId,jdbcType=INTEGER},
-      product = #{product,jdbcType=INTEGER},
-      description = #{description,jdbcType=VARCHAR},
-      next_contact_time = #{nextContactTime,jdbcType=TIMESTAMP},
-      create_time = #{createTime,jdbcType=TIMESTAMP},
-      create_by = #{createBy,jdbcType=INTEGER},
-      edit_time = #{editTime,jdbcType=TIMESTAMP},
-      edit_by = #{editBy,jdbcType=INTEGER}
-    where id = #{id,jdbcType=INTEGER}
-  </update>
+    </sql>
+    <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from t_customer t_customer
+        where t_customer.id = #{id,jdbcType=INTEGER}
+    </select>
+    <!-- 客户管理分页查询 -->
+    <select id="selectCustomerPage" resultMap="CustomerResultMap">
+        select
+        <include refid="Base_Column_List"/>,
+        tc.full_name,
+        tc.phone,
+        tc.weixin,
+        tu.name as owner,
+        ta.name as activity,
+        tdv1.type_value as appellation,
+        tdv2.type_value as needLoan,
+        tdv3.type_value as intentionState,
+        tdv4.type_value as state,
+        tdv5.type_value as source,
+        tp.name as product
+        from t_customer
+        left join t_clue tc on t_customer.clue_id = tc.id
+        left join t_user tu on tu.id = tc.owner_id
+        left join t_activity ta on ta.id = tc.activity_id
+        left join t_dic_value tdv1 on tc.appellation = tdv1.id
+        left join t_dic_value tdv2 on tc.need_loan = tdv2.id
+        left join t_dic_value tdv3 on tc.intention_state = tdv3.id
+        left join t_dic_value tdv4 on tc.state = tdv4.id
+        left join t_dic_value tdv5 on tc.source = tdv5.id
+        left join t_product tp on t_customer.product = tp.id
+    </select>
+    <!--  客户列表Excel映射  -->
+    <select id="selectCustomerByExcel" parameterType="java.util.List" resultMap="CustomerExcelResultMap">
+        select
+        <include refid="Base_Column_List"/>,
+        tc.age,
+        tc.qq,
+        tc.email,
+        tc.year_income,
+        tc.job,
+        tc.address,
+        tc.full_name,
+        tc.phone,
+        tc.weixin,
+        tu.name as owner,
+        ta.name as activity,
+        tdv1.type_value as appellation,
+        tdv2.type_value as needLoan,
+        tdv3.type_value as intentionState,
+        tdv4.type_value as state,
+        tdv5.type_value as source,
+        tp.name as product
+        from t_customer
+        left join t_clue tc on t_customer.clue_id = tc.id
+        left join t_user tu on tu.id = tc.owner_id
+        left join t_activity ta on ta.id = tc.activity_id
+        left join t_dic_value tdv1 on tc.appellation = tdv1.id
+        left join t_dic_value tdv2 on tc.need_loan = tdv2.id
+        left join t_dic_value tdv3 on tc.intention_state = tdv3.id
+        left join t_dic_value tdv4 on tc.state = tdv4.id
+        left join t_dic_value tdv5 on tc.source = tdv5.id
+        left join t_product tp on t_customer.product = tp.id
+        <where>
+            <if test="idList!=null and idList.size()>0">
+                t_customer.id in
+                <foreach collection="idList" item="id" open="(" close=")" separator=",">
+                    #{id}
+                </foreach>
+            </if>
+        </where>
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+        delete
+        from t_customer
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+    <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.kurise.dlyk.pojo.TCustomer"
+            useGeneratedKeys="true">
+        insert into t_customer
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="clueId != null">
+                clue_id,
+            </if>
+            <if test="product != null">
+                product,
+            </if>
+            <if test="description != null">
+                description,
+            </if>
+            <if test="nextContactTime != null">
+                next_contact_time,
+            </if>
+            <if test="createTime != null">
+                create_time,
+            </if>
+            <if test="createBy != null">
+                create_by,
+            </if>
+            <if test="editTime != null">
+                edit_time,
+            </if>
+            <if test="editBy != null">
+                edit_by,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="clueId != null">
+                #{clueId,jdbcType=INTEGER},
+            </if>
+            <if test="product != null">
+                #{product,jdbcType=INTEGER},
+            </if>
+            <if test="description != null">
+                #{description,jdbcType=VARCHAR},
+            </if>
+            <if test="nextContactTime != null">
+                #{nextContactTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="createTime != null">
+                #{createTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="createBy != null">
+                #{createBy,jdbcType=INTEGER},
+            </if>
+            <if test="editTime != null">
+                #{editTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="editBy != null">
+                #{editBy,jdbcType=INTEGER},
+            </if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="com.kurise.dlyk.pojo.TCustomer">
+        update t_customer
+        <set>
+            <if test="clueId != null">
+                clue_id = #{clueId,jdbcType=INTEGER},
+            </if>
+            <if test="product != null">
+                product = #{product,jdbcType=INTEGER},
+            </if>
+            <if test="description != null">
+                description = #{description,jdbcType=VARCHAR},
+            </if>
+            <if test="nextContactTime != null">
+                next_contact_time = #{nextContactTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="createBy != null">
+                create_by = #{createBy,jdbcType=INTEGER},
+            </if>
+            <if test="editTime != null">
+                edit_time = #{editTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="editBy != null">
+                edit_by = #{editBy,jdbcType=INTEGER},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+    <update id="updateByPrimaryKey" parameterType="com.kurise.dlyk.pojo.TCustomer">
+        update t_customer
+        set clue_id           = #{clueId,jdbcType=INTEGER},
+            product           = #{product,jdbcType=INTEGER},
+            description       = #{description,jdbcType=VARCHAR},
+            next_contact_time = #{nextContactTime,jdbcType=TIMESTAMP},
+            create_time       = #{createTime,jdbcType=TIMESTAMP},
+            create_by         = #{createBy,jdbcType=INTEGER},
+            edit_time         = #{editTime,jdbcType=TIMESTAMP},
+            edit_by           = #{editBy,jdbcType=INTEGER}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
 </mapper>

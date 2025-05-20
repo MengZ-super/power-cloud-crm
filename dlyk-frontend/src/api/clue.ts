@@ -1,5 +1,6 @@
 import request from "@/utils/request.ts";
-import type {Clue} from "@/type/clueType.ts";
+import type {Clue} from "@/type/clue/clueType.ts";
+import type {ClueToCustomer} from "@/type/clue/clueToCustomerType.ts";
 
 /**
  * 线索管理分页查询
@@ -80,6 +81,19 @@ export async function addClue(clueAddForm: Clue) {
 export async function getClueById(id: number) {
     try {
         return await request.get(`/clue/${id}`)
+    } catch (e) {
+        console.log(e)
+    }
+}
+
+/**
+ * 线索转换为客户
+ * @param clueId
+ * @param customerTraceForm
+ */
+export async function transToCustomer(customerTraceForm: ClueToCustomer) {
+    try {
+        return await request.post('/clue/transToCustomer', customerTraceForm)
     } catch (e) {
         console.log(e)
     }

@@ -12,6 +12,7 @@ import com.baomidou.mybatisplus.core.toolkit.ArrayUtils;
 import com.baomidou.mybatisplus.core.toolkit.ObjectUtils;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.apache.ibatis.reflection.ArrayUtil;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -23,6 +24,7 @@ import javax.swing.*;
  * 用户表
  * t_user
  */
+@NoArgsConstructor
 @Data
 public class TUser implements UserDetails, Serializable {
     /**

@@ -36,9 +36,12 @@ public class Constants {
     public static final String EMPTY = "";
 
     // 导出Excel的接口路径
-    public static final String EXPORT_EXCEL_URI = "/api/exportExcel";
+    public static final String EXPORT_EXCEL_URI = "customer/exportExcel";
 
     public static final String EXCEL_FILE_NAME = "客户信息数据";
 
     public static final long OWNER_CACHE_HOURS = 7 * 24 * 60 * 60L;
+
+    // 导出Excel的文件名称
+    public static final String CUSTOMER_INFORMATION_DATA = "客户信息数据";
 }

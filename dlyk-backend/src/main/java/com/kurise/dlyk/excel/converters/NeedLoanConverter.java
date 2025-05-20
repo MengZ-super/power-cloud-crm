@@ -1,4 +1,4 @@
-package com.kurise.dlyk.config.converters;
+package com.kurise.dlyk.excel.converters;
 
 import com.alibaba.excel.converters.Converter;
 import com.alibaba.excel.metadata.GlobalConfiguration;
@@ -8,7 +8,7 @@ import com.kurise.dlyk.enums.DicEnum;
 import com.kurise.dlyk.service.DicTypeService;
 import com.kurise.dlyk.utils.SpringContextHolder;
 
-public class IntentionStateConverter implements Converter<Integer>  {
+public class NeedLoanConverter implements Converter<Integer> {
 
     private DicTypeService getDicTypeService() {
         return SpringContextHolder.getBean(DicTypeService.class);
@@ -16,8 +16,8 @@ public class IntentionStateConverter implements Converter<Integer>  {
 
     @Override
     public Integer convertToJavaData(ReadCellData<?> cellData, ExcelContentProperty contentProperty, GlobalConfiguration globalConfiguration) throws Exception {
-        String name = cellData.getStringValue();
+        String NEEDLOANName = cellData.getStringValue();
         DicTypeService dicTypeService = getDicTypeService();
-        return dicTypeService.getDicIdByName(DicEnum.INTENTIONSTATE.getCode(), name);
+        return dicTypeService.getDicIdByName(DicEnum.NEEDLOAN.getCode(), NEEDLOANName);
     }
 }

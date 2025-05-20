@@ -1,4 +1,4 @@
-import type {ClueRemark} from "@/type/clueRemarkType.ts";
+import type {ClueRemark} from "@/type/clue/clueRemarkType.ts";
 import request from "@/utils/request.ts";
 
 /**

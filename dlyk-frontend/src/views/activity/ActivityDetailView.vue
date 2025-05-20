@@ -1,9 +1,9 @@
 <script setup lang="ts">
 
 import router from "@/router";
-import {getActivityById} from "@/api/activity.ts";
-import type {Activity} from "@/type/activityType.ts";
-import type {ActivityRemark} from "@/type/activityRemark.ts";
+import {getActivityById} from "@/api/actvity/activity.ts";
+import type {Activity} from "@/type/activity/activityType.ts";
+import type {ActivityRemark} from "@/type/activity/activityRemark.ts";
 import type {FormInstance, FormRules} from "element-plus";
 import {messageAlert, messageConfirm, messageTip} from "@/utils/message.ts";
 import {
@@ -11,13 +11,13 @@ import {
   editActivityRemark,
   getActivityRemarkById,
   getActivityRemarkList
-} from "@/api/activityRemark.ts";
+} from "@/api/actvity/activityRemark.ts";
 import type {Pagination} from "@/type/pageType.ts";
 import {usePaginationStore} from "@/store/paginationStore.ts";
 
 // 路由参数
 const route = useRoute();
-const reload = inject<Function>("reload")
+// const reload = inject<Function>("reload")
 // 分页信息store
 const paginationStore = usePaginationStore();
 // 表单引用对象

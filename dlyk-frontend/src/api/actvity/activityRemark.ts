@@ -1,4 +1,4 @@
-import type {ActivityRemark} from "@/type/activityRemark.ts";
+import type {ActivityRemark} from "@/type/activity/activityRemark.ts";
 import request from "@/utils/request.ts";
 
 /**
