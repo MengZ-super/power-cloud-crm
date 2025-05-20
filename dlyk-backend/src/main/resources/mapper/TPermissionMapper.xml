@@ -1,136 +1,191 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.kurise.dlyk.mapper.TPermissionMapper">
-  <resultMap id="BaseResultMap" type="com.kurise.dlyk.pojo.TPermission">
-    <id column="t_permission_id" jdbcType="INTEGER" property="id" />
-    <result column="t_permission_name" jdbcType="VARCHAR" property="name" />
-    <result column="t_permission_code" jdbcType="VARCHAR" property="code" />
-    <result column="t_permission_url" jdbcType="VARCHAR" property="url" />
-    <result column="t_permission_type" jdbcType="VARCHAR" property="type" />
-    <result column="t_permission_parent_id" jdbcType="INTEGER" property="parentId" />
-    <result column="t_permission_order_no" jdbcType="INTEGER" property="orderNo" />
-    <result column="t_permission_icon" jdbcType="VARCHAR" property="icon" />
-    <result column="t_permission_component" jdbcType="VARCHAR" property="component" />
-  </resultMap>
-  <sql id="Base_Column_List">
-    t_permission.id as t_permission_id, t_permission.`name` as `t_permission_name`, t_permission.code as t_permission_code, 
+    <resultMap id="BaseResultMap" type="com.kurise.dlyk.pojo.TPermission">
+        <id column="t_permission_id" jdbcType="INTEGER" property="id"/>
+        <result column="t_permission_name" jdbcType="VARCHAR" property="name"/>
+        <result column="t_permission_code" jdbcType="VARCHAR" property="code"/>
+        <result column="t_permission_url" jdbcType="VARCHAR" property="url"/>
+        <result column="t_permission_type" jdbcType="VARCHAR" property="type"/>
+        <result column="t_permission_parent_id" jdbcType="INTEGER" property="parentId"/>
+        <result column="t_permission_order_no" jdbcType="INTEGER" property="orderNo"/>
+        <result column="t_permission_icon" jdbcType="VARCHAR" property="icon"/>
+        <result column="t_permission_component" jdbcType="VARCHAR" property="component"/>
+    </resultMap>
+
+    <resultMap id="PermissionsResultMap" type="com.kurise.dlyk.pojo.TPermission" extends="BaseResultMap">
+<!--        <id column="t_permission_id" jdbcType="INTEGER" property="id"/>-->
+<!--        <result column="t_permission_name" jdbcType="VARCHAR" property="name"/>-->
+<!--        <result column="t_permission_code" jdbcType="VARCHAR" property="code"/>-->
+<!--        <result column="t_permission_url" jdbcType="VARCHAR" property="url"/>-->
+<!--        <result column="t_permission_type" jdbcType="VARCHAR" property="type"/>-->
+<!--        <result column="t_permission_parent_id" jdbcType="INTEGER" property="parentId"/>-->
+<!--        <result column="t_permission_order_no" jdbcType="INTEGER" property="orderNo"/>-->
+<!--        <result column="t_permission_icon" jdbcType="VARCHAR" property="icon"/>-->
+<!--        <result column="t_permission_component" jdbcType="VARCHAR" property="component"/>-->
+        <collection property="subPermissionList" ofType="com.kurise.dlyk.pojo.TPermission">
+            <id column="childId" jdbcType="INTEGER" property="id"/>
+            <result column="childUrl" jdbcType="VARCHAR" property="url"/>
+            <result column="childIcon" jdbcType="VARCHAR" property="icon"/>
+            <result column="childName" jdbcType="VARCHAR" property="name"/>
+        </collection>
+    </resultMap>
+    <sql id="Base_Column_List">
+        t_permission
+        .
+        id
+        as t_permission_id, t_permission.`name` as `t_permission_name`, t_permission.code as t_permission_code,
     t_permission.url as t_permission_url, t_permission.`type` as `t_permission_type`, 
     t_permission.parent_id as t_permission_parent_id, t_permission.order_no as t_permission_order_no, 
     t_permission.icon as t_permission_icon, t_permission.component as t_permission_component
-  </sql>
-  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
-    select 
-    <include refid="Base_Column_List" />
-    from t_permission t_permission
-    where t_permission.id = #{id,jdbcType=INTEGER}
-  </select>
-  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
-    delete from t_permission
-    where id = #{id,jdbcType=INTEGER}
-  </delete>
-  <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.kurise.dlyk.pojo.TPermission" useGeneratedKeys="true">
-    insert into t_permission (`name`, code, url, 
-      `type`, parent_id, order_no, 
-      icon, component)
-    values (#{name,jdbcType=VARCHAR}, #{code,jdbcType=VARCHAR}, #{url,jdbcType=VARCHAR}, 
-      #{type,jdbcType=VARCHAR}, #{parentId,jdbcType=INTEGER}, #{orderNo,jdbcType=INTEGER}, 
-      #{icon,jdbcType=VARCHAR}, #{component,jdbcType=VARCHAR})
-  </insert>
-  <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.kurise.dlyk.pojo.TPermission" useGeneratedKeys="true">
-    insert into t_permission
-    <trim prefix="(" suffix=")" suffixOverrides=",">
-      <if test="name != null">
-        `name`,
-      </if>
-      <if test="code != null">
-        code,
-      </if>
-      <if test="url != null">
-        url,
-      </if>
-      <if test="type != null">
-        `type`,
-      </if>
-      <if test="parentId != null">
-        parent_id,
-      </if>
-      <if test="orderNo != null">
-        order_no,
-      </if>
-      <if test="icon != null">
-        icon,
-      </if>
-      <if test="component != null">
-        component,
-      </if>
-    </trim>
-    <trim prefix="values (" suffix=")" suffixOverrides=",">
-      <if test="name != null">
-        #{name,jdbcType=VARCHAR},
-      </if>
-      <if test="code != null">
-        #{code,jdbcType=VARCHAR},
-      </if>
-      <if test="url != null">
-        #{url,jdbcType=VARCHAR},
-      </if>
-      <if test="type != null">
-        #{type,jdbcType=VARCHAR},
-      </if>
-      <if test="parentId != null">
-        #{parentId,jdbcType=INTEGER},
-      </if>
-      <if test="orderNo != null">
-        #{orderNo,jdbcType=INTEGER},
-      </if>
-      <if test="icon != null">
-        #{icon,jdbcType=VARCHAR},
-      </if>
-      <if test="component != null">
-        #{component,jdbcType=VARCHAR},
-      </if>
-    </trim>
-  </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.kurise.dlyk.pojo.TPermission">
-    update t_permission
-    <set>
-      <if test="name != null">
-        `name` = #{name,jdbcType=VARCHAR},
-      </if>
-      <if test="code != null">
-        code = #{code,jdbcType=VARCHAR},
-      </if>
-      <if test="url != null">
-        url = #{url,jdbcType=VARCHAR},
-      </if>
-      <if test="type != null">
-        `type` = #{type,jdbcType=VARCHAR},
-      </if>
-      <if test="parentId != null">
-        parent_id = #{parentId,jdbcType=INTEGER},
-      </if>
-      <if test="orderNo != null">
-        order_no = #{orderNo,jdbcType=INTEGER},
-      </if>
-      <if test="icon != null">
-        icon = #{icon,jdbcType=VARCHAR},
-      </if>
-      <if test="component != null">
-        component = #{component,jdbcType=VARCHAR},
-      </if>
-    </set>
-    where id = #{id,jdbcType=INTEGER}
-  </update>
-  <update id="updateByPrimaryKey" parameterType="com.kurise.dlyk.pojo.TPermission">
-    update t_permission
-    set `name` = #{name,jdbcType=VARCHAR},
-      code = #{code,jdbcType=VARCHAR},
-      url = #{url,jdbcType=VARCHAR},
-      `type` = #{type,jdbcType=VARCHAR},
-      parent_id = #{parentId,jdbcType=INTEGER},
-      order_no = #{orderNo,jdbcType=INTEGER},
-      icon = #{icon,jdbcType=VARCHAR},
-      component = #{component,jdbcType=VARCHAR}
-    where id = #{id,jdbcType=INTEGER}
-  </update>
+    </sql>
+    <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from t_permission t_permission
+        where t_permission.id = #{id,jdbcType=INTEGER}
+    </select>
+
+
+    <!--  查询当前角色权限菜单 -->
+    <!--
+    1. 自关联权限表
+    2. 关联角色权限表 根据权限Id查到角色
+    3. 关联角色表 根据角色Id查到角色信息
+    4. 关联用户角色表 根据角色Id查到用户Id
+      -->
+    <select id="selectPermissionsByUserId" resultMap="PermissionsResultMap">
+        select
+        <include refid="Base_Column_List"/>,
+        childTp.id as childId,
+        childTp.url as childUrl,
+        childTp.icon as childIcon,
+        childTp.name as childName
+        from t_permission
+        left join t_permission childTp on t_permission.id = childTp.parent_id
+        left join t_role_permission trp on t_permission.id = trp.permission_id
+        left join t_role tr on tr.id = trp.role_id
+        left join t_user_role tur on tur.role_id = tr.id
+        <where>
+            <if test="userId!=null">
+                tur.user_id = #{userId}
+            </if>
+            and t_permission.type = 'menu'
+            and childTp.type = 'menu'
+        </where>
+    </select>
+
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+        delete
+        from t_permission
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+    <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.kurise.dlyk.pojo.TPermission"
+            useGeneratedKeys="true">
+        insert into t_permission (`name`, code, url,
+                                  `type`, parent_id, order_no,
+                                  icon, component)
+        values (#{name,jdbcType=VARCHAR}, #{code,jdbcType=VARCHAR}, #{url,jdbcType=VARCHAR},
+                #{type,jdbcType=VARCHAR}, #{parentId,jdbcType=INTEGER}, #{orderNo,jdbcType=INTEGER},
+                #{icon,jdbcType=VARCHAR}, #{component,jdbcType=VARCHAR})
+    </insert>
+    <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.kurise.dlyk.pojo.TPermission"
+            useGeneratedKeys="true">
+        insert into t_permission
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="name != null">
+                `name`,
+            </if>
+            <if test="code != null">
+                code,
+            </if>
+            <if test="url != null">
+                url,
+            </if>
+            <if test="type != null">
+                `type`,
+            </if>
+            <if test="parentId != null">
+                parent_id,
+            </if>
+            <if test="orderNo != null">
+                order_no,
+            </if>
+            <if test="icon != null">
+                icon,
+            </if>
+            <if test="component != null">
+                component,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="name != null">
+                #{name,jdbcType=VARCHAR},
+            </if>
+            <if test="code != null">
+                #{code,jdbcType=VARCHAR},
+            </if>
+            <if test="url != null">
+                #{url,jdbcType=VARCHAR},
+            </if>
+            <if test="type != null">
+                #{type,jdbcType=VARCHAR},
+            </if>
+            <if test="parentId != null">
+                #{parentId,jdbcType=INTEGER},
+            </if>
+            <if test="orderNo != null">
+                #{orderNo,jdbcType=INTEGER},
+            </if>
+            <if test="icon != null">
+                #{icon,jdbcType=VARCHAR},
+            </if>
+            <if test="component != null">
+                #{component,jdbcType=VARCHAR},
+            </if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="com.kurise.dlyk.pojo.TPermission">
+        update t_permission
+        <set>
+            <if test="name != null">
+                `name` = #{name,jdbcType=VARCHAR},
+            </if>
+            <if test="code != null">
+                code = #{code,jdbcType=VARCHAR},
+            </if>
+            <if test="url != null">
+                url = #{url,jdbcType=VARCHAR},
+            </if>
+            <if test="type != null">
+                `type` = #{type,jdbcType=VARCHAR},
+            </if>
+            <if test="parentId != null">
+                parent_id = #{parentId,jdbcType=INTEGER},
+            </if>
+            <if test="orderNo != null">
+                order_no = #{orderNo,jdbcType=INTEGER},
+            </if>
+            <if test="icon != null">
+                icon = #{icon,jdbcType=VARCHAR},
+            </if>
+            <if test="component != null">
+                component = #{component,jdbcType=VARCHAR},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+    <update id="updateByPrimaryKey" parameterType="com.kurise.dlyk.pojo.TPermission">
+        update t_permission
+        set `name`    = #{name,jdbcType=VARCHAR},
+            code      = #{code,jdbcType=VARCHAR},
+            url       = #{url,jdbcType=VARCHAR},
+            `type`    = #{type,jdbcType=VARCHAR},
+            parent_id = #{parentId,jdbcType=INTEGER},
+            order_no  = #{orderNo,jdbcType=INTEGER},
+            icon      = #{icon,jdbcType=VARCHAR},
+            component = #{component,jdbcType=VARCHAR}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
 </mapper>

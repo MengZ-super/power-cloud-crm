@@ -3,7 +3,7 @@ import {onMounted} from "vue";
 import {addUser, batchDeleteUser, deleteUser, editUser, getUserById, getUserList} from "@/api/user.ts";
 import router from "@/router";
 import type {FormInstance, FormRules} from "element-plus";
-import type {User} from "@/type/userType.ts";
+import type {User} from "@/type/user/userType.ts";
 import {messageConfirm, messageTip} from "@/utils/message.ts";
 import {Check, Close, Delete, Edit, Plus, View} from "@element-plus/icons-vue";
 import type {Pagination} from "@/type/pageType.ts";

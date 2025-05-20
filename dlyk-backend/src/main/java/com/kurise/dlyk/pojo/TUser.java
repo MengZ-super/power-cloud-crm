@@ -113,10 +113,16 @@ public class TUser implements UserDetails, Serializable {
     private List<String> roleList;
 
     /**
-     * 权限列表
+     * 权限名称列表
      */
     @TableField(exist = false)
     private List<String> permissionList;
+
+    /**
+     * 菜单权限列表(详细权限信息)
+     */
+    @TableField(exist = false)
+    private List<TPermission> menuPermissionList;
 
     @TableField(exist = false)
     private String createUser;

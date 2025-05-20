@@ -5,10 +5,14 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.kurise.dlyk.dto.query.BasePageQueryDto;
 import com.kurise.dlyk.dto.request.UserAddOrUpdateDTO;
 import com.kurise.dlyk.enums.CodeEnum;
+import com.kurise.dlyk.mapper.TPermissionMapper;
 import com.kurise.dlyk.mapper.TRoleMapper;
 import com.kurise.dlyk.mapper.TUserMapper;
 import com.kurise.dlyk.mapper.TUserRoleMapper;
+import com.kurise.dlyk.pojo.TPermission;
+import com.kurise.dlyk.pojo.TRole;
 import com.kurise.dlyk.pojo.TUser;
+import com.kurise.dlyk.pojo.TUserRole;
 import com.kurise.dlyk.result.PageResponseResult;
 import com.kurise.dlyk.result.ResponseResult;
 import com.kurise.dlyk.service.UserService;
@@ -24,8 +28,10 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 public class UserServiceImpl implements UserService {
@@ -37,8 +43,12 @@ public class UserServiceImpl implements UserService {
 
     @Autowired
     private TRoleMapper tRoleMapper;
+
     @Autowired
     private PasswordEncoder passwordEncoder;
+
+    @Autowired
+    private TPermissionMapper permissionMapper;
 
     /**
      * 根据用户名查询用户信息
@@ -54,6 +64,22 @@ public class UserServiceImpl implements UserService {
         if (tUser == null) {
             throw new UsernameNotFoundException("登录账号不存在");
         }
+
+        // 1. 查询当前用户的角色
+        Integer roleId = tUserRoleMapper.selectRoleByUserId(tUser.getId());
+        // 1.1 查询角色列表
+        List<TRole> tRoleList = tRoleMapper.selectList(new LambdaQueryWrapper<>(TRole.class)
+                .eq(TRole::getId, roleId));
+        // 1.2 角色名称字符串列表
+        List<String> roleNameList = tRoleList.stream().map(TRole::getRoleName).toList();
+        tUser.setRoleList(roleNameList);
+
+        // 2. 查询当前用户的权限
+        List<TPermission> menuPermissionList = permissionMapper.selectPermissionsByUserId(tUser.getId());
+        List<String> permissionNameList = menuPermissionList.stream().map(TPermission::getName).toList();
+        tUser.setPermissionList(permissionNameList);
+        tUser.setMenuPermissionList(menuPermissionList);
+
         return tUser;
     }
 

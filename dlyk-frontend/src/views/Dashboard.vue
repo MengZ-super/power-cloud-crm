@@ -3,7 +3,7 @@
 import {ArrowDown} from "@element-plus/icons-vue";
 import {onMounted} from "vue";
 import {getUserInfo, userLogout} from "@/api/user.ts";
-import type {User} from "@/type/userType.ts";
+import type {User} from "@/type/user/userType.ts";
 import router from "@/router";
 import {useTokenStore} from "@/store/userStore.ts";
 import {messageTip} from "@/utils/message.ts";
@@ -50,7 +50,7 @@ const fetchUserInfo = async () => {
 /**
  * 获取当前登录用户的姓名
  */
-onMounted( () => {
+onMounted(() => {
   fetchUserInfo()
   getCurrentRoutePath()
 })
@@ -91,30 +91,48 @@ provide('reload', () => {
             :collapse-transition="false"
             :default-active="currentRoutePath"
         >
-          <el-sub-menu index="1">
+
+          <el-sub-menu :index="index.toString()" v-for="(permission,index) in user.menuPermissionList"
+                       :key="permission.id">
             <template #title>
-              <span>市场活动</span>
+              <el-icon>
+                <component :is="permission.icon"></component>
+              </el-icon>
+              <span>{{ permission.name }}</span>
             </template>
-            <el-menu-item index="/dashboard/activity">活动详情</el-menu-item>
+            <el-menu-item :index="subPermission.url"
+                          v-for="subPermission in permission.subPermissionList"
+                          :key="subPermission.id">
+              <el-icon>
+                <component :is="subPermission.icon"></component>
+              </el-icon>
+              {{ subPermission.name }}
+            </el-menu-item>
           </el-sub-menu>
-          <el-sub-menu index="2">
-            <template #title>
-              <span>用户管理</span>
-            </template>
-            <el-menu-item index="/dashboard/user">用户详情</el-menu-item>
-          </el-sub-menu>
-          <el-sub-menu index="3">
-            <template #title>
-              <span>线索管理</span>
-            </template>
-            <el-menu-item index="/dashboard/clue">线索管理</el-menu-item>
-          </el-sub-menu>
-          <el-sub-menu index="4">
-            <template #title>
-              <span>客户管理</span>
-            </template>
-            <el-menu-item index="/dashboard/customer">客户管理</el-menu-item>
-          </el-sub-menu>
+          <!--          <el-sub-menu index="1">-->
+          <!--            <template #title>-->
+          <!--              <span>市场活动</span>-->
+          <!--            </template>-->
+          <!--            <el-menu-item index="/dashboard/activity">活动详情</el-menu-item>-->
+          <!--          </el-sub-menu>-->
+          <!--          <el-sub-menu index="2">-->
+          <!--            <template #title>-->
+          <!--              <span>用户管理</span>-->
+          <!--            </template>-->
+          <!--            <el-menu-item index="/dashboard/user">用户详情</el-menu-item>-->
+          <!--          </el-sub-menu>-->
+          <!--          <el-sub-menu index="3">-->
+          <!--            <template #title>-->
+          <!--              <span>线索管理</span>-->
+          <!--            </template>-->
+          <!--            <el-menu-item index="/dashboard/clue">线索管理</el-menu-item>-->
+          <!--          </el-sub-menu>-->
+          <!--          <el-sub-menu index="4">-->
+          <!--            <template #title>-->
+          <!--              <span>客户管理</span>-->
+          <!--            </template>-->
+          <!--            <el-menu-item index="/dashboard/customer">客户管理</el-menu-item>-->
+          <!--          </el-sub-menu>-->
         </el-menu>
       </el-scrollbar>
 

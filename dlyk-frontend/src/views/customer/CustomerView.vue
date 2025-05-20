@@ -96,7 +96,7 @@ const downSelectExport = () => {
     exportExcel(ids)
     return
   }
-  messageTip('请选择需要导出的客户', 'error')
+  messageTip('请选择需要导出的客户', 'warning')
 }
 onMounted(() => {
   fetchCustomerDataList(pagination.page)
@@ -107,7 +107,7 @@ onMounted(() => {
   <el-button type="primary" size="large" @click="batchExportExcel">批量导出(Excel)</el-button>
   <el-button type="success" size="large" @click="downSelectExport">选择导出(Excel)</el-button>
 
-  <el-card shadow="always">
+  <el-card shadow="always" class="table-card">
     <el-table :data="tableData" @selection-change="handleSelectChange">
       <el-table-column type="selection"></el-table-column>
       <el-table-column label="序号" type="index" prop="customer.id"></el-table-column>
@@ -145,6 +145,15 @@ onMounted(() => {
 </template>
 
 <style scoped lang="scss">
+.table-card {
+  margin-top: 16px;
+  border-radius: 6px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+
+  :deep(.el-card__body) {
+    padding: 0;
+  }
+}
 /* 分页样式 */
 .pagination-container {
   display: flex;

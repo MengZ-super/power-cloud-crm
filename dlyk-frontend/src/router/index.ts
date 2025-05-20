@@ -18,9 +18,6 @@ const routes: Array<RouteRecordRaw> = [
                 path: 'user',
                 name: 'UserView',
                 component: () => import('@/views/user/UserView.vue'),
-                meta: {
-                    title: '用户管理',
-                },
             },
             {
                 path: 'user/:id',
@@ -31,9 +28,6 @@ const routes: Array<RouteRecordRaw> = [
                 path: 'activity',
                 name: 'ActivityView',
                 component: () => import('@/views/activity/ActivityView.vue'),
-                meta: {
-                    title: '市场活动',
-                },
             },
             {
                 path: 'activity/:id',

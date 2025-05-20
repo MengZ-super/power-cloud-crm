@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import {computed, onMounted} from "vue";
 import {getUserById} from "@/api/user.ts";
-import type {User} from "@/type/userType.ts";
+import type {User} from "@/type/user/userType.ts";
 import router from "@/router";
 import SvgIcon from "@/components/SvgIcon.vue";
 

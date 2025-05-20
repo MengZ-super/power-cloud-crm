@@ -1,6 +1,8 @@
 package com.kurise.dlyk.pojo;
 
 import java.io.Serializable;
+import java.util.List;
+
 import lombok.Data;
 
 /**
@@ -32,6 +34,11 @@ public class TPermission implements Serializable {
      * 菜单对应要渲染的Vue组件名称
      */
     private String component;
+
+    /**
+     * 子菜单权限（子权限）列表
+     */
+    private List<TPermission> subPermissionList;
 
     private static final long serialVersionUID = 1L;
 }
