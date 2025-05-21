@@ -5,6 +5,7 @@ import com.kurise.dlyk.dto.query.ActivityPageQueryDto;
 import com.kurise.dlyk.pojo.TActivity;
 import com.kurise.dlyk.vo.ActivityDetailsRespVO;
 import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Select;
 
 import java.util.List;
 
@@ -32,4 +33,5 @@ public interface TActivityMapper extends BaseMapper<TActivity> {
      * @return
      */
     ActivityDetailsRespVO selectDetailsById(Integer id);
+
 }

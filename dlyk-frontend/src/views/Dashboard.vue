@@ -65,6 +65,9 @@ const logout = async () => {
   useTokenStore().removeToken()
   await router.push('/')
 }
+const toIndex = () => {
+  router.push('/dashboard/')
+}
 /**
  * 组件通信 提供者
  * reload函数用于刷新路由页面
@@ -80,7 +83,7 @@ provide('reload', () => {
 <template>
   <el-container class="dashboard-layout">
     <el-aside class="sidebar" :width="isCollapse?'64px':'200px'">
-      <span class="top-title" v-if="!isCollapse">@动力云客系统</span>
+      <button style="width: 100%;" class="top-title" v-if="!isCollapse" @click="toIndex">@动力云客系统</button>
       <el-scrollbar>
         <el-menu
             active-text-color="#ffd04b"

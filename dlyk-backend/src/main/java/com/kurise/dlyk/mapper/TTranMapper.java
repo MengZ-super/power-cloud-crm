@@ -1,8 +1,10 @@
 package com.kurise.dlyk.mapper;
 
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.kurise.dlyk.pojo.TTran;
+import org.apache.ibatis.annotations.Select;
 
-public interface TTranMapper {
+public interface TTranMapper extends BaseMapper<TTran> {
     int deleteByPrimaryKey(Integer id);
 
     int insert(TTran record);
@@ -14,4 +16,10 @@ public interface TTranMapper {
     int updateByPrimaryKeySelective(TTran record);
 
     int updateByPrimaryKey(TTran record);
+
+    @Select("select sum(money) from t_tran where stage = 42")
+    Integer selectBySuccessTranAmount();
+
+    @Select("select sum(money) from t_tran")
+    Integer selectByTotalTranAmount();
 }
