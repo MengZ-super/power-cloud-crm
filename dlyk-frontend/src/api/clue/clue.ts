@@ -98,3 +98,15 @@ export async function transToCustomer(customerTraceForm: ClueToCustomer) {
         console.log(e)
     }
 }
+
+/**
+ * 根据Id删除线索
+ * @param id
+ */
+export async function deleteClue(id: number) {
+    try {
+        return await request.delete(`/clue/${id}`)
+    } catch (e) {
+        console.log(e)
+    }
+}

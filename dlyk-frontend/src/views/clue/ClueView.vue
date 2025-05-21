@@ -3,7 +3,7 @@ import {Delete, Edit, UploadFilled, View} from "@element-plus/icons-vue";
 import type {Pagination} from "@/type/pageType.ts";
 
 import type {Clue} from "@/type/clue/clueType.ts";
-import {getClueList, uploadClue} from "@/api/clue.ts";
+import {deleteClue, getClueList, uploadClue} from "@/api/clue/clue.ts";
 import type {UploadInstance, UploadRequestOptions} from "element-plus";
 import {messageTip} from "@/utils/message.ts";
 import router from "@/router";
@@ -97,8 +97,13 @@ const batchDelClue = () => {
 const handleEdit = (id: number) => {
   console.log("编辑", id)
 }
-const handleDel = (id: number) => {
-  console.log("编辑", id)
+const handleDel = async (id: number) => {
+  const res = await deleteClue(id);
+  if (res.code === 200) {
+    messageTip("假装删除了...", "success");
+  } else {
+    messageTip(res.msg, "error");
+  }
 }
 /**
  * 页面加载时获取数据
@@ -110,12 +115,12 @@ onMounted(async () => {
 
 <template>
   <el-button-group class="action-buttons">
-    <el-button type="primary" size="large" class="action-btn" @click="addClue" v-hasPermission="'clue:add'">录入线索
+    <el-button type="primary" size="large" class="action-btn" @click="addClue" v-has-permission="'clue:add'">录入线索
     </el-button>
-    <el-button type="success" size="large" class="action-btn" @click="importExcel" v-hasPermission="'clue:import'">
+    <el-button type="success" size="large" class="action-btn" @click="importExcel" v-has-permission="'clue:import'">
       导入线索(Excel)
     </el-button>
-    <el-button type="danger" size="large" class="action-btn" @click="batchDelClue" v-hasPermission="'clue:delete'">
+    <el-button type="danger" size="large" class="action-btn" @click="batchDelClue" v-has-permission="'clue:delete'">
       批量删除
     </el-button>
   </el-button-group>
@@ -157,7 +162,7 @@ onMounted(async () => {
           </el-icon>
           编辑
         </el-button>
-        <el-button type="danger" link @click="handleDel(scope.row.id)">
+        <el-button type="danger" link @click="handleDel(scope.row.id)" v-has-permission="'clue:delete'">
           <el-icon>
             <Delete/>
           </el-icon>

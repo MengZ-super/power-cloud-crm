@@ -14,15 +14,15 @@
     </resultMap>
 
     <resultMap id="PermissionsResultMap" type="com.kurise.dlyk.pojo.TPermission" extends="BaseResultMap">
-<!--        <id column="t_permission_id" jdbcType="INTEGER" property="id"/>-->
-<!--        <result column="t_permission_name" jdbcType="VARCHAR" property="name"/>-->
-<!--        <result column="t_permission_code" jdbcType="VARCHAR" property="code"/>-->
-<!--        <result column="t_permission_url" jdbcType="VARCHAR" property="url"/>-->
-<!--        <result column="t_permission_type" jdbcType="VARCHAR" property="type"/>-->
-<!--        <result column="t_permission_parent_id" jdbcType="INTEGER" property="parentId"/>-->
-<!--        <result column="t_permission_order_no" jdbcType="INTEGER" property="orderNo"/>-->
-<!--        <result column="t_permission_icon" jdbcType="VARCHAR" property="icon"/>-->
-<!--        <result column="t_permission_component" jdbcType="VARCHAR" property="component"/>-->
+        <!--        <id column="t_permission_id" jdbcType="INTEGER" property="id"/>-->
+        <!--        <result column="t_permission_name" jdbcType="VARCHAR" property="name"/>-->
+        <!--        <result column="t_permission_code" jdbcType="VARCHAR" property="code"/>-->
+        <!--        <result column="t_permission_url" jdbcType="VARCHAR" property="url"/>-->
+        <!--        <result column="t_permission_type" jdbcType="VARCHAR" property="type"/>-->
+        <!--        <result column="t_permission_parent_id" jdbcType="INTEGER" property="parentId"/>-->
+        <!--        <result column="t_permission_order_no" jdbcType="INTEGER" property="orderNo"/>-->
+        <!--        <result column="t_permission_icon" jdbcType="VARCHAR" property="icon"/>-->
+        <!--        <result column="t_permission_component" jdbcType="VARCHAR" property="component"/>-->
         <collection property="subPermissionList" ofType="com.kurise.dlyk.pojo.TPermission">
             <id column="childId" jdbcType="INTEGER" property="id"/>
             <result column="childUrl" jdbcType="VARCHAR" property="url"/>
@@ -54,7 +54,7 @@
     3. 关联角色表 根据角色Id查到角色信息
     4. 关联用户角色表 根据角色Id查到用户Id
       -->
-    <select id="selectPermissionsByUserId" resultMap="PermissionsResultMap">
+    <select id="selectMenuPermissionsByUserId" resultMap="PermissionsResultMap">
         select
         <include refid="Base_Column_List"/>,
         childTp.id as childId,
@@ -73,6 +73,18 @@
             and t_permission.type = 'menu'
             and childTp.type = 'menu'
         </where>
+    </select>
+    <!--    查询当前角色按钮权限-->
+    <select id="selectButtonPermissionByUserId" resultMap="PermissionsResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from t_permission
+        left join t_role_permission trp on t_permission.id = trp.permission_id
+        left join t_role tr on trp.role_id = tr.id
+        left join t_user_role tur on tr.id = tur.role_id
+        WHERE
+        tur.user_id = #{userId, jdbcType=INTEGER}
+        AND t_permission.type = 'button'
     </select>
 
 

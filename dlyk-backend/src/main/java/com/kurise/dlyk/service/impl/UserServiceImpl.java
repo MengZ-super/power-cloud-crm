@@ -12,7 +12,6 @@ import com.kurise.dlyk.mapper.TUserRoleMapper;
 import com.kurise.dlyk.pojo.TPermission;
 import com.kurise.dlyk.pojo.TRole;
 import com.kurise.dlyk.pojo.TUser;
-import com.kurise.dlyk.pojo.TUserRole;
 import com.kurise.dlyk.result.PageResponseResult;
 import com.kurise.dlyk.result.ResponseResult;
 import com.kurise.dlyk.service.UserService;
@@ -28,10 +27,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 @Service
 public class UserServiceImpl implements UserService {
@@ -74,11 +71,16 @@ public class UserServiceImpl implements UserService {
         List<String> roleNameList = tRoleList.stream().map(TRole::getRoleName).toList();
         tUser.setRoleList(roleNameList);
 
-        // 2. 查询当前用户的权限
-        List<TPermission> menuPermissionList = permissionMapper.selectPermissionsByUserId(tUser.getId());
-        List<String> permissionNameList = menuPermissionList.stream().map(TPermission::getName).toList();
-        tUser.setPermissionList(permissionNameList);
+        // 2. 查询当前用户的菜单权限
+        List<TPermission> menuPermissionList = permissionMapper.selectMenuPermissionsByUserId(tUser.getId());
+        // List<String> permissionNameList = menuPermissionList.stream().map(TPermission::getName).toList();
+        // tUser.setPermissionList(permissionNameList);
         tUser.setMenuPermissionList(menuPermissionList);
+
+        // 3. 查询当前用户的功能权限（也就是按钮）
+        List<TPermission> buttonPermissionList = permissionMapper.selectButtonPermissionByUserId(tUser.getId());
+        List<String> stringsButton = buttonPermissionList.stream().map(TPermission::getCode).toList();
+        tUser.setPermissionList(stringsButton);
 
         return tUser;
     }

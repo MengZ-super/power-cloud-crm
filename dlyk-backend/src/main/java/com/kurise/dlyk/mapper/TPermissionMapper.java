@@ -22,5 +22,12 @@ public interface TPermissionMapper {
      * @param userId
      * @return
      */
-    List<TPermission> selectPermissionsByUserId(Integer userId);
+    List<TPermission> selectMenuPermissionsByUserId(Integer userId);
+
+    /**
+     * 查询当前角色按钮权限
+     * @param userId
+     * @return
+     */
+    List<TPermission> selectButtonPermissionByUserId(Integer userId);
 }

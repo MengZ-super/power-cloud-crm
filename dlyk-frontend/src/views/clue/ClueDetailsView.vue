@@ -2,10 +2,10 @@
 import type {FormInstance, FormRules} from "element-plus";
 import type {ClueRemark} from "@/type/clue/clueRemarkType.ts";
 import type {Pagination} from "@/type/pageType.ts";
-import {getClueById, getDicValueByTypeCode, getProductOps, transToCustomer} from "@/api/clue.ts";
+import {getClueById, getDicValueByTypeCode, getProductOps, transToCustomer} from "@/api/clue/clue.ts";
 import {messageTip} from "@/utils/message.ts";
 import type {ClueDetails} from "@/type/clue/clueDetailsType.ts";
-import {addClueRemark, getClueRemarkList} from "@/api/clueRemark.ts";
+import {addClueRemark, getClueRemarkList} from "@/api/clue/clueRemark.ts";
 import type {ClueToCustomer} from "@/type/clue/clueToCustomerType.ts";
 
 // ==================== 1. 类型定义 ====================

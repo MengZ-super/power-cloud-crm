@@ -48,10 +48,10 @@
 </template>
 <script lang="ts" setup>
 import type {FormInstance, FormRules} from "element-plus";
-import {freeLogin, userLogin} from "@/api/user.ts";
+import {freeLogin, userLogin} from "@/api/user/user.ts";
 import {messageTip} from "@/utils/message.ts";
 import router from "@/router";
-import {useTokenStore} from "@/store/userStore.ts";
+import {useTokenStore, useUserInfoStore} from "@/store/userStore.ts";
 import {onMounted} from "vue";
 
 interface LoginFormData {
@@ -102,6 +102,7 @@ const login = async () => {
         if (response.code == 200) {
           // 移除旧的token
           useTokenStore().removeToken();
+          // useUserInfoStore().removeUserInfo();
           if (LoginForm.value.rememberMe) {
             useTokenStore().setToken(response.data, true)
           } else {

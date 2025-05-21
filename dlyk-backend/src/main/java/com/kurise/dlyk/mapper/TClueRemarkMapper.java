@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.Constants;
 import com.kurise.dlyk.pojo.TClueRemark;
 import com.kurise.dlyk.vo.ClueRemarkPageQueryVO;
+import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Param;
 
 public interface TClueRemarkMapper extends BaseMapper<TClueRemark> {
@@ -18,4 +19,7 @@ public interface TClueRemarkMapper extends BaseMapper<TClueRemark> {
      * @return
      */
     IPage<ClueRemarkPageQueryVO> selectByPage(IPage<TClueRemark> page, @Param(Constants.WRAPPER) LambdaQueryWrapper<TClueRemark> wrapper);
+
+    @Delete("delete from t_clue_remark where id = #{id}")
+    void removeByIdNotDeleted(Integer id);
 }

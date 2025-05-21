@@ -12,8 +12,10 @@ import com.kurise.dlyk.dto.request.ClueToCustomerDTO;
 import com.kurise.dlyk.enums.CodeEnum;
 import com.kurise.dlyk.listener.UploadDataListener;
 import com.kurise.dlyk.mapper.TClueMapper;
+import com.kurise.dlyk.mapper.TClueRemarkMapper;
 import com.kurise.dlyk.mapper.TCustomerMapper;
 import com.kurise.dlyk.pojo.TClue;
+import com.kurise.dlyk.pojo.TClueRemark;
 import com.kurise.dlyk.pojo.TCustomer;
 import com.kurise.dlyk.pojo.TUser;
 import com.kurise.dlyk.result.PageResponseResult;
@@ -28,8 +30,10 @@ import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.io.InputStream;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -37,6 +41,9 @@ public class ClueServiceImpl extends ServiceImpl<TClueMapper, TClue> implements 
 
     @Autowired
     private TClueMapper clueMapper;
+
+    @Autowired
+    private TClueRemarkMapper clueRemarkMapper;
 
     @Autowired
     private TCustomerMapper customerMapper;
@@ -113,6 +120,36 @@ public class ClueServiceImpl extends ServiceImpl<TClueMapper, TClue> implements 
         }
         ClueDetailsRespVO clueDetailsRespVO = clueMapper.getClueById(id);
         return ResponseResult.OK(clueDetailsRespVO);
+    }
+
+    /**
+     * 根据线索Id删除线索
+     *
+     * @param id
+     * @return
+     */
+    @Transactional
+    @Override
+    public ResponseResult deleteClueById(Integer id) {
+        if (id == null) {
+            return ResponseResult.FAIL(CodeEnum.PARAMS_IS_EMPTY);
+        }
+        // 1. 删除线索对应的所有备注
+        List<TClueRemark> tClueRemarks = clueRemarkMapper.selectList(new LambdaQueryWrapper<>(TClueRemark.class)
+                .eq(TClueRemark::getClueId, id).select(TClueRemark::getId));
+        if (!tClueRemarks.isEmpty()) {
+            for (TClueRemark tClueRemark : tClueRemarks) {
+                // 自定义SQL 物理删除
+                clueRemarkMapper.removeByIdNotDeleted(tClueRemark.getId());
+            }
+        }
+        // todo
+        // 3. 删除客户备注表数据
+        // 4. 删除客户表数据
+        // 2. 根据Id删除线索
+        int deleted = clueMapper.deleteById(id);
+
+        return deleted >= 0 ? ResponseResult.OK() : ResponseResult.FAIL();
     }
 
     /**

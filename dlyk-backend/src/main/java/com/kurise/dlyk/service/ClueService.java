@@ -55,4 +55,10 @@ public interface ClueService extends IService<TClue> {
      * @return
      */
     ResponseResult transToCustomer(ClueToCustomerDTO dto);
+    /**
+     * 根据线索Id删除线索
+     * @param id
+     * @return
+     */
+    ResponseResult deleteClueById(Integer id);
 }

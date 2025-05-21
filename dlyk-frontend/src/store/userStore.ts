@@ -1,4 +1,5 @@
 import {defineStore} from "pinia";
+import type {User} from "@/type/user/userType.ts";
 
 /**
  * 存储token
@@ -23,4 +24,28 @@ export const useTokenStore = defineStore('token', () => {
     }
 
     return {token, setToken, removeToken}
+})
+/**
+ * 存储用户信息
+ */
+export const useUserInfoStore = defineStore('userInfo', () => {
+    const userInfo = ref<User | null>();
+
+    const setUserInfo = (data: any) => {
+        userInfo.value = data
+    }
+    const getUserInfo = async () => {
+        return userInfo.value
+    }
+
+    // 添加权限检查的安全方法
+    // const getPermissionList = () => {
+    //     return userInfo.value?.permissionList || []
+    // }
+
+    const removeUserInfo = () => {
+        userInfo.value = null
+    }
+
+    return {userInfo, setUserInfo, getUserInfo, removeUserInfo}
 })

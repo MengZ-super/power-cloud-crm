@@ -1,0 +1,29 @@
+package com.kurise.dlyk.config.handler;
+
+import com.kurise.dlyk.enums.CodeEnum;
+import com.kurise.dlyk.result.ResponseResult;
+import com.kurise.dlyk.utils.JSONUtils;
+import com.kurise.dlyk.utils.ResponseUtils;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.web.access.AccessDeniedHandler;
+import org.springframework.stereotype.Component;
+
+import java.io.IOException;
+@Component
+public class MyAccessDeniedHandler implements AccessDeniedHandler {
+    @Override
+    public void handle(HttpServletRequest request, HttpServletResponse response, AccessDeniedException accessDeniedException) throws IOException, ServletException {
+
+        //登录失败的统一结果
+        ResponseResult result = ResponseResult.FAIL(CodeEnum.ACCESS_DENIED);
+
+        //把R对象转成json
+        String resultJSON = JSONUtils.toJSON(result);
+
+        //把R以json返回给前端
+        ResponseUtils.write(response, resultJSON);
+    }
+}

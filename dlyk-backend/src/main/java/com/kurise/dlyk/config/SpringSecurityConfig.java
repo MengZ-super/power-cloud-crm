@@ -1,5 +1,6 @@
 package com.kurise.dlyk.config;
 
+import com.kurise.dlyk.config.handler.MyAccessDeniedHandler;
 import com.kurise.dlyk.config.handler.MyAuthenticationFailureHandler;
 import com.kurise.dlyk.config.handler.MyAuthenticationSuccessHandler;
 import com.kurise.dlyk.config.handler.MyLogoutSuccessHandler;
@@ -34,6 +35,9 @@ public class SpringSecurityConfig {
 
     @Resource
     private TokenVerifyFilterConfig tokenVerifyFilter;
+
+    @Autowired
+    private MyAccessDeniedHandler myAccessDeniedHandler;
 
     @Bean //
     public PasswordEncoder passwordEncoder() {
@@ -74,6 +78,11 @@ public class SpringSecurityConfig {
                 .logout(logout -> {
                     logout.logoutUrl(Constants.LOGOUT_URI)
                             .logoutSuccessHandler(myLogoutSuccessHandler);
+                })
+
+                // 这个是没有权限访问时触发
+                .exceptionHandling((exceptionHandling) -> {
+                    exceptionHandling.accessDeniedHandler(myAccessDeniedHandler);
                 })
 
                 .build();

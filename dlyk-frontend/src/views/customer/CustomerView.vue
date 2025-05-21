@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type {Pagination} from "@/type/pageType.ts";
-import {getCustomerList} from "@/api/customer.ts";
+import {getCustomerList} from "@/api/customer/customer.ts";
 import {useTokenStore} from "@/store/userStore.ts";
 import type {CustomerExcel} from "@/type/customer/customerExcel.ts";
 import {messageTip} from "@/utils/message.ts";

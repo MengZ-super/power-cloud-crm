@@ -6,6 +6,7 @@ import com.kurise.dlyk.dto.request.ClueToCustomerDTO;
 import com.kurise.dlyk.result.ResponseResult;
 import com.kurise.dlyk.service.ClueService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -24,6 +25,7 @@ public class ClueController {
      * @param pageQueryDto
      * @return
      */
+    @PreAuthorize("hasAuthority('clue:list')")
     @GetMapping
     public ResponseResult list(BasePageQueryDto pageQueryDto) {
         return clueService.list(pageQueryDto);
@@ -36,6 +38,7 @@ public class ClueController {
      * @param file
      * @return
      */
+    @PreAuthorize("hasAuthority('clue:import')")
     @PostMapping("/upload")
     public ResponseResult uploadClueExcel(MultipartFile file) throws IOException {
         return clueService.uploadClueExcel(file.getInputStream());
@@ -56,6 +59,7 @@ public class ClueController {
      *
      * @param dto
      */
+    @PreAuthorize(value = "hasAuthority('clue:add')")
     @PostMapping
     public ResponseResult addClue(@RequestBody ClueAddDTO dto) {
         return clueService.addClue(dto);
@@ -63,9 +67,11 @@ public class ClueController {
 
     /**
      * 根据线索Id查询详情
+     *
      * @param id
      * @return
      */
+    @PreAuthorize(value = "hasAuthority('clue:view')")
     @GetMapping("/{id}")
     public ResponseResult getClueById(@PathVariable Integer id) {
         return clueService.getClueById(id);
@@ -74,12 +80,26 @@ public class ClueController {
 
     /**
      * 线索转客户
+     *
      * @param dto
      * @return
      */
     @PostMapping("/transToCustomer")
     public ResponseResult transToCustomer(@RequestBody ClueToCustomerDTO dto) {
         return clueService.transToCustomer(dto);
+    }
+
+    /**
+     * 根据线索Id删除线索
+     * todo
+     *
+     * @param id
+     * @return
+     */
+    @PreAuthorize("hasAuthority('clue:delete')")
+    @DeleteMapping("/{id}")
+    public ResponseResult deleteClueById(@PathVariable Integer id) {
+        return id >= 0 ? ResponseResult.OK("待定") : ResponseResult.FAIL("noway");
     }
 
 }

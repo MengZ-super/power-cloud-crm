@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {onMounted} from "vue";
-import {addUser, batchDeleteUser, deleteUser, editUser, getUserById, getUserList} from "@/api/user.ts";
+import {addUser, batchDeleteUser, deleteUser, editUser, getUserById, getUserList} from "@/api/user/user.ts";
 import router from "@/router";
 import type {FormInstance, FormRules} from "element-plus";
 import type {User} from "@/type/user/userType.ts";

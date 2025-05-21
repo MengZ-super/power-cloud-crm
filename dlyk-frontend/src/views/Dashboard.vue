@@ -2,10 +2,10 @@
 // 可以在这里导入需要的组件或逻辑
 import {ArrowDown} from "@element-plus/icons-vue";
 import {onMounted} from "vue";
-import {getUserInfo, userLogout} from "@/api/user.ts";
+import {getUserInfo, userLogout} from "@/api/user/user.ts";
 import type {User} from "@/type/user/userType.ts";
 import router from "@/router";
-import {useTokenStore} from "@/store/userStore.ts";
+import {useTokenStore, useUserInfoStore} from "@/store/userStore.ts";
 import {messageTip} from "@/utils/message.ts";
 
 const route = useRoute();
@@ -44,6 +44,8 @@ const getCurrentRoutePath = () => {
   }
 }
 const fetchUserInfo = async () => {
+  // const userInfoStore = useUserInfoStore();
+  // userInfoStore.setUserInfo(user.value)
   const res = await getUserInfo();
   user.value = res.data
 }
@@ -91,7 +93,6 @@ provide('reload', () => {
             :collapse-transition="false"
             :default-active="currentRoutePath"
         >
-
           <el-sub-menu :index="index.toString()" v-for="(permission,index) in user.menuPermissionList"
                        :key="permission.id">
             <template #title>
@@ -109,6 +110,7 @@ provide('reload', () => {
               {{ subPermission.name }}
             </el-menu-item>
           </el-sub-menu>
+          <!--          开发初期使用写死的菜单-->
           <!--          <el-sub-menu index="1">-->
           <!--            <template #title>-->
           <!--              <span>市场活动</span>-->
