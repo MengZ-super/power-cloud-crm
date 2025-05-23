@@ -1,4 +1,4 @@
-package com.kurise.dlyk.statistics;
+package com.kurise.dlyk.echarts;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

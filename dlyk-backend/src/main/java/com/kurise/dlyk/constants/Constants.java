@@ -44,4 +44,10 @@ public class Constants {
 
     // 导出Excel的文件名称
     public static final String CUSTOMER_INFORMATION_DATA = "客户信息数据";
+
+    // 销售漏斗图数据统计
+    public static final String CLUE = "线索";
+    public static final String CUSTOMER = "客户";
+    public static final String DEAL = "成交";
+    public static final String TRANSACTION = "交易";
 }

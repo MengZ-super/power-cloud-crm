@@ -1,172 +1,191 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.kurise.dlyk.mapper.TTranMapper">
-  <resultMap id="BaseResultMap" type="com.kurise.dlyk.pojo.TTran">
-    <id column="t_tran_id" jdbcType="INTEGER" property="id" />
-    <result column="t_tran_tran_no" jdbcType="VARCHAR" property="tranNo" />
-    <result column="t_tran_customer_id" jdbcType="INTEGER" property="customerId" />
-    <result column="t_tran_money" jdbcType="DECIMAL" property="money" />
-    <result column="t_tran_expected_date" jdbcType="TIMESTAMP" property="expectedDate" />
-    <result column="t_tran_stage" jdbcType="INTEGER" property="stage" />
-    <result column="t_tran_description" jdbcType="VARCHAR" property="description" />
-    <result column="t_tran_next_contact_time" jdbcType="TIMESTAMP" property="nextContactTime" />
-    <result column="t_tran_create_time" jdbcType="TIMESTAMP" property="createTime" />
-    <result column="t_tran_create_by" jdbcType="INTEGER" property="createBy" />
-    <result column="t_tran_edit_time" jdbcType="TIMESTAMP" property="editTime" />
-    <result column="t_tran_edit_by" jdbcType="INTEGER" property="editBy" />
-  </resultMap>
-  <sql id="Base_Column_List">
-    t_tran.id as t_tran_id, t_tran.tran_no as t_tran_tran_no, t_tran.customer_id as t_tran_customer_id, 
+    <resultMap id="BaseResultMap" type="com.kurise.dlyk.pojo.TTran">
+        <id column="t_tran_id" jdbcType="INTEGER" property="id"/>
+        <result column="t_tran_tran_no" jdbcType="VARCHAR" property="tranNo"/>
+        <result column="t_tran_customer_id" jdbcType="INTEGER" property="customerId"/>
+        <result column="t_tran_money" jdbcType="DECIMAL" property="money"/>
+        <result column="t_tran_expected_date" jdbcType="TIMESTAMP" property="expectedDate"/>
+        <result column="t_tran_stage" jdbcType="INTEGER" property="stage"/>
+        <result column="t_tran_description" jdbcType="VARCHAR" property="description"/>
+        <result column="t_tran_next_contact_time" jdbcType="TIMESTAMP" property="nextContactTime"/>
+        <result column="t_tran_create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="t_tran_create_by" jdbcType="INTEGER" property="createBy"/>
+        <result column="t_tran_edit_time" jdbcType="TIMESTAMP" property="editTime"/>
+        <result column="t_tran_edit_by" jdbcType="INTEGER" property="editBy"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        t_tran
+        .
+        id
+        as t_tran_id, t_tran.tran_no as t_tran_tran_no, t_tran.customer_id as t_tran_customer_id,
     t_tran.money as t_tran_money, t_tran.expected_date as t_tran_expected_date, t_tran.stage as t_tran_stage, 
     t_tran.description as t_tran_description, t_tran.next_contact_time as t_tran_next_contact_time, 
     t_tran.create_time as t_tran_create_time, t_tran.create_by as t_tran_create_by, t_tran.edit_time as t_tran_edit_time, 
     t_tran.edit_by as t_tran_edit_by
-  </sql>
-  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
-    select 
-    <include refid="Base_Column_List" />
-    from t_tran t_tran
-    where t_tran.id = #{id,jdbcType=INTEGER}
-  </select>
-  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
-    delete from t_tran
-    where id = #{id,jdbcType=INTEGER}
-  </delete>
-  <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.kurise.dlyk.pojo.TTran" useGeneratedKeys="true">
-    insert into t_tran (tran_no, customer_id, money, 
-      expected_date, stage, description, 
-      next_contact_time, create_time, create_by, 
-      edit_time, edit_by)
-    values (#{tranNo,jdbcType=VARCHAR}, #{customerId,jdbcType=INTEGER}, #{money,jdbcType=DECIMAL}, 
-      #{expectedDate,jdbcType=TIMESTAMP}, #{stage,jdbcType=INTEGER}, #{description,jdbcType=VARCHAR}, 
-      #{nextContactTime,jdbcType=TIMESTAMP}, #{createTime,jdbcType=TIMESTAMP}, #{createBy,jdbcType=INTEGER}, 
-      #{editTime,jdbcType=TIMESTAMP}, #{editBy,jdbcType=INTEGER})
-  </insert>
-  <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.kurise.dlyk.pojo.TTran" useGeneratedKeys="true">
-    insert into t_tran
-    <trim prefix="(" suffix=")" suffixOverrides=",">
-      <if test="tranNo != null">
-        tran_no,
-      </if>
-      <if test="customerId != null">
-        customer_id,
-      </if>
-      <if test="money != null">
-        money,
-      </if>
-      <if test="expectedDate != null">
-        expected_date,
-      </if>
-      <if test="stage != null">
-        stage,
-      </if>
-      <if test="description != null">
-        description,
-      </if>
-      <if test="nextContactTime != null">
-        next_contact_time,
-      </if>
-      <if test="createTime != null">
-        create_time,
-      </if>
-      <if test="createBy != null">
-        create_by,
-      </if>
-      <if test="editTime != null">
-        edit_time,
-      </if>
-      <if test="editBy != null">
-        edit_by,
-      </if>
-    </trim>
-    <trim prefix="values (" suffix=")" suffixOverrides=",">
-      <if test="tranNo != null">
-        #{tranNo,jdbcType=VARCHAR},
-      </if>
-      <if test="customerId != null">
-        #{customerId,jdbcType=INTEGER},
-      </if>
-      <if test="money != null">
-        #{money,jdbcType=DECIMAL},
-      </if>
-      <if test="expectedDate != null">
-        #{expectedDate,jdbcType=TIMESTAMP},
-      </if>
-      <if test="stage != null">
-        #{stage,jdbcType=INTEGER},
-      </if>
-      <if test="description != null">
-        #{description,jdbcType=VARCHAR},
-      </if>
-      <if test="nextContactTime != null">
-        #{nextContactTime,jdbcType=TIMESTAMP},
-      </if>
-      <if test="createTime != null">
-        #{createTime,jdbcType=TIMESTAMP},
-      </if>
-      <if test="createBy != null">
-        #{createBy,jdbcType=INTEGER},
-      </if>
-      <if test="editTime != null">
-        #{editTime,jdbcType=TIMESTAMP},
-      </if>
-      <if test="editBy != null">
-        #{editBy,jdbcType=INTEGER},
-      </if>
-    </trim>
-  </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.kurise.dlyk.pojo.TTran">
-    update t_tran
-    <set>
-      <if test="tranNo != null">
-        tran_no = #{tranNo,jdbcType=VARCHAR},
-      </if>
-      <if test="customerId != null">
-        customer_id = #{customerId,jdbcType=INTEGER},
-      </if>
-      <if test="money != null">
-        money = #{money,jdbcType=DECIMAL},
-      </if>
-      <if test="expectedDate != null">
-        expected_date = #{expectedDate,jdbcType=TIMESTAMP},
-      </if>
-      <if test="stage != null">
-        stage = #{stage,jdbcType=INTEGER},
-      </if>
-      <if test="description != null">
-        description = #{description,jdbcType=VARCHAR},
-      </if>
-      <if test="nextContactTime != null">
-        next_contact_time = #{nextContactTime,jdbcType=TIMESTAMP},
-      </if>
-      <if test="createTime != null">
-        create_time = #{createTime,jdbcType=TIMESTAMP},
-      </if>
-      <if test="createBy != null">
-        create_by = #{createBy,jdbcType=INTEGER},
-      </if>
-      <if test="editTime != null">
-        edit_time = #{editTime,jdbcType=TIMESTAMP},
-      </if>
-      <if test="editBy != null">
-        edit_by = #{editBy,jdbcType=INTEGER},
-      </if>
-    </set>
-    where id = #{id,jdbcType=INTEGER}
-  </update>
-  <update id="updateByPrimaryKey" parameterType="com.kurise.dlyk.pojo.TTran">
-    update t_tran
-    set tran_no = #{tranNo,jdbcType=VARCHAR},
-      customer_id = #{customerId,jdbcType=INTEGER},
-      money = #{money,jdbcType=DECIMAL},
-      expected_date = #{expectedDate,jdbcType=TIMESTAMP},
-      stage = #{stage,jdbcType=INTEGER},
-      description = #{description,jdbcType=VARCHAR},
-      next_contact_time = #{nextContactTime,jdbcType=TIMESTAMP},
-      create_time = #{createTime,jdbcType=TIMESTAMP},
-      create_by = #{createBy,jdbcType=INTEGER},
-      edit_time = #{editTime,jdbcType=TIMESTAMP},
-      edit_by = #{editBy,jdbcType=INTEGER}
-    where id = #{id,jdbcType=INTEGER}
-  </update>
+    </sql>
+    <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from t_tran t_tran
+        where t_tran.id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <!-- 统计交易数据条形图-->
+    <select id="selectTranBarChartData" resultType="java.util.Map">
+        SELECT DATE_FORMAT(create_time, '%Y-%m') AS `year_month`,
+               COUNT(t_tran.id)                  AS total_count,
+               COUNT(IF(stage = 42, 1, NULL))    AS success_count
+        FROM t_tran
+        WHERE t_tran.create_time IS NOT NULL
+        GROUP BY `year_month`
+        ORDER BY `year_month`
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+        delete
+        from t_tran
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+    <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.kurise.dlyk.pojo.TTran"
+            useGeneratedKeys="true">
+        insert into t_tran (tran_no, customer_id, money,
+                            expected_date, stage, description,
+                            next_contact_time, create_time, create_by,
+                            edit_time, edit_by)
+        values (#{tranNo,jdbcType=VARCHAR}, #{customerId,jdbcType=INTEGER}, #{money,jdbcType=DECIMAL},
+                #{expectedDate,jdbcType=TIMESTAMP}, #{stage,jdbcType=INTEGER}, #{description,jdbcType=VARCHAR},
+                #{nextContactTime,jdbcType=TIMESTAMP}, #{createTime,jdbcType=TIMESTAMP}, #{createBy,jdbcType=INTEGER},
+                #{editTime,jdbcType=TIMESTAMP}, #{editBy,jdbcType=INTEGER})
+    </insert>
+    <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.kurise.dlyk.pojo.TTran"
+            useGeneratedKeys="true">
+        insert into t_tran
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="tranNo != null">
+                tran_no,
+            </if>
+            <if test="customerId != null">
+                customer_id,
+            </if>
+            <if test="money != null">
+                money,
+            </if>
+            <if test="expectedDate != null">
+                expected_date,
+            </if>
+            <if test="stage != null">
+                stage,
+            </if>
+            <if test="description != null">
+                description,
+            </if>
+            <if test="nextContactTime != null">
+                next_contact_time,
+            </if>
+            <if test="createTime != null">
+                create_time,
+            </if>
+            <if test="createBy != null">
+                create_by,
+            </if>
+            <if test="editTime != null">
+                edit_time,
+            </if>
+            <if test="editBy != null">
+                edit_by,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="tranNo != null">
+                #{tranNo,jdbcType=VARCHAR},
+            </if>
+            <if test="customerId != null">
+                #{customerId,jdbcType=INTEGER},
+            </if>
+            <if test="money != null">
+                #{money,jdbcType=DECIMAL},
+            </if>
+            <if test="expectedDate != null">
+                #{expectedDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="stage != null">
+                #{stage,jdbcType=INTEGER},
+            </if>
+            <if test="description != null">
+                #{description,jdbcType=VARCHAR},
+            </if>
+            <if test="nextContactTime != null">
+                #{nextContactTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="createTime != null">
+                #{createTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="createBy != null">
+                #{createBy,jdbcType=INTEGER},
+            </if>
+            <if test="editTime != null">
+                #{editTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="editBy != null">
+                #{editBy,jdbcType=INTEGER},
+            </if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="com.kurise.dlyk.pojo.TTran">
+        update t_tran
+        <set>
+            <if test="tranNo != null">
+                tran_no = #{tranNo,jdbcType=VARCHAR},
+            </if>
+            <if test="customerId != null">
+                customer_id = #{customerId,jdbcType=INTEGER},
+            </if>
+            <if test="money != null">
+                money = #{money,jdbcType=DECIMAL},
+            </if>
+            <if test="expectedDate != null">
+                expected_date = #{expectedDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="stage != null">
+                stage = #{stage,jdbcType=INTEGER},
+            </if>
+            <if test="description != null">
+                description = #{description,jdbcType=VARCHAR},
+            </if>
+            <if test="nextContactTime != null">
+                next_contact_time = #{nextContactTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="createBy != null">
+                create_by = #{createBy,jdbcType=INTEGER},
+            </if>
+            <if test="editTime != null">
+                edit_time = #{editTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="editBy != null">
+                edit_by = #{editBy,jdbcType=INTEGER},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+    <update id="updateByPrimaryKey" parameterType="com.kurise.dlyk.pojo.TTran">
+        update t_tran
+        set tran_no           = #{tranNo,jdbcType=VARCHAR},
+            customer_id       = #{customerId,jdbcType=INTEGER},
+            money             = #{money,jdbcType=DECIMAL},
+            expected_date     = #{expectedDate,jdbcType=TIMESTAMP},
+            stage             = #{stage,jdbcType=INTEGER},
+            description       = #{description,jdbcType=VARCHAR},
+            next_contact_time = #{nextContactTime,jdbcType=TIMESTAMP},
+            create_time       = #{createTime,jdbcType=TIMESTAMP},
+            create_by         = #{createBy,jdbcType=INTEGER},
+            edit_time         = #{editTime,jdbcType=TIMESTAMP},
+            edit_by           = #{editBy,jdbcType=INTEGER}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
 </mapper>

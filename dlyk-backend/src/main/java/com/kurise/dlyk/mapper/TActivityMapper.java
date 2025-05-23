@@ -5,9 +5,9 @@ import com.kurise.dlyk.dto.query.ActivityPageQueryDto;
 import com.kurise.dlyk.pojo.TActivity;
 import com.kurise.dlyk.vo.ActivityDetailsRespVO;
 import org.apache.ibatis.annotations.Param;
-import org.apache.ibatis.annotations.Select;
 
 import java.util.List;
+import java.util.Map;
 
 public interface TActivityMapper extends BaseMapper<TActivity> {
 
@@ -22,6 +22,7 @@ public interface TActivityMapper extends BaseMapper<TActivity> {
 
     /**
      * 查询总数（带条件查询）
+     *
      * @param pageQueryDto
      * @return
      */
@@ -29,9 +30,16 @@ public interface TActivityMapper extends BaseMapper<TActivity> {
 
     /**
      * 根据Id查询活动详情
+     *
      * @param id
      * @return
      */
     ActivityDetailsRespVO selectDetailsById(Integer id);
 
+    /**
+     * 获取市场活动数据
+     *
+     * @return
+     */
+    List<Map<String, Object>> selectMarketActivityByYearMonth();
 }

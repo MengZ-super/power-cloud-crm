@@ -15,7 +15,9 @@ export async function addClueRemark(clueRemarkForm: Partial<ClueRemark>) {
 
 /**
  * 线索跟踪分页查询
- * @param clueRemarkForm
+ * @param clueId
+ * @param page
+ * @param pageSize
  */
 export async function getClueRemarkList(clueId: number, page: number, pageSize: number) {
     const params = new URLSearchParams();

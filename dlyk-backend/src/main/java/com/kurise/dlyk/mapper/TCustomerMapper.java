@@ -8,6 +8,7 @@ import com.kurise.dlyk.vo.CustomerPageQueryVO;
 import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
+import java.util.Map;
 
 public interface TCustomerMapper extends BaseMapper<TCustomer> {
     int deleteByPrimaryKey(Integer id);
@@ -32,4 +33,10 @@ public interface TCustomerMapper extends BaseMapper<TCustomer> {
      * @return
      */
     List<CustomerExcel> selectCustomerByExcel(@Param("idList") List<String> idList);
+
+    /**
+     * 统计客户数据柱状图
+     * @return
+     */
+    List<Map<String, Object>> selectCustomerBarChartData();
 }

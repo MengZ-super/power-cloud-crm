@@ -149,6 +149,24 @@
             </if>
         </where>
     </select>
+    <!-- 获取线索来源数据-->
+    <select id="selectClueSourceData" resultType="com.kurise.dlyk.echarts.ClueSourceData">
+        SELECT COUNT(tc.id)   as value,
+               tdv.type_value as name
+        FROM t_clue tc
+                 LEFT JOIN t_dic_value tdv ON tc.source = tdv.id
+        WHERE tc.source IS NOT NULL
+        GROUP BY tc.source
+    </select>
+    <!-- 获取每日线索折线图数据   -->
+    <select id="selectDailyCounts" resultType="com.kurise.dlyk.dto.query.DailyCountDTO">
+        SELECT DAY(create_time) AS day,
+               COUNT(*)         AS count
+        FROM t_clue
+        WHERE create_time BETWEEN #{startTime} AND #{endTime}
+        GROUP BY DAY(create_time)
+        ORDER BY day
+    </select>
 
     <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.kurise.dlyk.pojo.TClue"
             useGeneratedKeys="true">

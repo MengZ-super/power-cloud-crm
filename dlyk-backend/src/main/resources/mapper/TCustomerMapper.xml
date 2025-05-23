@@ -158,6 +158,15 @@
             </if>
         </where>
     </select>
+    <!--  统计客户数据柱状图  -->
+    <select id="selectCustomerBarChartData" resultType="java.util.Map">
+        SELECT DATE_FORMAT(create_time, '%Y-%m') AS `year_month`,
+               COUNT(*)                          AS count
+        FROM t_customer
+        WHERE t_customer.create_time IS NOT NULL
+        GROUP BY `year_month`
+        ORDER BY `year_month`
+    </select>
 
     <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
         delete

@@ -16,7 +16,7 @@ const routes: Array<RouteRecordRaw> = [
             {
                 path:'',
                 name: 'StatisticView',
-                component: () => import('@/views/StatisticView.vue'),
+                component: () => import('@/views/statistic/StatisticView.vue'),
             },
             {
                 path: 'user',

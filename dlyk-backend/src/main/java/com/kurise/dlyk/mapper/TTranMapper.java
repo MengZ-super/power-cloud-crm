@@ -1,8 +1,12 @@
 package com.kurise.dlyk.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.kurise.dlyk.echarts.TranBarData;
 import com.kurise.dlyk.pojo.TTran;
 import org.apache.ibatis.annotations.Select;
+
+import java.util.List;
+import java.util.Map;
 
 public interface TTranMapper extends BaseMapper<TTran> {
     int deleteByPrimaryKey(Integer id);
@@ -22,4 +26,6 @@ public interface TTranMapper extends BaseMapper<TTran> {
 
     @Select("select sum(money) from t_tran")
     Integer selectByTotalTranAmount();
+
+    List<Map<String, Object>> selectTranBarChartData();
 }
