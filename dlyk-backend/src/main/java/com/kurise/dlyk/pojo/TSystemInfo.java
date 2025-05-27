@@ -2,6 +2,8 @@ package com.kurise.dlyk.pojo;
 
 import java.io.Serializable;
 import java.util.Date;
+
+import com.baomidou.mybatisplus.annotation.TableField;
 import lombok.Data;
 
 /**
@@ -36,6 +38,7 @@ public class TSystemInfo implements Serializable {
 
     private String address;
 
+    @TableField("`version`")
     private String version;
 
     private String closemsg;

@@ -6,6 +6,8 @@ import type {Clue} from "@/type/clue/clueType.ts";
 import {deleteClue, getClueList, uploadClue} from "@/api/clue/clue.ts";
 import type {UploadInstance, UploadRequestOptions} from "element-plus";
 import {messageTip} from "@/utils/message.ts";
+import {usePaginationStore} from "@/store/paginationStore.ts";
+
 import router from "@/router";
 
 // ==================== 1. 类型定义 ====================
@@ -14,7 +16,7 @@ import router from "@/router";
 // ==================== 2. 状态管理 ====================
 
 // 分页信息store
-// const paginationStore = usePaginationStore();
+const paginationStore = usePaginationStore();
 // 分页参数模型
 const pagination = ref<Pagination>({
   page: 1,
@@ -98,12 +100,16 @@ const handleEdit = (id: number) => {
   console.log("编辑", id)
 }
 const handleDel = async (id: number) => {
+  paginationStore.setPage(pagination.value.page)
+
   const res = await deleteClue(id);
   if (res.code === 200) {
-    messageTip("假装删除了...", "success");
+    messageTip("删除线索成功", "success");
   } else {
     messageTip(res.msg, "error");
   }
+  // 回到之前删除所在的页码 用户体验良好
+  handlePageChange(paginationStore.getPage())
 }
 /**
  * 页面加载时获取数据

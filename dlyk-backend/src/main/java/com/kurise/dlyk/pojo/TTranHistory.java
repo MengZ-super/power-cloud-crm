@@ -3,6 +3,8 @@ package com.kurise.dlyk.pojo;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Date;
+
+import com.baomidou.mybatisplus.annotation.TableLogic;
 import lombok.Data;
 
 /**
@@ -45,6 +47,9 @@ public class TTranHistory implements Serializable {
      * 创建人
      */
     private Integer createBy;
+
+    @TableLogic
+    private Integer deleted;
 
     private static final long serialVersionUID = 1L;
 }

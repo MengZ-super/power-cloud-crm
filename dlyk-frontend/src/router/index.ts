@@ -57,7 +57,38 @@ const routes: Array<RouteRecordRaw> = [
                 path:'customer',
                 name:'CustomerView',
                 component:()=>import('@/views//customer/CustomerView.vue')
-            }
+            },
+            {
+                path:'tran',
+                name:'TransactionView',
+                component:()=>import('@/views/tran/TransactionView.vue')
+            },
+            {
+                path:'product',
+                name:'ProductView',
+                component:()=>import('@/views/product/ProductView.vue')
+            },
+            {
+                path:'dictype',
+                name:'DicTypeView',
+                component:()=>import('@/views/dict/DicTypeView.vue')
+            },
+            {
+                path:'dicvalue',
+                name:'DicValueView',
+                component:()=>import('@/views/dict/DicValueView.vue')
+            },
+            {
+                path:'system',
+                name:'SystemView',
+                component:()=>import('@/views/system/SystemView.vue')
+            },
+            {
+                path:'role',
+                name:'RoleView',
+                component:()=>import('@/views/role/RoleView.vue')
+            },
+
 
         ]
     },

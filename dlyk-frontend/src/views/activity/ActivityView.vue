@@ -132,6 +132,8 @@ const fetchData = async (page: number, pageSize: number, conditions?: Partial<Se
     pageSize: resp.data.pageSize || pageSize,
     total: resp.data.total || 0
   }
+  // paginationStore.setPage(pagination.value.page)
+
 }
 /**
  * 加载负责人列表
@@ -194,6 +196,7 @@ const handleEdit = async (id: number) => {
   activityDialogForm.value = resp.data
   dialogFormVisible.value = true
 }
+
 // 搜集活动Id 用于批量删除
 const activityIds = ref<number[]>([])
 /**
@@ -226,7 +229,10 @@ const handleDel = async (id: number) => {
  * 活动批量删除
  */
 const handleBatchDel = async () => {
-  paginationStore.setPage(pagination.value.page)
+  if (activityIds.value.length <= 0) {
+    messageTip('请选择要删除的记录', "info")
+    return
+  }
   await messageConfirm('确定删除活动?相关备注也将一并删除！操作不可逆!').then(async () => {
     const resp = await deleteBatchActivity(activityIds.value);
     if (resp.code == 200) {
@@ -236,7 +242,7 @@ const handleBatchDel = async () => {
     }
   })
   // 回到之前删除所在的页码 用户体验良好
-  handlePageChange(paginationStore.getPage())
+  await fetchData(1, 10)
 }
 /**
  * 新增或者编辑活动
@@ -342,7 +348,7 @@ onMounted(async () => {
         />
       </el-form-item>
 
-      <el-form-item label="活动预算" class="form-item-enhanced" prop="cost">
+      <el-form-item label="活动预算(元)" class="form-item-enhanced" prop="cost">
         <el-input
             v-model="activityForm.cost"
             placeholder="请输入活动预算"
@@ -411,7 +417,7 @@ onMounted(async () => {
       <el-table-column prop="name" label="活动名称" show-overflow-tooltip align="center"/>
       <el-table-column prop="startTime" label="开始时间" show-overflow-tooltip align="center"/>
       <el-table-column prop="endTime" label="结束时间" show-overflow-tooltip align="center"/>
-      <el-table-column prop="cost" label="活动预算" width="180px" align="center"/>
+      <el-table-column prop="cost" label="活动预算(元)" width="180px" align="center"/>
       <el-table-column prop="createTime" label="创建时间" show-overflow-tooltip align="center"/>
       <el-table-column prop="options" label="操作" width="240" align="center">
         <template #default="scope">
@@ -446,8 +452,8 @@ onMounted(async () => {
           size="large"
           layout="prev, pager, next, jumper, total"
           :total="pagination.total"
-          :page-size="pagination.pageSize"
-          :current-page="pagination.page"
+          v-model:page-size="pagination.pageSize"
+          v-model:current-page="pagination.page"
           @prev-click="handlePageChange"
           @next-click="handlePageChange"
           @current-change="handlePageChange"/>

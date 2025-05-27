@@ -2,6 +2,8 @@ package com.kurise.dlyk.pojo;
 
 import java.io.Serializable;
 import java.util.Date;
+
+import com.baomidou.mybatisplus.annotation.TableLogic;
 import lombok.Data;
 
 /**
@@ -54,6 +56,7 @@ public class TTranRemark implements Serializable {
      * 删除状态（0正常，1删除）
      */
     private Integer deleted;
+
 
     private static final long serialVersionUID = 1L;
 }

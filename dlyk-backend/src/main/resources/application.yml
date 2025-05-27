@@ -60,4 +60,4 @@ mybatis-plus:
 project:
   task:
     cron: '* */5 * * * *'
-    delay: 180000
+    delay: 1800000

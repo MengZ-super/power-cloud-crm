@@ -1,8 +1,9 @@
 package com.kurise.dlyk.mapper;
 
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.kurise.dlyk.pojo.TSystemInfo;
 
-public interface TSystemInfoMapper {
+public interface TSystemInfoMapper extends BaseMapper<TSystemInfo> {
     int deleteByPrimaryKey(Integer id);
 
     int insert(TSystemInfo record);

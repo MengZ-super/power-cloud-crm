@@ -120,7 +120,7 @@ provide('reload', () => {
           </el-menu-item>
         </el-sub-menu>
       </el-menu>
-      <!--          开发初期使用写死的菜单-->
+      <!--          开发初期使用写死的菜单 后期改为从数据库读取权限后, 再渲染菜单-->
       <!--          <el-sub-menu index="1">-->
       <!--            <template #title>-->
       <!--              <span>市场活动</span>-->
@@ -196,7 +196,7 @@ provide('reload', () => {
 
 /* 整体布局 */
 .dashboard-layout {
-  min-height: 100vh;
+  height: 100vh;
   overflow: hidden; /* 防止外层容器出现滚动条 */
   display: flex; /* 添加flex布局 */
 }
@@ -264,7 +264,7 @@ provide('reload', () => {
   flex: 1;
   padding: 0; /* 移除默认padding */
   background-color: #f5f7fa;
-  overflow: auto; /* 允许内容滚动 */
+  overflow-y: auto; /* 允许内容滚动 */
   scrollbar-width: none; /* Firefox隐藏滚动条 */
   height: calc(100vh - 110px); /* 新增：计算高度(减去头部和页脚) */
 }

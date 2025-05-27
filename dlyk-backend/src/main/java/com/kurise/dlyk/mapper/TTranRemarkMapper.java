@@ -1,8 +1,9 @@
 package com.kurise.dlyk.mapper;
 
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.kurise.dlyk.pojo.TTranRemark;
 
-public interface TTranRemarkMapper {
+public interface TTranRemarkMapper extends BaseMapper<TTranRemark> {
     int deleteByPrimaryKey(Integer id);
 
     int insert(TTranRemark record);

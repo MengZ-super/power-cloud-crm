@@ -17,12 +17,6 @@
     t_activity_remark.create_by as t_activity_remark_create_by, t_activity_remark.edit_time as t_activity_remark_edit_time, 
     t_activity_remark.edit_by as t_activity_remark_edit_by, t_activity_remark.deleted as t_activity_remark_deleted
   </sql>
-  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
-    select 
-    <include refid="Base_Column_List" />
-    from t_activity_remark t_activity_remark
-    where t_activity_remark.id = #{id,jdbcType=INTEGER}
-  </select>
 <!--  查询当前活动的备注列表 （包括备注人和编辑人） 以及只查看当前登录用户的备注，其他用户备注的不可以看-->
     <select id="selectRemarkPage" resultType="com.kurise.dlyk.vo.ActivityRemarkListRespVO">
         select tr.*,
@@ -57,11 +51,16 @@
       and (tr.deleted = 0 or tr.deleted is null)
     </where>
   </select>
-  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
-    delete from t_activity_remark
-    where id = #{id,jdbcType=INTEGER}
+
+<!--  批量删除活动备注（物理删除）-->
+  <delete id="deleteAllRemarks">
+    DELETE FROM t_activity_remark
+    WHERE id IN
+    <foreach item="id" collection="remarkIds" open="(" separator="," close=")">
+      #{id}
+    </foreach>
   </delete>
-  <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.kurise.dlyk.pojo.TActivityRemark" useGeneratedKeys="true">
+    <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.kurise.dlyk.pojo.TActivityRemark" useGeneratedKeys="true">
     insert into t_activity_remark (activity_id, note_content, create_time, 
       create_by, edit_time, edit_by, 
       deleted)
@@ -69,91 +68,5 @@
       #{createBy,jdbcType=INTEGER}, #{editTime,jdbcType=TIMESTAMP}, #{editBy,jdbcType=INTEGER}, 
       #{deleted,jdbcType=INTEGER})
   </insert>
-  <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.kurise.dlyk.pojo.TActivityRemark" useGeneratedKeys="true">
-    insert into t_activity_remark
-    <trim prefix="(" suffix=")" suffixOverrides=",">
-      <if test="activityId != null">
-        activity_id,
-      </if>
-      <if test="noteContent != null">
-        note_content,
-      </if>
-      <if test="createTime != null">
-        create_time,
-      </if>
-      <if test="createBy != null">
-        create_by,
-      </if>
-      <if test="editTime != null">
-        edit_time,
-      </if>
-      <if test="editBy != null">
-        edit_by,
-      </if>
-      <if test="deleted != null">
-        deleted,
-      </if>
-    </trim>
-    <trim prefix="values (" suffix=")" suffixOverrides=",">
-      <if test="activityId != null">
-        #{activityId,jdbcType=INTEGER},
-      </if>
-      <if test="noteContent != null">
-        #{noteContent,jdbcType=VARCHAR},
-      </if>
-      <if test="createTime != null">
-        #{createTime,jdbcType=TIMESTAMP},
-      </if>
-      <if test="createBy != null">
-        #{createBy,jdbcType=INTEGER},
-      </if>
-      <if test="editTime != null">
-        #{editTime,jdbcType=TIMESTAMP},
-      </if>
-      <if test="editBy != null">
-        #{editBy,jdbcType=INTEGER},
-      </if>
-      <if test="deleted != null">
-        #{deleted,jdbcType=INTEGER},
-      </if>
-    </trim>
-  </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.kurise.dlyk.pojo.TActivityRemark">
-    update t_activity_remark
-    <set>
-      <if test="activityId != null">
-        activity_id = #{activityId,jdbcType=INTEGER},
-      </if>
-      <if test="noteContent != null">
-        note_content = #{noteContent,jdbcType=VARCHAR},
-      </if>
-      <if test="createTime != null">
-        create_time = #{createTime,jdbcType=TIMESTAMP},
-      </if>
-      <if test="createBy != null">
-        create_by = #{createBy,jdbcType=INTEGER},
-      </if>
-      <if test="editTime != null">
-        edit_time = #{editTime,jdbcType=TIMESTAMP},
-      </if>
-      <if test="editBy != null">
-        edit_by = #{editBy,jdbcType=INTEGER},
-      </if>
-      <if test="deleted != null">
-        deleted = #{deleted,jdbcType=INTEGER},
-      </if>
-    </set>
-    where id = #{id,jdbcType=INTEGER}
-  </update>
-  <update id="updateByPrimaryKey" parameterType="com.kurise.dlyk.pojo.TActivityRemark">
-    update t_activity_remark
-    set activity_id = #{activityId,jdbcType=INTEGER},
-      note_content = #{noteContent,jdbcType=VARCHAR},
-      create_time = #{createTime,jdbcType=TIMESTAMP},
-      create_by = #{createBy,jdbcType=INTEGER},
-      edit_time = #{editTime,jdbcType=TIMESTAMP},
-      edit_by = #{editBy,jdbcType=INTEGER},
-      deleted = #{deleted,jdbcType=INTEGER}
-    where id = #{id,jdbcType=INTEGER}
-  </update>
+
 </mapper>

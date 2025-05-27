@@ -1,8 +1,9 @@
 package com.kurise.dlyk.mapper;
 
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.kurise.dlyk.pojo.TCustomerRemark;
 
-public interface TCustomerRemarkMapper {
+public interface TCustomerRemarkMapper extends BaseMapper<TCustomerRemark> {
     int deleteByPrimaryKey(Integer id);
 
     int insert(TCustomerRemark record);

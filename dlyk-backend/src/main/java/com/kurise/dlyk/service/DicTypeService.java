@@ -1,8 +1,10 @@
 package com.kurise.dlyk.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.kurise.dlyk.dto.query.BasePageQueryDto;
 import com.kurise.dlyk.pojo.TDicType;
 import com.kurise.dlyk.pojo.TDicValue;
+import com.kurise.dlyk.result.ResponseResult;
 
 import java.util.List;
 
@@ -31,4 +33,13 @@ public interface DicTypeService extends IService<TDicType> {
      * @return
      */
     Integer getDicIdByName(String typeCode, String name);
+
+    ResponseResult listByPage(BasePageQueryDto dto);
+
+    /**
+     * 获取所有字典类型名称
+     * @return
+     */
+    ResponseResult getDicTypeName();
+
 }

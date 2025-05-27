@@ -65,7 +65,7 @@
         left join t_permission childTp on t_permission.id = childTp.parent_id
         left join t_role_permission trp on t_permission.id = trp.permission_id
         left join t_role tr on tr.id = trp.role_id
-        left join t_user_role tur on tur.role_id = tr.id
+        left join t_user_role tur on tr.id = tur.role_id
         <where>
             <if test="userId!=null">
                 tur.user_id = #{userId}

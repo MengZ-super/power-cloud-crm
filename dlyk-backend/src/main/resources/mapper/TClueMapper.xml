@@ -115,6 +115,7 @@
             <if test="ew != null and ew.sqlSegment != null">
                 ${ew.sqlSegment}
             </if>
+        and t_clue.deleted = 0 or null
         </where>
     </select>
 

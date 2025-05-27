@@ -8,6 +8,7 @@ import com.alibaba.excel.annotation.ExcelIgnoreUnannotated;
 import com.alibaba.excel.annotation.ExcelProperty;
 import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.kurise.dlyk.excel.converters.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -163,6 +164,9 @@ public class TClue implements Serializable {
      */
     @TableField(fill = FieldFill.INSERT_UPDATE)
     private Integer editBy;
+
+    @TableLogic
+    private Integer deleted;
 
     private static final long serialVersionUID = 1L;
 }

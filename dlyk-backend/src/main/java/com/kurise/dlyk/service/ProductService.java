@@ -1,6 +1,7 @@
 package com.kurise.dlyk.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.kurise.dlyk.dto.query.BasePageQueryDto;
 import com.kurise.dlyk.pojo.TProduct;
 import com.kurise.dlyk.result.ResponseResult;
 
@@ -17,4 +18,6 @@ public interface ProductService extends IService<TProduct> {
      * @return
      */
     ResponseResult getNameOptions();
+
+    ResponseResult listByPage(BasePageQueryDto dto);
 }

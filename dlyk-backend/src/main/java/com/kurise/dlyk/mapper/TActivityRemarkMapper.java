@@ -26,4 +26,10 @@ public interface TActivityRemarkMapper extends BaseMapper<TActivityRemark> {
      * @return
      */
     Long selectRemarkCounts(@Param("dto") ActivityRemarkPageQueryDto dto,  @Param("userId") Integer id);
+
+    /**
+     * 批量删除活动备注（物理删除）
+     * @param remarkIds
+     */
+    void deleteAllRemarks(@Param("remarkIds") List<Integer> remarkIds);
 }

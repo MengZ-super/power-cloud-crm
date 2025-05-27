@@ -138,10 +138,11 @@ public class ClueServiceImpl extends ServiceImpl<TClueMapper, TClue> implements 
         List<TClueRemark> tClueRemarks = clueRemarkMapper.selectList(new LambdaQueryWrapper<>(TClueRemark.class)
                 .eq(TClueRemark::getClueId, id).select(TClueRemark::getId));
         if (!tClueRemarks.isEmpty()) {
-            for (TClueRemark tClueRemark : tClueRemarks) {
-                // 自定义SQL 物理删除
-                clueRemarkMapper.removeByIdNotDeleted(tClueRemark.getId());
-            }
+            clueRemarkMapper.deleteByIds(tClueRemarks);
+            // for (TClueRemark tClueRemark : tClueRemarks) {
+            //      自定义SQL 物理删除
+            //      clueRemarkMapper.removeByIdNotDeleted(tClueRemark.getId());
+            // }
         }
         // todo
         // 3. 删除客户备注表数据
@@ -175,7 +176,6 @@ public class ClueServiceImpl extends ServiceImpl<TClueMapper, TClue> implements 
      * @return
      */
     @Override
-    @Cacheable(value = "clueCache", key = "#pageQueryDto.hashCode()")
     public ResponseResult list(BasePageQueryDto pageQueryDto) {
         if (pageQueryDto == null) {
             return ResponseResult.FAIL(CodeEnum.PAGE_IS_EMPTY);
@@ -183,8 +183,10 @@ public class ClueServiceImpl extends ServiceImpl<TClueMapper, TClue> implements 
         pageQueryDto.checkParam();
 
         IPage<TClue> page = new Page<>(pageQueryDto.getPage(), pageQueryDto.getPageSize());
+
         LambdaQueryWrapper<TClue> wrapper = new LambdaQueryWrapper<>();
-        // 拼接SQL片段
+
+        // 需要查询外键时
         IPage<CluePageQueryVO> resultPage = clueMapper.selectCluePageWithJoin(page, wrapper);
 
         PageResponseResult result = new PageResponseResult();

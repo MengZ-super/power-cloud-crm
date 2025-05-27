@@ -16,6 +16,21 @@
         <result column="t_tran_edit_by" jdbcType="INTEGER" property="editBy"/>
     </resultMap>
 
+    <!--  交易分页查询  -->
+    <resultMap id="TranSelectByPageResultMap" type="com.kurise.dlyk.vo.TranPageQueryVO">
+        <id column="t_tran_id" jdbcType="INTEGER" property="id"/>
+        <result column="t_tran_tran_no" jdbcType="VARCHAR" property="tranNo"/>
+        <result column="customer" jdbcType="VARCHAR" property="customer"/>
+        <result column="t_tran_money" jdbcType="DECIMAL" property="money"/>
+        <result column="t_tran_expected_date" jdbcType="TIMESTAMP" property="expectedDate"/>
+        <result column="stage" jdbcType="VARCHAR" property="stage"/>
+        <result column="t_tran_description" jdbcType="INTEGER" property="description"/>
+        <result column="t_tran_next_contact_time" jdbcType="TIMESTAMP" property="nextContactTime"/>
+        <result column="t_tran_create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="create_by" jdbcType="VARCHAR" property="createBy"/>
+        <result column="t_tran_edit_time" jdbcType="TIMESTAMP" property="editTime"/>
+        <result column="edit_by" jdbcType="VARCHAR" property="editBy"/>
+    </resultMap>
     <sql id="Base_Column_List">
         t_tran
         .
@@ -42,6 +57,20 @@
         WHERE t_tran.create_time IS NOT NULL
         GROUP BY `year_month`
         ORDER BY `year_month`
+    </select>
+
+    <select id="selectTransByPage" resultMap="TranSelectByPageResultMap">
+        SELECT <include refid="Base_Column_List"/>,
+               tcl.full_name  AS customer,
+               tdv.type_value AS stage,
+               tu1.NAME       AS create_by,
+               tu2.NAME       AS edit_by
+        FROM t_tran
+                 LEFT JOIN t_customer tc ON t_tran.customer_id = tc.id
+                 LEFT JOIN t_clue tcl ON tcl.id = tc.clue_id
+                 LEFT JOIN t_dic_value tdv ON t_tran.stage = tdv.id
+                 LEFT JOIN t_user tu1 ON t_tran.create_by = tu1.id
+                 LEFT JOIN t_user tu2 ON t_tran.edit_by = tu2.id
     </select>
 
     <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">

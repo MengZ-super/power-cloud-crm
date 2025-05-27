@@ -90,7 +90,6 @@ export async function getUserById(id: number) {
  */
 export async function addUser(data: any) {
     try {
-        console.group('data', data)
         return await request.post('/user', data)
     } catch (e) {
         console.error(e)

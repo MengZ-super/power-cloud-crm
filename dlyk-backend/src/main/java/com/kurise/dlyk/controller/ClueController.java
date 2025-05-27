@@ -6,6 +6,7 @@ import com.kurise.dlyk.dto.request.ClueToCustomerDTO;
 import com.kurise.dlyk.result.ResponseResult;
 import com.kurise.dlyk.service.ClueService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -91,7 +92,6 @@ public class ClueController {
 
     /**
      * 根据线索Id删除线索
-     * todo
      *
      * @param id
      * @return
@@ -99,7 +99,7 @@ public class ClueController {
     @PreAuthorize("hasAuthority('clue:delete')")
     @DeleteMapping("/{id}")
     public ResponseResult deleteClueById(@PathVariable Integer id) {
-        return id >= 0 ? ResponseResult.OK("待定") : ResponseResult.FAIL("noway");
+        return clueService.removeById(id) ? ResponseResult.OK() : ResponseResult.FAIL();
     }
 
 }

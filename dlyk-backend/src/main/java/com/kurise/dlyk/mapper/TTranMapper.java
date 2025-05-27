@@ -1,8 +1,10 @@
 package com.kurise.dlyk.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.kurise.dlyk.echarts.TranBarData;
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.kurise.dlyk.pojo.TTran;
+import com.kurise.dlyk.vo.TranPageQueryVO;
+import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
 
 import java.util.List;
@@ -28,4 +30,6 @@ public interface TTranMapper extends BaseMapper<TTran> {
     Integer selectByTotalTranAmount();
 
     List<Map<String, Object>> selectTranBarChartData();
+
+    IPage<TranPageQueryVO> selectTransByPage(@Param("page") IPage<TTran> iPage);
 }

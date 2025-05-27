@@ -1,10 +1,17 @@
 package com.kurise.dlyk.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.kurise.dlyk.dto.query.BasePageQueryDto;
+import com.kurise.dlyk.enums.CodeEnum;
 import com.kurise.dlyk.mapper.TDicTypeMapper;
 import com.kurise.dlyk.pojo.TDicType;
 import com.kurise.dlyk.pojo.TDicValue;
+import com.kurise.dlyk.result.PageResponseResult;
+import com.kurise.dlyk.result.ResponseResult;
 import com.kurise.dlyk.service.DicTypeService;
+import com.kurise.dlyk.vo.DicTypeNameRespVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CachePut;
 import org.springframework.cache.annotation.Cacheable;
@@ -32,11 +39,31 @@ public class DicTypeServiceImpl extends ServiceImpl<TDicTypeMapper, TDicType> im
         return dicTypeMapper.selectAll();
     }
 
+    /**
+     * 获取所有字典类型名称
+     *
+     * @return
+     */
+    @Override
+    public ResponseResult getDicTypeName() {
+        List<DicTypeNameRespVO> tDicTypes = dicTypeMapper.selectList(
+                new LambdaQueryWrapper<>(TDicType.class)
+                        .select(TDicType::getId, TDicType::getTypeName, TDicType::getTypeCode)
+        ).stream().map(t -> new DicTypeNameRespVO(t.getId(), t.getTypeName(),t.getTypeCode())).toList();
+
+        if (tDicTypes.isEmpty()) {
+            return ResponseResult.FAIL(CodeEnum.DATA_ACCESS_EXCEPTION);
+        }
+        return ResponseResult.OK(tDicTypes);
+    }
+
     @Override
     @Cacheable(value = "dicCache", key = "'allDicValues'")
     public List<TDicType> selectAllDicValue() {
         return dicTypeMapper.selectAll();
     }
+
+
 
     /**
      * 根据字典类型查询字典值（带缓存）
@@ -74,5 +101,25 @@ public class DicTypeServiceImpl extends ServiceImpl<TDicTypeMapper, TDicType> im
                 .map(TDicValue::getId)
                 // 未找到返回 -1
                 .orElse(-1);
+    }
+
+    /**
+     * @param dto
+     * @return
+     */
+    @Override
+    public ResponseResult listByPage(BasePageQueryDto dto) {
+        if (dto == null) {
+            return ResponseResult.FAIL(CodeEnum.PARAMS_IS_EMPTY);
+        }
+        dto.checkParam();
+        Page<TDicType> resultPage = dicTypeMapper.selectPage(new Page<>(dto.getPage(), dto.getPageSize()), null);
+        PageResponseResult result = new PageResponseResult();
+        result.setCurrentPage(resultPage.getCurrent());
+        result.setPageSize(resultPage.getSize());
+        result.setRecords(resultPage.getRecords());
+        result.setTotal(resultPage.getTotal());
+
+        return ResponseResult.OK(result);
     }
 }

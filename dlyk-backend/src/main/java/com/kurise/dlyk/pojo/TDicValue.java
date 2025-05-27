@@ -1,6 +1,8 @@
 package com.kurise.dlyk.pojo;
 
 import java.io.Serializable;
+
+import com.baomidou.mybatisplus.annotation.TableField;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -29,6 +31,7 @@ public class TDicValue implements Serializable {
     /**
      * 字典值排序
      */
+    @TableField("`order`")
     private Integer order;
 
     /**

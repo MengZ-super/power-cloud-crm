@@ -1,5 +1,6 @@
 package com.kurise.dlyk.controller;
 
+import com.kurise.dlyk.dto.query.BasePageQueryDto;
 import com.kurise.dlyk.result.ResponseResult;
 import com.kurise.dlyk.service.ProductService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,5 +22,14 @@ public class ProductController {
     @GetMapping("/nameOptions")
     public ResponseResult getNameOptions(){
         return productService.getNameOptions();
+    }
+
+    /**
+     * 分页查询
+     * @return
+     */
+    @GetMapping
+    public ResponseResult list(BasePageQueryDto dto){
+        return productService.listByPage(dto);
     }
 }
