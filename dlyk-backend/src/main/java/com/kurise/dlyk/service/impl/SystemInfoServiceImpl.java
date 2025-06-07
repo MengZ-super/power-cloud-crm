@@ -5,7 +5,6 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.kurise.dlyk.dto.query.BasePageQueryDto;
 import com.kurise.dlyk.enums.CodeEnum;
 import com.kurise.dlyk.mapper.TSystemInfoMapper;
-import com.kurise.dlyk.pojo.TProduct;
 import com.kurise.dlyk.pojo.TSystemInfo;
 import com.kurise.dlyk.result.PageResponseResult;
 import com.kurise.dlyk.result.ResponseResult;

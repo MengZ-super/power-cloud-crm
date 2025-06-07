@@ -9,55 +9,5 @@
   <sql id="Base_Column_List">
     t_role.id as t_role_id, t_role.`role` as `t_role_role`, t_role.role_name as t_role_role_name
   </sql>
-  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
-    select 
-    <include refid="Base_Column_List" />
-    from t_role t_role
-    where t_role.id = #{id,jdbcType=INTEGER}
-  </select>
-  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
-    delete from t_role
-    where id = #{id,jdbcType=INTEGER}
-  </delete>
-  <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.kurise.dlyk.pojo.TRole" useGeneratedKeys="true">
-    insert into t_role (`role`, role_name)
-    values (#{role,jdbcType=VARCHAR}, #{roleName,jdbcType=VARCHAR})
-  </insert>
-  <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.kurise.dlyk.pojo.TRole" useGeneratedKeys="true">
-    insert into t_role
-    <trim prefix="(" suffix=")" suffixOverrides=",">
-      <if test="role != null">
-        `role`,
-      </if>
-      <if test="roleName != null">
-        role_name,
-      </if>
-    </trim>
-    <trim prefix="values (" suffix=")" suffixOverrides=",">
-      <if test="role != null">
-        #{role,jdbcType=VARCHAR},
-      </if>
-      <if test="roleName != null">
-        #{roleName,jdbcType=VARCHAR},
-      </if>
-    </trim>
-  </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.kurise.dlyk.pojo.TRole">
-    update t_role
-    <set>
-      <if test="role != null">
-        `role` = #{role,jdbcType=VARCHAR},
-      </if>
-      <if test="roleName != null">
-        role_name = #{roleName,jdbcType=VARCHAR},
-      </if>
-    </set>
-    where id = #{id,jdbcType=INTEGER}
-  </update>
-  <update id="updateByPrimaryKey" parameterType="com.kurise.dlyk.pojo.TRole">
-    update t_role
-    set `role` = #{role,jdbcType=VARCHAR},
-      role_name = #{roleName,jdbcType=VARCHAR}
-    where id = #{id,jdbcType=INTEGER}
-  </update>
+
 </mapper>

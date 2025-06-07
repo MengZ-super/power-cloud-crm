@@ -32,7 +32,7 @@ public class MybatisPlusMetaObjectHandler implements MetaObjectHandler {
     }
 
     /**
-     * 从上下文中获取当前用户登录的用户Id
+     * 从上下文中获取当前用户登录的用户Id 如果使用到 SpringSecurity
      *
      * @return
      */

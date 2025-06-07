@@ -8,7 +8,7 @@ spring:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://localhost:3306/dlyk?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai
     username: root
-    password: root
+    password: iArT3GyiapNfjMXD
   # 数据源配置
   hikari:
     #最大连接数，默认是10
@@ -24,9 +24,10 @@ spring:
   # redis配置 没有设置密码
   data:
     redis:
-      host: 127.0.0.1
+      host: localhost
       port: 6379
       database: 0
+      password: DGEJaJXKPHhi2GY8
       connect-timeout: 5000ms
       lettuce:
         pool:

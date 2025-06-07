@@ -86,6 +86,24 @@
         tur.user_id = #{userId, jdbcType=INTEGER}
         AND t_permission.type = 'button'
     </select>
+    <!-- 查询用户的菜单权限 -->
+    <select id="selectPermissionByUserId" resultType="com.kurise.dlyk.vo.RolePermissionRespVO">
+        SELECT
+            tp.*,
+            childTp.id cid,
+            childTp.NAME cname,
+            childTp.url curl,
+            childTp.icon cicon
+        FROM
+            t_permission tp
+                LEFT JOIN t_permission childTp ON tp.id = childTp.parent_id
+                LEFT JOIN t_role_permission trp ON tp.id = trp.permission_id
+                LEFT JOIN t_role tr ON trp.role_id = tr.id
+                LEFT JOIN t_user_role tur ON tr.id = tur.role_id
+        WHERE
+            tur.user_id = #{userId}
+          AND tp.type = 'menu'
+    </select>
 
 
     <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">

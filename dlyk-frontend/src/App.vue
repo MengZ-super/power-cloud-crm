@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import {useRoute} from "vue-router";
-import TestPage from "@/views/TestPage.vue";
 
 const route = useRoute();
 </script>
@@ -13,7 +12,6 @@ const route = useRoute();
         <component :is="Component" :key="route.fullPath" />
       </transition>
     </router-view>
-<!--    <TestPage/>-->
   </div>
 </template>
 

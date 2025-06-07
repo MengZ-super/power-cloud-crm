@@ -1,0 +1,55 @@
+[
+  {
+    "id": 1,
+    "name": "市场活动",
+    "type": "menu",
+    "icon": "OfficeBuilding",
+    "children": [
+      {
+        "id": 2,
+        "name": "市场活动",
+        "type": "menu",
+        "icon": "CreditCard",
+        "component": "ActivityView",
+        "children": [
+          {
+            "id": 3,
+            "name": "市场活动-列表",
+            "code": "activity:list",
+            "type": "button"
+          },
+          {
+            "id": 4,
+            "name": "市场活动-录入",
+            "code": "activity:add",
+            "type": "button"
+          },
+          {
+            "id": 5,
+            "name": "市场活动-编辑",
+            "code": "activity:edit",
+            "type": "button"
+          },
+          {
+            "id": 6,
+            "name": "市场活动-查看",
+            "code": "activity:view",
+            "type": "button"
+          },
+          {
+            "id": 7,
+            "name": "市场活动-删除",
+            "code": "activity:delete",
+            "type": "button"
+          },
+          {
+            "id": 9,
+            "name": "市场活动-搜索",
+            "code": "activity:search",
+            "type": "button"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
  *
  */
 @RestControllerAdvice //aop。拦截标注了@RestController的controller中的所有方法
-//@ControllerAdvice //aop。拦截标注了@Controller的controller中的所有方法
 public class GlobalExceptionHandler {
 
     /**

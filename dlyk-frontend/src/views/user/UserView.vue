@@ -207,6 +207,10 @@ const handleDel = async (id: number) => {
  * 批量删除用户
  */
 const handleBatchDel = async () => {
+  if (userIds.value.length <= 0) {
+    messageTip('请选择要删除的用户', "warning")
+    return
+  }
   const resp = await batchDeleteUser(userIds.value);
   if (resp.code == 200) {
     console.log('code', resp.code)
