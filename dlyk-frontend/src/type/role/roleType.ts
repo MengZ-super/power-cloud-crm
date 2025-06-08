@@ -1,5 +1,5 @@
 export interface Role {
-    id?: number,
+    id: number,
     role: string,
     roleName: string,
     description: string,

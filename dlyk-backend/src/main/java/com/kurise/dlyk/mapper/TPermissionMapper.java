@@ -37,7 +37,7 @@ public interface TPermissionMapper {
     List<RolePermissionRespVO> selectPermissionByUserId(Integer userId);
 
     // 查询所有权限
-    @Select("SELECT * FROM t_permission ORDER BY order_no")
+    @Select("SELECT * FROM t_permission ORDER BY order_no ")
     List<SysPermissionRespVO> findAll();
 
     // 根据父ID查询子权限

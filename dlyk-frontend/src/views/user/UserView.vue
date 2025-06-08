@@ -262,12 +262,22 @@ onMounted(async () => {
                 class="custom-table">
         <el-table-column type="selection" width="55" align="center"/>
         <el-table-column type="index" label="序号" width="60" align="center"/>
-        <el-table-column prop="loginAct" label="账号" align="center"/>
-        <el-table-column prop="name" label="姓名" show-overflow-tooltip align="center"/>
-        <el-table-column prop="phone" label="手机" show-overflow-tooltip align="center"/>
-        <el-table-column prop="email" label="邮箱" show-overflow-tooltip align="center"/>
-        <el-table-column prop="createTime" label="创建时间" show-overflow-tooltip align="center"/>
-        <el-table-column prop="operation" label="操作" width="220" align="center">
+        <el-table-column prop="loginAct" label="账号"/>
+        <el-table-column prop="name" label="姓名" show-overflow-tooltip />
+        <el-table-column prop="accountEnabled" label="账号状态" show-overflow-tooltip>
+          <template #default="{ row }">
+            <el-tag
+                :type="row.accountEnabled == '1' ? 'primary' : 'danger'"
+                class="status-tag"
+            >
+              {{ row.accountEnabled == '1' ? '启用' : '禁用' }}
+            </el-tag>
+          </template>
+        </el-table-column>
+        <el-table-column prop="phone" label="手机" show-overflow-tooltip />
+        <el-table-column prop="email" label="邮箱" show-overflow-tooltip/>
+        <el-table-column prop="createTime" label="创建时间" show-overflow-tooltip />
+        <el-table-column prop="operation" label="操作" width="220" >
           <template #default="scope">
             <el-button link type="primary" size="default" @click="detail(scope.row.id)" class="table-action-btn">
               <el-icon>

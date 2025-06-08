@@ -21,6 +21,32 @@ export async function addRole(roleData: Role) {
         console.log(e)
     }
 }
+// 根据id查询角色
+export async function getRoleById(id: number) {
+    try {
+        return request.get(`/role/${id}`)
+    } catch (e) {
+        console.log(e)
+    }
+}
+
+// 角色修改
+export async function updateRole(roleData: Role) {
+    try {
+        return request.put('/role', roleData)
+    } catch (e) {
+        console.log(e)
+    }
+}
+
+// 角色删除
+export async function deleteRole(id:number) {
+    try {
+        return request.delete(`/role/${id}`)
+    } catch (e) {
+        console.log(e)
+    }
+}
 
 
 

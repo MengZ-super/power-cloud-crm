@@ -78,8 +78,7 @@ const activityRemarkToEditForm = ref<Partial<ActivityRemark>>({
 const isDirty = ref<boolean>(false)
 const initialContent = ref('')
 // 监听备注是否被修改
-watch(
-    () => activityRemarkToEditForm.value.noteContent,
+watch(() => activityRemarkToEditForm.value.noteContent,
     (newValue) => {
       isDirty.value = newValue !== initialContent.value
     }

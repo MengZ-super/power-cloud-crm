@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import {ref, onMounted} from 'vue'
 import {getSystemInfoList} from "@/api/system/system.ts";
 import {messageTip} from "@/utils/message.js";
@@ -45,7 +45,7 @@ onMounted(() => {
         :preserve-expanded-content="preserveExpanded"
     >
       <!-- 展开行内容 -->
-      <el-table-column type="expand">
+      <el-table-column type="expand" label="#">
         <template #default="props">
           <div class="expand-content">
             <p><span class="label">系统描述:</span> {{ props.row.description || '暂无描述' }}</p>
@@ -61,17 +61,16 @@ onMounted(() => {
       </el-table-column>
 
       <!-- 系统编码列 -->
-      <el-table-column prop="systemCode" label="系统编码" sortable align="center"/>
-
+      <el-table-column prop="systemCode" label="系统编码" sortable/>
       <!-- 系统名称列 -->
-      <el-table-column prop="name" label="系统名称" width="150">
+      <el-table-column prop="name" label="系统名称">
         <template #default="{ row }">
           <span class="system-name">{{ row.name }}</span>
         </template>
       </el-table-column>
 
       <!-- 官网列 -->
-      <el-table-column prop="site" label="官网" width="220" align="center">
+      <el-table-column prop="site" label="官网" align="center">
         <template #default="{ row }">
           <el-link
               v-if="row.site"
@@ -87,7 +86,7 @@ onMounted(() => {
       </el-table-column>
 
       <!-- Logo列 -->
-      <el-table-column prop="logo" label="Logo" width="120" align="center">
+      <el-table-column prop="logo" label="Logo" align="center">
         <template #default="{ row }">
           <el-image
               v-if="row.logo"
@@ -101,7 +100,7 @@ onMounted(() => {
       </el-table-column>
 
       <!-- 状态列 -->
-      <el-table-column prop="isopen" label="状态" width="100" align="center">
+      <el-table-column prop="isopen" label="状态"  align="center">
         <template #default="{ row }">
           <el-tag
               :type="row.isopen === 'true' ? 'success' : 'danger'"
@@ -114,7 +113,7 @@ onMounted(() => {
       </el-table-column>
 
       <!-- 版本列 -->
-      <el-table-column prop="version" label="版本" width="150" align="center"/>
+      <el-table-column prop="version" label="版本" align="center"/>
     </el-table>
 
     <!-- 分页器 -->

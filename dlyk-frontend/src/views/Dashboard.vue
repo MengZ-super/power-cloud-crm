@@ -73,7 +73,8 @@ const logout = async () => {
  * 导航到首页
  */
 const toIndex = () => {
-  router.push('/dashboard/')
+  // console.log('toIndex')
+  router.push('/dashboard')
 }
 /**
  * 组件通信 提供者
@@ -90,7 +91,10 @@ provide('reload', () => {
 <template>
   <el-container class="dashboard-layout">
     <el-aside class="sidebar" :width="isCollapse?'64px':'200px'">
-      <button style="width: 100%;" class="top-title" v-if="!isCollapse" @click="toIndex">@动力云客系统</button>
+      <div style="width: 100%;" class="top-title" v-if="!isCollapse" @click="toIndex">
+        <SvgIcon name="logo" size="24" />
+         动力云客系统
+      </div>
       <el-menu
           active-text-color="#ffd04b"
           background-color="#334157"
@@ -186,7 +190,7 @@ provide('reload', () => {
   </el-container>
 </template>
 
-<style scoped>
+<style lang="scss" scoped>
 /* 全局隐藏滚动条但保留滚动功能 */
 :deep(::-webkit-scrollbar) {
   display: none;
@@ -311,6 +315,7 @@ provide('reload', () => {
   justify-content: center;
   padding: 0 10px;
   background-color: #334157;
+  cursor: pointer; /* 添加指针样式表明可点击 */
 }
 
 .show {
@@ -320,114 +325,5 @@ provide('reload', () => {
 .dash-dropdown {
   float: right;
 }
+
 </style>
-
-<!--<style scoped>-->
-<!--/* 全局隐藏滚动条但保留滚动功能 */-->
-<!--:deep(::-webkit-scrollbar) {-->
-<!--  display: none;-->
-<!--  width: 0;-->
-<!--  height: 0;-->
-<!--}-->
-
-<!--/* 整体布局 */-->
-<!--.dashboard-layout {-->
-<!--  min-height: 100vh;-->
-<!--  overflow: hidden; /* 防止外层容器出现滚动条 */-->
-<!--}-->
-
-<!--/* 侧边栏 */-->
-<!--.sidebar {-->
-<!--  background-color: black;-->
-<!--  color: #333;-->
-<!--  transition: width 0.3s;-->
-<!--  overflow-y: auto; /* 允许内部滚动 */-->
-<!--  scrollbar-width: none; /* Firefox隐藏滚动条 */-->
-<!--}-->
-
-<!--.sidebar::-webkit-scrollbar {-->
-<!--  display: none; /* Chrome/Safari隐藏滚动条 */-->
-<!--}-->
-
-
-<!--/* 主容器 */-->
-<!--.main-container {-->
-<!--  display: flex;-->
-<!--  flex-direction: column;-->
-<!--  min-height: 100vh;-->
-<!--  overflow: hidden; /* 防止滚动条穿透 */-->
-<!--}-->
-
-<!--/* 头部 */-->
-<!--.header {-->
-<!--  height: 60px;-->
-<!--  background-color: #ffffff;-->
-<!--  display: flex;-->
-<!--  align-items: center;-->
-<!--  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);-->
-<!--  flex-shrink: 0; /* 防止头部被压缩 */-->
-<!--}-->
-
-<!--.header-content {-->
-<!--  width: 100%;-->
-<!--  padding: 0 20px;-->
-<!--}-->
-
-<!--/* 内容区 */-->
-<!--.content {-->
-<!--  flex: 1;-->
-<!--  padding: 0; /* 移除默认padding */-->
-<!--  background-color: #f5f7fa;-->
-<!--  overflow: auto; /* 允许内容滚动 */-->
-<!--  scrollbar-width: none; /* Firefox隐藏滚动条 */-->
-<!--}-->
-
-<!--.content::-webkit-scrollbar {-->
-<!--  display: none; /* Chrome/Safari隐藏滚动条 */-->
-<!--}-->
-
-<!--.content-wrapper {-->
-<!--  background-color: white;-->
-<!--  border-radius: 4px;-->
-<!--  padding: 20px;-->
-<!--  min-height: calc(100% - 20px); /* 减去padding */-->
-<!--  margin: 10px;-->
-<!--  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);-->
-<!--}-->
-
-<!--/* 页脚 */-->
-<!--.footer {-->
-<!--  height: 50px;-->
-<!--  background-color: #e9e9e9;-->
-<!--  display: flex;-->
-<!--  align-items: center;-->
-<!--  justify-content: center;-->
-<!--  border-top: 1px solid #ddd;-->
-<!--  flex-shrink: 0; /* 防止页脚被压缩 */-->
-<!--}-->
-
-<!--.footer-content {-->
-<!--  color: #666;-->
-<!--  font-size: 14px;-->
-<!--}-->
-
-<!--.top-title {-->
-<!--  height: 35px;-->
-<!--  color: white;-->
-<!--  line-height: 35px;-->
-<!--  text-align: center;-->
-<!--  display: flex;-->
-<!--  align-items: center;-->
-<!--  justify-content: center;-->
-<!--  padding: 0 10px;-->
-<!--  background-color: #334157;-->
-<!--}-->
-
-<!--.show {-->
-<!--  cursor: pointer;-->
-<!--}-->
-
-<!--.dash-dropdown {-->
-<!--  float: right;-->
-<!--}-->
-<!--</style>-->
