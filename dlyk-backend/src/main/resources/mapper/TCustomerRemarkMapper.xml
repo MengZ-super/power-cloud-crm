@@ -1,137 +1,168 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.kurise.dlyk.mapper.TCustomerRemarkMapper">
-  <resultMap id="BaseResultMap" type="com.kurise.dlyk.pojo.TCustomerRemark">
-    <id column="t_customer_remark_id" jdbcType="INTEGER" property="id" />
-    <result column="t_customer_remark_customer_id" jdbcType="INTEGER" property="customerId" />
-    <result column="t_customer_remark_note_way" jdbcType="INTEGER" property="noteWay" />
-    <result column="t_customer_remark_note_content" jdbcType="VARCHAR" property="noteContent" />
-    <result column="t_customer_remark_create_by" jdbcType="INTEGER" property="createBy" />
-    <result column="t_customer_remark_create_time" jdbcType="TIMESTAMP" property="createTime" />
-    <result column="t_customer_remark_edit_time" jdbcType="TIMESTAMP" property="editTime" />
-    <result column="t_customer_remark_edit_by" jdbcType="INTEGER" property="editBy" />
-    <result column="t_customer_remark_deleted" jdbcType="INTEGER" property="deleted" />
-  </resultMap>
-  <sql id="Base_Column_List">
-    t_customer_remark.id as t_customer_remark_id, t_customer_remark.customer_id as t_customer_remark_customer_id, 
+    <resultMap id="BaseResultMap" type="com.kurise.dlyk.pojo.TCustomerRemark">
+        <id column="t_customer_remark_id" jdbcType="INTEGER" property="id"/>
+        <result column="t_customer_remark_customer_id" jdbcType="INTEGER" property="customerId"/>
+        <result column="t_customer_remark_note_way" jdbcType="INTEGER" property="noteWay"/>
+        <result column="t_customer_remark_note_content" jdbcType="VARCHAR" property="noteContent"/>
+        <result column="t_customer_remark_create_by" jdbcType="INTEGER" property="createBy"/>
+        <result column="t_customer_remark_create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="t_customer_remark_edit_time" jdbcType="TIMESTAMP" property="editTime"/>
+        <result column="t_customer_remark_edit_by" jdbcType="INTEGER" property="editBy"/>
+        <result column="t_customer_remark_deleted" jdbcType="INTEGER" property="deleted"/>
+    </resultMap>
+    <resultMap id="PageQueryResultMap" type="com.kurise.dlyk.vo.CustomerRemarkRespVO">
+        <id column="t_customer_remark_id" jdbcType="INTEGER" property="id"/>
+        <result column="t_customer_remark_customer_id" jdbcType="INTEGER" property="customerId"/>
+        <result column="noteWay" jdbcType="VARCHAR" property="noteWay"/>
+        <result column="t_customer_remark_note_content" jdbcType="VARCHAR" property="noteContent"/>
+        <result column="createBy" jdbcType="VARCHAR" property="createBy"/>
+        <result column="t_customer_remark_create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="t_customer_remark_edit_time" jdbcType="TIMESTAMP" property="editTime"/>
+        <result column="editBy" jdbcType="VARCHAR" property="editBy"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+        t_customer_remark.id as t_customer_remark_id, t_customer_remark.customer_id as t_customer_remark_customer_id,
     t_customer_remark.note_way as t_customer_remark_note_way, t_customer_remark.note_content as t_customer_remark_note_content, 
     t_customer_remark.create_by as t_customer_remark_create_by, t_customer_remark.create_time as t_customer_remark_create_time, 
     t_customer_remark.edit_time as t_customer_remark_edit_time, t_customer_remark.edit_by as t_customer_remark_edit_by, 
     t_customer_remark.deleted as t_customer_remark_deleted
-  </sql>
-  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
-    select 
-    <include refid="Base_Column_List" />
-    from t_customer_remark t_customer_remark
-    where t_customer_remark.id = #{id,jdbcType=INTEGER}
-  </select>
-  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
-    delete from t_customer_remark
-    where id = #{id,jdbcType=INTEGER}
-  </delete>
-  <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.kurise.dlyk.pojo.TCustomerRemark" useGeneratedKeys="true">
-    insert into t_customer_remark (customer_id, note_way, note_content, 
-      create_by, create_time, edit_time, 
-      edit_by, deleted)
-    values (#{customerId,jdbcType=INTEGER}, #{noteWay,jdbcType=INTEGER}, #{noteContent,jdbcType=VARCHAR}, 
-      #{createBy,jdbcType=INTEGER}, #{createTime,jdbcType=TIMESTAMP}, #{editTime,jdbcType=TIMESTAMP}, 
-      #{editBy,jdbcType=INTEGER}, #{deleted,jdbcType=INTEGER})
-  </insert>
-  <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.kurise.dlyk.pojo.TCustomerRemark" useGeneratedKeys="true">
-    insert into t_customer_remark
-    <trim prefix="(" suffix=")" suffixOverrides=",">
-      <if test="customerId != null">
-        customer_id,
-      </if>
-      <if test="noteWay != null">
-        note_way,
-      </if>
-      <if test="noteContent != null">
-        note_content,
-      </if>
-      <if test="createBy != null">
-        create_by,
-      </if>
-      <if test="createTime != null">
-        create_time,
-      </if>
-      <if test="editTime != null">
-        edit_time,
-      </if>
-      <if test="editBy != null">
-        edit_by,
-      </if>
-      <if test="deleted != null">
-        deleted,
-      </if>
-    </trim>
-    <trim prefix="values (" suffix=")" suffixOverrides=",">
-      <if test="customerId != null">
-        #{customerId,jdbcType=INTEGER},
-      </if>
-      <if test="noteWay != null">
-        #{noteWay,jdbcType=INTEGER},
-      </if>
-      <if test="noteContent != null">
-        #{noteContent,jdbcType=VARCHAR},
-      </if>
-      <if test="createBy != null">
-        #{createBy,jdbcType=INTEGER},
-      </if>
-      <if test="createTime != null">
-        #{createTime,jdbcType=TIMESTAMP},
-      </if>
-      <if test="editTime != null">
-        #{editTime,jdbcType=TIMESTAMP},
-      </if>
-      <if test="editBy != null">
-        #{editBy,jdbcType=INTEGER},
-      </if>
-      <if test="deleted != null">
-        #{deleted,jdbcType=INTEGER},
-      </if>
-    </trim>
-  </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.kurise.dlyk.pojo.TCustomerRemark">
-    update t_customer_remark
-    <set>
-      <if test="customerId != null">
-        customer_id = #{customerId,jdbcType=INTEGER},
-      </if>
-      <if test="noteWay != null">
-        note_way = #{noteWay,jdbcType=INTEGER},
-      </if>
-      <if test="noteContent != null">
-        note_content = #{noteContent,jdbcType=VARCHAR},
-      </if>
-      <if test="createBy != null">
-        create_by = #{createBy,jdbcType=INTEGER},
-      </if>
-      <if test="createTime != null">
-        create_time = #{createTime,jdbcType=TIMESTAMP},
-      </if>
-      <if test="editTime != null">
-        edit_time = #{editTime,jdbcType=TIMESTAMP},
-      </if>
-      <if test="editBy != null">
-        edit_by = #{editBy,jdbcType=INTEGER},
-      </if>
-      <if test="deleted != null">
-        deleted = #{deleted,jdbcType=INTEGER},
-      </if>
-    </set>
-    where id = #{id,jdbcType=INTEGER}
-  </update>
-  <update id="updateByPrimaryKey" parameterType="com.kurise.dlyk.pojo.TCustomerRemark">
-    update t_customer_remark
-    set customer_id = #{customerId,jdbcType=INTEGER},
-      note_way = #{noteWay,jdbcType=INTEGER},
-      note_content = #{noteContent,jdbcType=VARCHAR},
-      create_by = #{createBy,jdbcType=INTEGER},
-      create_time = #{createTime,jdbcType=TIMESTAMP},
-      edit_time = #{editTime,jdbcType=TIMESTAMP},
-      edit_by = #{editBy,jdbcType=INTEGER},
-      deleted = #{deleted,jdbcType=INTEGER}
-    where id = #{id,jdbcType=INTEGER}
-  </update>
+    </sql>
+    <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from t_customer_remark t_customer_remark
+        where t_customer_remark.id = #{id,jdbcType=INTEGER}
+    </select>
+    <!-- 分页查询 -->
+    <select id="listByPage" resultMap="PageQueryResultMap">
+        select
+        <include refid="Base_Column_List"/>,
+        tdv.type_value as noteWay,
+        tu1.name as createBy,
+        tu2.name as editBy
+        from t_customer_remark
+        left join t_dic_value tdv on t_customer_remark.note_way = tdv.id
+        left join t_user tu1 on t_customer_remark.create_by = tu1.id
+        left join t_user tu2 on t_customer_remark.edit_by = tu2.id
+        <where>
+            <if test="ew != null and ew.sqlSegment != null">
+                ${ew.sqlSegment}
+            </if>
+            and t_customer_remark.deleted = 0 or null
+        </where>
+    </select>
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+        delete
+        from t_customer_remark
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+    <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.kurise.dlyk.pojo.TCustomerRemark"
+            useGeneratedKeys="true">
+        insert into t_customer_remark (customer_id, note_way, note_content,
+                                       create_by, create_time, edit_time,
+                                       edit_by, deleted)
+        values (#{customerId,jdbcType=INTEGER}, #{noteWay,jdbcType=INTEGER}, #{noteContent,jdbcType=VARCHAR},
+                #{createBy,jdbcType=INTEGER}, #{createTime,jdbcType=TIMESTAMP}, #{editTime,jdbcType=TIMESTAMP},
+                #{editBy,jdbcType=INTEGER}, #{deleted,jdbcType=INTEGER})
+    </insert>
+    <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.kurise.dlyk.pojo.TCustomerRemark"
+            useGeneratedKeys="true">
+        insert into t_customer_remark
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="customerId != null">
+                customer_id,
+            </if>
+            <if test="noteWay != null">
+                note_way,
+            </if>
+            <if test="noteContent != null">
+                note_content,
+            </if>
+            <if test="createBy != null">
+                create_by,
+            </if>
+            <if test="createTime != null">
+                create_time,
+            </if>
+            <if test="editTime != null">
+                edit_time,
+            </if>
+            <if test="editBy != null">
+                edit_by,
+            </if>
+            <if test="deleted != null">
+                deleted,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="customerId != null">
+                #{customerId,jdbcType=INTEGER},
+            </if>
+            <if test="noteWay != null">
+                #{noteWay,jdbcType=INTEGER},
+            </if>
+            <if test="noteContent != null">
+                #{noteContent,jdbcType=VARCHAR},
+            </if>
+            <if test="createBy != null">
+                #{createBy,jdbcType=INTEGER},
+            </if>
+            <if test="createTime != null">
+                #{createTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="editTime != null">
+                #{editTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="editBy != null">
+                #{editBy,jdbcType=INTEGER},
+            </if>
+            <if test="deleted != null">
+                #{deleted,jdbcType=INTEGER},
+            </if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="com.kurise.dlyk.pojo.TCustomerRemark">
+        update t_customer_remark
+        <set>
+            <if test="customerId != null">
+                customer_id = #{customerId,jdbcType=INTEGER},
+            </if>
+            <if test="noteWay != null">
+                note_way = #{noteWay,jdbcType=INTEGER},
+            </if>
+            <if test="noteContent != null">
+                note_content = #{noteContent,jdbcType=VARCHAR},
+            </if>
+            <if test="createBy != null">
+                create_by = #{createBy,jdbcType=INTEGER},
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="editTime != null">
+                edit_time = #{editTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="editBy != null">
+                edit_by = #{editBy,jdbcType=INTEGER},
+            </if>
+            <if test="deleted != null">
+                deleted = #{deleted,jdbcType=INTEGER},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+    <update id="updateByPrimaryKey" parameterType="com.kurise.dlyk.pojo.TCustomerRemark">
+        update t_customer_remark
+        set customer_id  = #{customerId,jdbcType=INTEGER},
+            note_way     = #{noteWay,jdbcType=INTEGER},
+            note_content = #{noteContent,jdbcType=VARCHAR},
+            create_by    = #{createBy,jdbcType=INTEGER},
+            create_time  = #{createTime,jdbcType=TIMESTAMP},
+            edit_time    = #{editTime,jdbcType=TIMESTAMP},
+            edit_by      = #{editBy,jdbcType=INTEGER},
+            deleted      = #{deleted,jdbcType=INTEGER}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
 </mapper>

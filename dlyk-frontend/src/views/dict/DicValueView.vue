@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {onMounted, ref} from 'vue'
-import {getDicTypeName, getDicValueByTypeCode} from "@/api/dic/dic.ts";
+import {getDicTypeName, getDicValueByTypeCodePage} from "@/api/dic/dic.ts";
 
 interface DictItem {
   id: number
@@ -39,7 +39,7 @@ const handleDictSelect = (type: string) => {
 
 // 获取表格数据
 const fetchDicValueData = async (typeCode:string, page:number) => {
- const resp =  await getDicValueByTypeCode(typeCode,page, pageSize.value)
+ const resp =  await getDicValueByTypeCodePage(typeCode,page, pageSize.value)
   if (resp.code === 200){
     tableData.value = resp.data.records
   }

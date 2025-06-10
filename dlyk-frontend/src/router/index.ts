@@ -59,6 +59,11 @@ const routes: Array<RouteRecordRaw> = [
                 component:()=>import('@/views//customer/CustomerView.vue')
             },
             {
+                path:'customer/:id/:fullName',
+                name:'CustomerDetailsView',
+                component:()=>import('@/views//customer/CustomerDetailsView.vue')
+            },
+            {
                 path:'tran',
                 name:'TransactionView',
                 component:()=>import('@/views/tran/TransactionView.vue')

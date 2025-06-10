@@ -2,6 +2,10 @@ package com.kurise.dlyk.pojo;
 
 import java.io.Serializable;
 import java.util.Date;
+
+import com.baomidou.mybatisplus.annotation.FieldFill;
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableLogic;
 import lombok.Data;
 
 /**
@@ -33,26 +37,32 @@ public class TCustomerRemark implements Serializable {
     /**
      * 跟踪人
      */
+    @TableField(fill = FieldFill.INSERT_UPDATE)
     private Integer createBy;
 
     /**
      * 跟踪时间
      */
+    @TableField(fill = FieldFill.INSERT_UPDATE)
     private Date createTime;
 
     /**
      * 编辑时间
      */
+    @TableField(fill = FieldFill.UPDATE)
     private Date editTime;
 
     /**
      * 编辑人
      */
+    @TableField(fill = FieldFill.UPDATE)
     private Integer editBy;
 
     /**
      * 删除状态（0正常，1删除）
      */
+
+    @TableLogic
     private Integer deleted;
 
     private static final long serialVersionUID = 1L;

@@ -4,15 +4,13 @@ import {getCustomerList} from "@/api/customer/customer.ts";
 import {useTokenStore} from "@/store/userStore.ts";
 import type {CustomerExcel} from "@/type/customer/customerExcel.ts";
 import {messageTip} from "@/utils/message.ts";
+import router from "@/router";
 
 const token = useTokenStore().token;
-
 const tableData = ref<CustomerExcel[]>([])
 // 存放勾选的客户的id
 const customerIdArray = ref<number[]>([])
-const detail = (id: number) => {
-  console.log("详情", id)
-}
+
 // 分页参数
 const pagination = reactive<Pagination>({
   page: 1,
@@ -64,8 +62,10 @@ const exportExcel = (ids: string) => {
   }
   let url: string;
   if (ids) {
+    // 选择性导出
     url = `${import.meta.env.VITE_API_BASE_URL}/customer/exportExcel?Authorization=${token}&ids=${ids}`;
   } else {
+    // 批量导出
     url = `${import.meta.env.VITE_API_BASE_URL}/customer/exportExcel?Authorization=${token}`;
   }
   // 创建隐藏的iframe进行下载
@@ -98,6 +98,24 @@ const downSelectExport = () => {
   }
   messageTip('请选择需要导出的客户', 'warning')
 }
+
+
+/**
+ * 详情
+ */
+const detail = (id: number) => {
+  // 客户的线索信息
+  const clueObj = tableData.value.find(item => item.customer.id === id)
+  console.log('客户详情', clueObj?.clue.fullName)
+  router.push({
+    name: 'CustomerDetailsView',
+    params: {
+      id: id,
+      fullName: clueObj?.clue.fullName
+    }
+  })
+}
+
 onMounted(() => {
   fetchCustomerDataList(pagination.page)
 })
@@ -113,7 +131,11 @@ onMounted(() => {
       <el-table-column label="序号" type="index" prop="customer.id"></el-table-column>
       <el-table-column label="负责人" prop="user.name"></el-table-column>
       <el-table-column label="所属活动" prop="activity.name"></el-table-column>
-      <el-table-column label="姓名" prop="clue.fullName"></el-table-column>
+      <el-table-column label="客户姓名">
+        <template #default="scope">
+          <a href="javascript:" @click="detail(scope.row.customer.id)">{{ scope.row.clue.fullName }}</a>
+        </template>
+      </el-table-column>
       <el-table-column label="手机" prop="clue.phone"></el-table-column>
       <el-table-column label="微信" prop="clue.weixin"></el-table-column>
       <el-table-column label="是否贷款" prop="needLoan.typeValue"></el-table-column>
@@ -123,7 +145,7 @@ onMounted(() => {
       <el-table-column label="下次联系时间" prop="customer.nextContactTime"></el-table-column>
       <el-table-column label="操作">
         <template #default="scope">
-          <el-button type="primary" size="small" @click="detail(scope.row.id)">详情</el-button>
+          <el-button type="primary" size="small" @click="detail(scope.row.customer.id)">详情</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -154,6 +176,7 @@ onMounted(() => {
     padding: 0;
   }
 }
+
 /* 分页样式 */
 .pagination-container {
   display: flex;

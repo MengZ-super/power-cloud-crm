@@ -4,7 +4,9 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.kurise.dlyk.excel.CustomerExcel;
 import com.kurise.dlyk.pojo.TCustomer;
+import com.kurise.dlyk.vo.CustomerInfoRespVO;
 import com.kurise.dlyk.vo.CustomerPageQueryVO;
+import org.apache.ibatis.annotations.MapKey;
 import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
@@ -38,5 +40,13 @@ public interface TCustomerMapper extends BaseMapper<TCustomer> {
      * 统计客户数据柱状图
      * @return
      */
+    @MapKey("year_month")
     List<Map<String, Object>> selectCustomerBarChartData();
+    /**
+     * 根据id客户信息查询
+     *
+     * @param id
+     * @return
+     */
+    CustomerInfoRespVO selectCustomerInfoById(Integer id);
 }

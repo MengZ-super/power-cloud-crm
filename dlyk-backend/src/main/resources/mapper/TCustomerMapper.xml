@@ -77,6 +77,18 @@
         <result column="t_customer_description" property="description" jdbcType="VARCHAR"/>
         <result column="t_customer_next_contact_time" property="nextContactTime" jdbcType="TIMESTAMP"/>
     </resultMap>
+    <!-- 客户信息详情 -->
+    <resultMap id="CustomerInfoResultMap" type="com.kurise.dlyk.vo.CustomerInfoRespVO">
+        <id column="t_customer_id" jdbcType="INTEGER" property="id"/>
+        <result column="t_customer_clue_id" jdbcType="INTEGER" property="clueId"/>
+        <result column="product" jdbcType="VARCHAR" property="product"/>
+        <result column="t_customer_description" jdbcType="VARCHAR" property="description"/>
+        <result column="t_customer_next_contact_time" jdbcType="TIMESTAMP" property="nextContactTime"/>
+        <result column="t_customer_create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="createBy" jdbcType="VARCHAR" property="createBy"/>
+        <result column="t_customer_edit_time" jdbcType="TIMESTAMP" property="editTime"/>
+        <result column="editBy" jdbcType="VARCHAR" property="editBy"/>
+    </resultMap>
     <sql id="Base_Column_List">
         t_customer
         .
@@ -167,7 +179,18 @@
         GROUP BY `year_month`
         ORDER BY `year_month`
     </select>
-
+    <!-- 客户详情 -->
+    <select id="selectCustomerInfoById" resultMap="CustomerInfoResultMap">
+        select <include refid="Base_Column_List"/>,
+            tp.name as product,
+            tu1.name as createBy,
+            tu2.name as editBy
+            from t_customer
+        left join t_product tp on t_customer.product = tp.id
+        left join t_user tu1 on t_customer.create_by = tu1.id
+        left join t_user tu2 on t_customer.edit_by = tu2.id
+        where t_customer.id = #{id,jdbcType=INTEGER}
+    </select>
     <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
         delete
         from t_customer

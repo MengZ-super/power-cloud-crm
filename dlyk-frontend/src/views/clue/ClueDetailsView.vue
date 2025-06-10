@@ -38,7 +38,7 @@ const clueRemarkFormRules = ref<FormRules>({
     {required: true, message: '请选择跟踪方式', trigger: 'blur'}
   ],
   noteContent: [
-    {required: true, message: '跟踪内容不能为空', trigger: 'blur'},
+    {required: false, message: '跟踪内容不能为空', trigger: 'blur'},
     {min: 5, max: 255, message: '跟踪内容长度为5-255个字符', trigger: 'blur'}
   ]
 })
@@ -192,15 +192,14 @@ onMounted(() => {
           ref="clueRemarkFormRef"
           :rules="clueRemarkFormRules"
       >
-
         <div class="form-grid">
           <!-- 第一列 -->
           <div class="form-column">
-            <el-form-item label="负责人" class="form-item">
+            <el-form-item label="线索负责人" class="form-item">
               <div class="desc">{{ clueDetail.owner || '暂无' }}&nbsp;</div>
             </el-form-item>
 
-            <el-form-item label="姓名" class="form-item">
+            <el-form-item label="客户姓名" class="form-item">
               <div class="desc">{{ clueDetail.fullName || '暂无' }}&nbsp;</div>
             </el-form-item>
 

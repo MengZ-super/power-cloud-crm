@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.kurise.dlyk.pojo.TTran;
 import com.kurise.dlyk.vo.TranPageQueryVO;
+import org.apache.ibatis.annotations.MapKey;
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
 
@@ -29,6 +30,7 @@ public interface TTranMapper extends BaseMapper<TTran> {
     @Select("select sum(money) from t_tran")
     Integer selectByTotalTranAmount();
 
+    @MapKey("year_month")
     List<Map<String, Object>> selectTranBarChartData();
 
     IPage<TranPageQueryVO> selectTransByPage(@Param("page") IPage<TTran> iPage);

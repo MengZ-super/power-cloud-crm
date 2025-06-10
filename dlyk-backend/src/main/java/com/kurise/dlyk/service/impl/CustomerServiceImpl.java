@@ -11,6 +11,7 @@ import com.kurise.dlyk.pojo.TCustomer;
 import com.kurise.dlyk.result.PageResponseResult;
 import com.kurise.dlyk.result.ResponseResult;
 import com.kurise.dlyk.service.CustomerService;
+import com.kurise.dlyk.vo.CustomerInfoRespVO;
 import com.kurise.dlyk.vo.CustomerPageQueryVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -55,6 +56,24 @@ public class CustomerServiceImpl extends ServiceImpl<TCustomerMapper, TCustomer>
      */
     @Override
     public List<CustomerExcel> selectCustomerByExcel(List<String> idList) {
-       return customerMapper.selectCustomerByExcel(idList);
+        return customerMapper.selectCustomerByExcel(idList);
+    }
+
+    /**
+     * 根据id客户信息查询
+     *
+     * @param id
+     * @return
+     */
+    @Override
+    public ResponseResult getCustomerById(Integer id) {
+        if (id == null) {
+            return ResponseResult.FAIL(CodeEnum.PARAMS_IS_EMPTY);
+        }
+        CustomerInfoRespVO vo = customerMapper.selectCustomerInfoById(id);
+        if (vo == null) {
+            return ResponseResult.FAIL(CodeEnum.DATA_NOT_EXIST);
+        }
+        return ResponseResult.OK(vo);
     }
 }

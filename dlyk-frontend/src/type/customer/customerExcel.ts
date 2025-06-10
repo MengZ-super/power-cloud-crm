@@ -1,3 +1,6 @@
+import type {CustomerInfo} from "@/type/customer/CustomerInfo.ts";
+import type {Clue} from "@/type/clue/clueType.ts";
+
 /**
  * 客户Excel数据接口
  */
@@ -55,4 +58,8 @@ export interface CustomerExcel {
 
     /** 下次联系时间 */
     nextContactTime: Date | string;
+
+    customer:CustomerInfo
+
+    clue:Clue;
 }

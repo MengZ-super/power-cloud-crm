@@ -20,4 +20,10 @@ public interface CustomerService extends IService<TCustomer> {
      * @return
      */
     List<CustomerExcel> selectCustomerByExcel(List<String> idList);
+    /**
+     * 根据id客户信息查询
+     * @param id
+     * @return
+     */
+    ResponseResult getCustomerById(Integer id);
 }

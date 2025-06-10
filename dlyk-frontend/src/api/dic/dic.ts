@@ -45,13 +45,24 @@ export async function getDicValueDataListByPage(page: number, pageSize: number) 
  * @param page
  * @param pageSize
  */
-export async function getDicValueByTypeCode(typeCode: string, page: number, pageSize: number) {
+export async function getDicValueByTypeCodePage(typeCode: string, page: number, pageSize: number) {
     const params = new URLSearchParams();
     params.append('typeCode', typeCode)
     params.append('page', String(page))
     params.append('pageSize', String(pageSize))
     try {
         return await request.get('/dicValue/typeCode', {params});
+    } catch (e) {
+        console.log(e);
+    }
+}
+
+/**
+ * 给定字典代码 查询字典值(不分页)
+ */
+export async function getDicValueByTypeCode(typeCode: string) {
+    try {
+        return await request.get(`/dicValue/${typeCode}`);
     } catch (e) {
         console.log(e);
     }

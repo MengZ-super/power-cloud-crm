@@ -112,7 +112,7 @@ const onSearch = async (ruleFormRef: FormInstance | undefined) => {
   if (!ruleFormRef) return
   await ruleFormRef.validate(async (valid: boolean, fields: any) => {
     if (valid) {
-      await fetchData(1, 10, activityForm.value)
+      await fetchData(1, activityForm.value)
     } else {
       console.log('提交失败!', fields)
     }
@@ -124,12 +124,12 @@ const onSearch = async (ruleFormRef: FormInstance | undefined) => {
  * @param pageSize 每页显示记录数
  * @param conditions 搜索栏条件
  */
-const fetchData = async (page: number, pageSize: number, conditions?: Partial<SearchActivity>) => {
-  const resp = await getActivityList(page, pageSize, conditions)
+const fetchData = async (page: number, conditions?: Partial<SearchActivity>) => {
+  const resp = await getActivityList(page, pagination.value.pageSize, conditions)
   activityTableData.value = resp.data.records
   pagination.value = {
     page: resp.data.currentPage || page,
-    pageSize: resp.data.pageSize || pageSize,
+    pageSize: resp.data.pageSize || pagination.value.pageSize,
     total: resp.data.total || 0
   }
   // paginationStore.setPage(pagination.value.page)
@@ -148,7 +148,8 @@ const loadOwner = async () => {
  * @param page
  */
 const handlePageChange = (page: number) => {
-  fetchData(page, pagination.value.pageSize, activityForm.value)
+  paginationStore.setPage(page)
+  fetchData(page, activityForm.value)
 }
 /**
  * 重置表单
@@ -169,7 +170,7 @@ const resetForm = async (ruleFormRef: FormInstance | undefined) => {
   if (!ruleFormRef) return
   // 清空表单校验提示
   ruleFormRef?.clearValidate()
-  await fetchData(1, 10)
+  await fetchData(1)
 }
 /**
  * 打开新增活动对话框
@@ -241,8 +242,8 @@ const handleBatchDel = async () => {
       messageTip('批量删除失败', "error")
     }
   })
-  // 回到之前删除所在的页码 用户体验良好
-  await fetchData(1, 10)
+  // 回到之前删除所在的页码 用户体验良好 写死了后期改
+  await fetchData(paginationStore.getPage())
 }
 /**
  * 新增或者编辑活动
@@ -288,7 +289,7 @@ const detail = (id: number) => {
 }
 
 onMounted(async () => {
-  await fetchData(1, 10)
+  await fetchData(1)
   await loadOwner()
 })
 </script>
@@ -473,7 +474,7 @@ onMounted(async () => {
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="活动名称"  prop="name">
+      <el-form-item label="活动名称" prop="name">
         <el-input v-model="activityDialogForm.name" placeholder="请输入活动名称"/>
       </el-form-item>
       <el-form-item label="开始时间" class="form-item-enhanced" prop="startTime">
