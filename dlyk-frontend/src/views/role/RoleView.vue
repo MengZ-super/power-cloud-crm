@@ -107,6 +107,12 @@ const handleAdd = () => {
   isExpand.value = false
   // 清空存储的权限Id
   selectedPermissionIds.value = []
+  roleForm.value = {
+    id: 0,
+    roleName: '',
+    role: '',
+    description: ''
+  }
   ruleFormRef.value?.resetFields()
   // 清空“角色添加”的数据
   addRoleData.value = {

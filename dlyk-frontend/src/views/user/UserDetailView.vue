@@ -7,7 +7,7 @@ import SvgIcon from "@/components/SvgIcon.vue";
 
 interface CardItem {
   label: string;
-  value: string | number;
+  value: string | number | undefined;
 }
 
 const userDetail = ref<User>({
@@ -68,7 +68,7 @@ const cardItems = computed<CardItem[]>(() => [
 ]);
 
 const goBack = () => {
-  router.go(-1)
+  router.back()
 }
 </script>
 

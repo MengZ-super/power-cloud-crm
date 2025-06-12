@@ -16,7 +16,7 @@ import lombok.extern.slf4j.Slf4j;
  */
 // 有个很重要的点 DemoDataListener 不能被spring管理，要每次读取excel都要new,然后里面用到spring可以构造方法传进去
 @Slf4j
-public class UploadDataListener implements ReadListener<TClue> {
+public class ClueUploadDataListener implements ReadListener<TClue> {
     /**
      * 每隔5条存储数据库，实际使用中可以100条，然后清理list ，方便内存回收
      */
@@ -27,15 +27,15 @@ public class UploadDataListener implements ReadListener<TClue> {
      */
     private TClueMapper clueMapper;
 
-
     /**
      * 如果使用了spring,请使用这个构造方法。每次创建Listener的时候需要把spring管理的类传进来
      *
      * @param clueMapper
      */
-    public UploadDataListener(TClueMapper clueMapper) {
+    public ClueUploadDataListener(TClueMapper clueMapper) {
         this.clueMapper = clueMapper;
     }
+
 
     /**
      * 这个每一条数据解析都会来调用

@@ -86,6 +86,8 @@ provide('reload', () => {
     isRouterAlive.value = true
   })
 })
+
+
 </script>
 
 <template>

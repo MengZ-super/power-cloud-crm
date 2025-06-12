@@ -1,6 +1,8 @@
 // src/router/userStore.ts
 import {createRouter, createWebHistory} from 'vue-router';
 import type {RouteRecordRaw} from 'vue-router';
+import NProgress from 'nprogress'
+import 'nprogress/nprogress.css'
 
 const routes: Array<RouteRecordRaw> = [
     {
@@ -103,5 +105,26 @@ const router = createRouter({
     history: createWebHistory(),
     routes,
 });
+
+// 配置NProgress-页面加载条效果
+NProgress.configure({
+    showSpinner: true, //显示旋转图标
+    easing: 'ease',
+    speed: 300
+})
+
+// 路由跳转前
+router.beforeEach((to, from, next) => {
+    console.log('to:', to)
+    console.log('from:', from)
+    console.log('next:', next)
+    NProgress.start()
+    next()
+})
+
+// 路由跳转后
+router.afterEach(() => {
+    NProgress.done()
+})
 
 export default router;

@@ -463,8 +463,12 @@ onMounted(async () => {
 
   <!-- 新增 编辑活动对话框 -->
   <el-dialog v-model="dialogFormVisible" :title="activityDialogForm.id ? '编辑活动' : '新增活动'" width="55%">
-    <el-form :model="activityDialogForm" label-position="left" :rules="rules" ref="ruleFormRef">
-      <el-form-item label="负责人" label-width="60" prop="ownerId">
+    <el-form :model="activityDialogForm"
+             label-position="left"
+             size="large"
+             :rules="rules"
+             ref="ruleFormRef">
+      <el-form-item label="负责人" prop="ownerId">
         <el-select v-model="activityDialogForm.ownerId" placeholder="请选择负责人" clearable>
           <el-option
               v-for="item in ownerOptions"
@@ -503,15 +507,15 @@ onMounted(async () => {
       <el-form-item label="活动描述" class="form-item-enhanced">
         <el-input v-model="activityDialogForm.description" placeholder="填写活动信息" type="textarea"/>
       </el-form-item>
+      <el-form-item>
+        <div class="form-item-enhanced">
+          <el-button @click="submitActivityForm(ruleFormRef)" type="primary">提交</el-button>
+          <el-button type="info" @click="dialogFormVisible=false">
+            取消
+          </el-button>
+        </div>
+      </el-form-item>
     </el-form>
-    <template #footer>
-      <div class="dialog-footer">
-        <el-button @click="submitActivityForm(ruleFormRef)" type="primary">提交</el-button>
-        <el-button type="info" @click="dialogFormVisible=false">
-          取消
-        </el-button>
-      </div>
-    </template>
   </el-dialog>
 </template>
 

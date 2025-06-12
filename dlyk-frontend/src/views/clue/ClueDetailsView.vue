@@ -107,7 +107,7 @@ const handlePageChange = () => {
  * 路由返回
  */
 const goBack = () => {
-  router.go(-1)
+  router.back()
 }
 /**
  * 线索跟踪提交

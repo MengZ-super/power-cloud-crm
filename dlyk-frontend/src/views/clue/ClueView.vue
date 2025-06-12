@@ -192,12 +192,18 @@ onMounted(async () => {
         @current-change="handlePageChange"/>
   </div>
 
-  <el-dialog v-model="importExcelDialogFormVisible" title="导入线索(Excel)" width="60%" draggable center>
+  <el-dialog v-model="importExcelDialogFormVisible"
+             title="导入线索(Excel)"
+             width="60%"
+             draggable
+             center>
     <el-upload
         class="upload-demo"
         ref="uploadRef"
         drag
         multiple
+        accept=".xls,.xlsx"
+        :limit="1"
         :auto-upload="false"
         :http-request="uploadFile"
     >
@@ -229,7 +235,7 @@ onMounted(async () => {
         </div>
       </template>
     </el-upload>
-    <el-button-group>
+    <el-button-group class="btn-upload">
       <el-button type="primary" @click="submitUpload">导入</el-button>
       <el-button @click="importExcelDialogFormVisible = false">取消</el-button>
     </el-button-group>
@@ -324,6 +330,12 @@ span {
     padding: 2px 4px;
     border-radius: 3px;
   }
+}
+
+.btn-upload {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
 }
 </style>
 

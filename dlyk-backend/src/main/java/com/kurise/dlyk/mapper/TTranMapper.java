@@ -3,6 +3,7 @@ package com.kurise.dlyk.mapper;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.kurise.dlyk.pojo.TTran;
+import com.kurise.dlyk.vo.TranInfoRespVO;
 import com.kurise.dlyk.vo.TranPageQueryVO;
 import org.apache.ibatis.annotations.MapKey;
 import org.apache.ibatis.annotations.Param;
@@ -34,4 +35,10 @@ public interface TTranMapper extends BaseMapper<TTran> {
     List<Map<String, Object>> selectTranBarChartData();
 
     IPage<TranPageQueryVO> selectTransByPage(@Param("page") IPage<TTran> iPage);
+    /**
+     * 根据id查询交易
+     * @param id
+     * @return
+     */
+    TranInfoRespVO selectTranById(Integer id);
 }

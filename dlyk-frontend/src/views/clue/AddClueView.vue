@@ -109,7 +109,7 @@ const resetForm = (clueAddFormRef: FormInstance | undefined) => {
  * 返回上一页
  */
 const goBack = () => {
-  router.go(-1)
+  router.back()
 }
 /**
  * 加载下拉选择器数据

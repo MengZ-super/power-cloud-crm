@@ -60,17 +60,23 @@
     </select>
 
     <select id="selectTransByPage" resultMap="TranSelectByPageResultMap">
-        SELECT <include refid="Base_Column_List"/>,
-               tcl.full_name  AS customer,
-               tdv.type_value AS stage,
-               tu1.NAME       AS create_by,
-               tu2.NAME       AS edit_by
+        SELECT<include refid="Base_Column_List"/>,
+        tcl.full_name AS customer,
+        tdv.type_value AS stage,
+        tu1.NAME AS create_by,
+        tu2.NAME AS edit_by
         FROM t_tran
-                 LEFT JOIN t_customer tc ON t_tran.customer_id = tc.id
-                 LEFT JOIN t_clue tcl ON tcl.id = tc.clue_id
-                 LEFT JOIN t_dic_value tdv ON t_tran.stage = tdv.id
-                 LEFT JOIN t_user tu1 ON t_tran.create_by = tu1.id
-                 LEFT JOIN t_user tu2 ON t_tran.edit_by = tu2.id
+        LEFT JOIN t_customer tc ON t_tran.customer_id = tc.id
+        LEFT JOIN t_clue tcl ON tcl.id = tc.clue_id
+        LEFT JOIN t_dic_value tdv ON t_tran.stage = tdv.id
+        LEFT JOIN t_user tu1 ON t_tran.create_by = tu1.id
+        LEFT JOIN t_user tu2 ON t_tran.edit_by = tu2.id
+        WHERE t_tran.deleted = 0 or  t_tran.deleted is null
+    </select>
+
+    <!-- 根据id查询交易 -->
+    <select id="selectTranById" resultType="com.kurise.dlyk.vo.TranInfoRespVO">
+
     </select>
 
     <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">

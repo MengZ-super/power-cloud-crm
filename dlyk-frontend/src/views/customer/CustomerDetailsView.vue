@@ -165,10 +165,7 @@ const handleSubmit = async (formEl: FormInstance | undefined) => {
 const handleDelete = async (id: number) => {
   const res = await deleteRemarkById(id);
   res.code == 200 ? messageTip('已删除', 'success') : messageTip(res.message, 'error')
-  pagination.value.total++
-  const newPage = Math.ceil(pagination.value.total / pagination.value.pageSize)
-  await fetchTableData(newPage)
-  pagination.value.page = newPage
+  await fetchTableData(paginationStore.getPage())
 }
 /**
  * 批量删除备注
@@ -185,8 +182,6 @@ const handleDeleteBatch = async () => {
   // 从Store获取之前的页码，如果从第2页删除，则删除后还在第2页，不会重新跳转到第1页，用户体验好
   pagination.value.page = paginationStore.getPage()
   await fetchTableData(pagination.value.page)
-
-  // reload?.()
 };
 /**
  * 表格勾选选择项发生变化时会触发该事件

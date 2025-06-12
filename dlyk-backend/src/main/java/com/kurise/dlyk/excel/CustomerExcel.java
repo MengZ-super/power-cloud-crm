@@ -7,7 +7,7 @@ import java.math.BigDecimal;
 import java.util.Date;
 
 /**
- * 客户Excel
+ * 客户Excel导出
  */
 @Data
 public class CustomerExcel {

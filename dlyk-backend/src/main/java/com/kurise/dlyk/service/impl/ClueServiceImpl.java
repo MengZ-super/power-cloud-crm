@@ -10,7 +10,7 @@ import com.kurise.dlyk.dto.query.BasePageQueryDto;
 import com.kurise.dlyk.dto.request.ClueAddDTO;
 import com.kurise.dlyk.dto.request.ClueToCustomerDTO;
 import com.kurise.dlyk.enums.CodeEnum;
-import com.kurise.dlyk.listener.UploadDataListener;
+import com.kurise.dlyk.listener.ClueUploadDataListener;
 import com.kurise.dlyk.mapper.TClueMapper;
 import com.kurise.dlyk.mapper.TClueRemarkMapper;
 import com.kurise.dlyk.mapper.TCustomerMapper;
@@ -25,7 +25,6 @@ import com.kurise.dlyk.vo.ClueDetailsRespVO;
 import com.kurise.dlyk.vo.CluePageQueryVO;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.cache.annotation.Cacheable;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -57,7 +56,7 @@ public class ClueServiceImpl extends ServiceImpl<TClueMapper, TClue> implements 
     @Override
     public ResponseResult uploadClueExcel(InputStream inputStream) {
         // 链式编程，3个参数, 第一个参数是要读取的Excel文件，第二个参数是Excel模板类，第三个参数是文件读取的监听器
-        EasyExcel.read(inputStream, TClue.class, new UploadDataListener(clueMapper))
+        EasyExcel.read(inputStream, TClue.class, new ClueUploadDataListener(clueMapper))
                 .sheet()
                 .doRead();
         return ResponseResult.OK();

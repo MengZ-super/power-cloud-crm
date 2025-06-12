@@ -13,7 +13,7 @@ export interface ITran {
     tranNo?: string;
 
     /**
-     * 客户ID
+     * 客户
      */
     customer?: string;
 

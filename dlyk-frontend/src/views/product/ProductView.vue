@@ -39,17 +39,18 @@ onMounted(() => {
       <el-table-column type="selection" width="55" align="center" fixed/>
       <el-table-column type="index" width="60" align="center" label="序号" fixed/>
       <el-table-column prop="name" label="产品名称" min-width="180" align="center"/>
-      <el-table-column prop="guidePriceS" label="官方指导起始价（万元）" min-width="150" align="center">
+      <el-table-column prop="guidePriceS" label="官方指导起始价（万元）" align="center">
         <template #default="scope">
+          <!--toFixed方法四舍五入保留n位小数-->
           <span class="money-cell">¥{{ scope.row.guidePriceS?.toFixed(2) }}</span>
         </template>
       </el-table-column>
-      <el-table-column prop="guidePriceE" label="官方指导最高价（万元）" width="150" align="center">
+      <el-table-column prop="guidePriceE" label="官方指导最高价（万元）" align="center">
         <template #default="scope">
           <span class="money-cell">¥{{ scope.row.guidePriceE?.toFixed(2) }}</span>
         </template>
       </el-table-column>
-      <el-table-column prop="quotation" label="经销商报价（万元）" width="150" align="center">
+      <el-table-column prop="quotation" label="经销商报价（万元）" align="center">
         <template #default="scope">
           <span class="money-cell">¥{{ scope.row.quotation?.toFixed(2) }}</span>
         </template>
@@ -70,7 +71,9 @@ onMounted(() => {
                 @click="detail(scope.row.id)"
                 title="详情"
             >
-              <el-icon><View/></el-icon>
+              <el-icon>
+                <View/>
+              </el-icon>
               <span class="btn-text">详情</span>
             </el-button>
             <el-button
@@ -79,7 +82,9 @@ onMounted(() => {
                 @click="handleEdit(scope.row.id)"
                 title="修改"
             >
-              <el-icon><Edit/></el-icon>
+              <el-icon>
+                <Edit/>
+              </el-icon>
               <span class="btn-text">修改</span>
             </el-button>
             <el-button
@@ -88,7 +93,9 @@ onMounted(() => {
                 @click="handleDel(scope.row.id)"
                 title="删除"
             >
-              <el-icon><Delete/></el-icon>
+              <el-icon>
+                <Delete/>
+              </el-icon>
               <span class="btn-text">删除</span>
             </el-button>
           </el-button-group>
@@ -102,7 +109,7 @@ onMounted(() => {
           v-model:page-size="pageSize"
           :page-sizes="[10, 20, 30, 50]"
           :background="true"
-          layout="total, sizes, prev, pager, next, jumper"
+          layout="total, prev, pager, next, jumper"
           :total="total"
           @current-change="fetchDataList"
           @size-change="fetchDataList"

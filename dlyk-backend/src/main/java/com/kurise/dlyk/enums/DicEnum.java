@@ -19,7 +19,9 @@ public enum DicEnum {
 
     PRODUCT("product"),
 
-    ACTIVITY("activity")
+    ACTIVITY("activity"),
+
+    STAGE("stage")
 
     ;
 

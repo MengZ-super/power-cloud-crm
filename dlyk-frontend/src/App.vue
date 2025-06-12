@@ -6,12 +6,7 @@ const route = useRoute();
 
 <template>
   <div>
-<!--    <router-view :key="route.fullPath"></router-view>-->
-    <router-view v-slot="{ Component }">
-      <transition name="fade">
-        <component :is="Component" :key="route.fullPath" />
-      </transition>
-    </router-view>
+    <router-view :key="route.fullPath"></router-view>
   </div>
 </template>
 

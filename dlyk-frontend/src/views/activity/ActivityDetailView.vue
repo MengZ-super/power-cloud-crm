@@ -164,6 +164,9 @@ const handelEdit = async (id: number) => {
   // 备份 “活动备注”
   initialContent.value = resp.data.noteContent
 }
+/**
+ * 单个删除
+ */
 const handelDel = async (id: number) => {
   paginationStore.setPage(pagination.value.page)
   await messageConfirm('确定删除该备注吗？')
