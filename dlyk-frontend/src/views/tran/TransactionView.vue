@@ -30,7 +30,20 @@ let ruleForm = ref<ITran>({
   nextContactTime: new Date(),
 })
 // 表单验证规则
-const rules = reactive<FormRules<ITran>>({})
+const rules = reactive<FormRules<ITran>>({
+  money: [
+    {required: true, message: '该项为必填项', trigger: 'blur'},
+  ],
+  expectedDate: [
+    {required: true, message: '该项为必填项', trigger: 'blur'}
+  ],
+  stage: [
+    {required: true, message: '该项为必填项', trigger: 'blur'}
+  ],
+  nextContactTime: [
+    {required: true, message: '该项为必填项', trigger: 'blur'}
+  ],
+})
 // 交易阶段下拉选择
 const stageOptions = ref([
   {id: 0, typeValue: ''}
@@ -93,6 +106,7 @@ const startUpload = () => {
  * 编辑按钮
  */
 const handleEdit = async (id: number) => {
+  ruleFormRef.value?.clearValidate()
   const res = await getTranById(id)
   ruleForm.value = res.data
   dialogEditVisible.value = true
@@ -162,10 +176,11 @@ const update = async (formEl: FormInstance | undefined) => {
       console.log('submit!')
       const res = await updateTran(ruleForm.value)
       res.code == 200 ? messageTip("已更新", "success") : messageTip(res.msg, "error")
+      dialogEditVisible.value = false
     } else {
       console.log('error submit!', fields)
+      messageTip('请填写必填项', 'error')
     }
-    dialogEditVisible.value = false
   })
 }
 onMounted(() => {

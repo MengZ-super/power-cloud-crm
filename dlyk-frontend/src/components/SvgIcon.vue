@@ -32,6 +32,7 @@ const style = computed(() => ({
 
 <style scoped>
 .svg-icon {
+  margin-right: 9px;
   display: inline-block;
   vertical-align: middle;
   fill: currentColor;
