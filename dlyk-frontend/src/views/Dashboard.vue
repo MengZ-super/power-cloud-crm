@@ -1,14 +1,15 @@
 <script setup lang="ts">
 // 可以在这里导入需要的组件或逻辑
-import {ArrowDown} from "@element-plus/icons-vue";
+import {ArrowDown, Refresh} from "@element-plus/icons-vue";
 import {onMounted} from "vue";
 import {getUserInfo, userLogout} from "@/api/user/user.ts";
 import type {User} from "@/type/user/userType.ts";
-import router from "@/router";
-import {useTokenStore} from "@/store/userStore.ts";
+import {useTokenStore, useUserInfoStore} from "@/store/userStore.ts";
 import {messageTip} from "@/utils/message.ts";
 
+const userInfoStore = useUserInfoStore();
 const route = useRoute();
+const router = useRouter();
 const isCollapse = ref<boolean>(false);
 const isRouterAlive = ref<boolean>(true)
 const currentRoutePath = ref('')
@@ -48,9 +49,9 @@ const getCurrentRoutePath = () => {
   }
 }
 const fetchUserInfo = async () => {
-  // const userInfoStore = useUserInfoStore();
-  // userInfoStore.setUserInfo(user.value)
   const res = await getUserInfo();
+  userInfoStore.setUserInfo(res.data)
+  // console.log('userInfoStore.getUserInfo()', userInfoStore.getUserInfo())
   user.value = res.data
 }
 /**
@@ -94,8 +95,8 @@ provide('reload', () => {
   <el-container class="dashboard-layout">
     <el-aside class="sidebar" :width="isCollapse?'64px':'200px'">
       <div style="width: 100%;" class="top-title" v-if="!isCollapse" @click="toIndex">
-        <SvgIcon name="logo" size="24" />
-         动力云客系统
+        <SvgIcon name="logo" size="24"/>
+        动力云客系统
       </div>
       <el-menu
           active-text-color="#ffd04b"
@@ -158,7 +159,18 @@ provide('reload', () => {
           <el-icon class="show" @click="showMenu">
             <component :is="isCollapse?'Expand':'Fold'"/>
           </el-icon>
-          <el-dropdown class="dash-dropdown">
+          <!--刷新按钮-->
+          <el-button size="default"
+                     style="margin-left: 80%"
+                     plain
+                     class="refresh-btn"
+                     @click="() => router.go(0)">
+            <el-icon size="20">
+              <refresh/>
+            </el-icon>
+            刷新
+          </el-button>
+          <el-dropdown class="dash-dropdown" size="large">
           <span class="el-dropdown-link">
           {{ user.name || '未登录' }}
           <el-icon class="el-icon--right">
@@ -167,8 +179,8 @@ provide('reload', () => {
           </span>
             <template #dropdown>
               <el-dropdown-menu>
-                <el-dropdown-item>我的资料</el-dropdown-item>
-                <el-dropdown-item>修改密码</el-dropdown-item>
+                <el-dropdown-item @click="()=>{router.push('/dashboard/personal')}">我的资料</el-dropdown-item>
+                <el-dropdown-item @click="()=>{router.push('/dashboard/personal')}">修改密码</el-dropdown-item>
                 <el-dropdown-item @click="logout()">退出登录</el-dropdown-item>
               </el-dropdown-menu>
             </template>
@@ -325,7 +337,10 @@ provide('reload', () => {
 }
 
 .dash-dropdown {
+  color: skyblue;
+  font-size: 24px;
   float: right;
 }
+
 
 </style>

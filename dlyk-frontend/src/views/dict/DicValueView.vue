@@ -25,22 +25,22 @@ const currentDictName = ref('')
 // 字典项列表数据
 const dictList = ref<DictItem[]>([])
 
-// 格数据
+// 表格数据
 const tableData = ref<DictData[]>([])
 
 // 处理字典选择
 const handleDictSelect = (type: string) => {
   activeDict.value = type
-  console.log('当前选中的字典', type)
+  // console.log('当前选中的字典', type)
   const selectedDict = dictList.value.find(item => item.typeCode === type)
   currentDictName.value = selectedDict?.typeName || ''
-  fetchDicValueData(type,page.value)
+  fetchDicValueData(type, page.value)
 }
 
 // 获取表格数据
-const fetchDicValueData = async (typeCode:string, page:number) => {
- const resp =  await getDicValueByTypeCodePage(typeCode,page, pageSize.value)
-  if (resp.code === 200){
+const fetchDicValueData = async (typeCode: string, page: number) => {
+  const resp = await getDicValueByTypeCodePage(typeCode, page, pageSize.value)
+  if (resp.code === 200) {
     tableData.value = resp.data.records
   }
 }
@@ -48,7 +48,7 @@ const fetchDicValueData = async (typeCode:string, page:number) => {
 // 获取左侧字典项
 const fetchDicTypeName = async () => {
   const resp = await getDicTypeName();
-  if (resp.code === 200){
+  if (resp.code === 200) {
     dictList.value = resp.data
   }
 }
@@ -56,6 +56,7 @@ onMounted(() => {
   fetchDicTypeName()
 })
 </script>
+
 <template>
   <div class="dict-container">
     <!-- 左侧字典卡片 -->
@@ -83,18 +84,18 @@ onMounted(() => {
     <el-card class="table-card">
       <template #header>
         <div class="card-header">
-          <span>{{ currentDictName }} 数据</span>
+          <span>{{ currentDictName }}数据</span>
           <el-button type="primary" size="small">新增</el-button>
         </div>
       </template>
-      <el-table :data="tableData" border>
-        <el-table-column prop="typeCode" label="字典类型代码" width="180"/>
-        <el-table-column prop="typeValue" label="字典值"/>
-        <el-table-column prop="order" label="字典值排序"/>
-        <el-table-column label="操作" width="150">
+      <el-table :data="tableData" border size="large">
+        <el-table-column prop="typeCode" label="字典类型代码" width="150"/>
+        <el-table-column prop="typeValue" label="字典值" width="150"/>
+        <el-table-column prop="order" label="字典值排序" width="150"/>
+        <el-table-column label="操作">
           <template #default>
-            <el-button size="small" type="primary">修改</el-button>
-            <el-button size="small" type="danger">删除</el-button>
+            <el-button size="large" type="primary" plain>修改</el-button>
+            <el-button size="large" type="danger" plain>删除</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -103,7 +104,7 @@ onMounted(() => {
 </template>
 
 
-<style scoped>
+<style scoped lang="scss">
 .dict-container {
   display: flex;
   height: calc(100vh - 40px);
@@ -112,6 +113,8 @@ onMounted(() => {
 }
 
 .dict-card {
+  flex: 1;
+  position: fixed;
   width: 280px;
   height: 100%;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
@@ -119,6 +122,9 @@ onMounted(() => {
 
 .table-card {
   flex: 1;
+  position: fixed;
+  margin-left: 300px;
+  width: calc(100% - 280px);
   height: 100%;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
 }

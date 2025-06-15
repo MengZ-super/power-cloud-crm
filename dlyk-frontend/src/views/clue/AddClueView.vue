@@ -62,7 +62,7 @@ const checkPhone = async (rule: any, value: string, callback: any) => {
  * 下次联系时间-日期时间选择器 禁掉过去的时间
  * @param time
  */
-const disabledDate = (time:Date) => {
+const disabledDate = (time: Date) => {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   return time.getTime() < today.getTime()

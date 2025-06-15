@@ -29,7 +29,14 @@ export const useTokenStore = defineStore('token', () => {
  * 存储用户信息
  */
 export const useUserInfoStore = defineStore('userInfo', () => {
-    const userInfo = ref<User | null>();
+    // 初始化部分值
+    const userInfo = ref<User>({
+        id: 0,
+        loginAct: '',
+        loginPwd: '',
+        name: '',
+        menuPermissionList: [],
+    });
 
     const setUserInfo = (data: any) => {
         userInfo.value = data
@@ -38,13 +45,8 @@ export const useUserInfoStore = defineStore('userInfo', () => {
         return userInfo.value
     }
 
-    // 添加权限检查的安全方法
-    // const getPermissionList = () => {
-    //     return userInfo.value?.permissionList || []
-    // }
-
     const removeUserInfo = () => {
-        userInfo.value = null
+        userInfo.value = {}
     }
 
     return {userInfo, setUserInfo, getUserInfo, removeUserInfo}

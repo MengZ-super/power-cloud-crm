@@ -2,20 +2,24 @@
 import type {DicType} from "@/type/dic/dicType.ts";
 import {getDicTypeDataListByPage} from "@/api/dic/dic.ts";
 import {onMounted} from "vue";
-import {Delete, Edit, View} from "@element-plus/icons-vue";
+import {Delete, Edit} from "@element-plus/icons-vue";
 
 const tableData = ref<DicType[]>([])
 const total = ref(0)
 const page = ref<number>(1)
 const pageSize = ref<number>(10)
 
-
+/**
+ * 加载表格
+ */
 const fetchDicTypeDataList = async (page: number) => {
   const resp = await getDicTypeDataListByPage(page, 10)
   tableData.value = resp.data.records
   total.value = resp.data.total
 }
-
+/**
+ * 分页切换
+ */
 const handlePageChange = (page: number) => {
   fetchDicTypeDataList(page)
 }
@@ -35,7 +39,7 @@ onMounted(() => {
           stripe
           border
           fit
-          size="default"
+          size="large"
           highlight-current-row
           v-loading="tableData.length === 0"
           element-loading-text="数据加载中..."
@@ -43,7 +47,11 @@ onMounted(() => {
           element-loading-background="rgba(255, 255, 255, 0.8)"
       >
         <el-table-column type="index" align="center" min-width="70" label="序号"/>
-        <el-table-column prop="typeCode" label="字典类型代码" align="center"/>
+        <el-table-column prop="typeCode" label="字典类型代码" align="center">
+          <template #default="scope">
+            <el-tag v-if="scope.row.typeCode" size="large">{{ scope.row.typeCode }}</el-tag>
+          </template>
+        </el-table-column>
         <el-table-column prop="typeName" label="字典类型名称" align="center"/>
         <el-table-column
             property="remark"
@@ -57,17 +65,7 @@ onMounted(() => {
             <el-button-group class="action-btns">
               <el-button
                   type="primary"
-                  size="small"
-                  @click="detail(scope.row.id)"
-                  title="详情"
-              >
-                <el-icon>
-                  <View/>
-                </el-icon>
-                <span class="btn-text">详情</span>
-              </el-button>
-              <el-button
-                  type="warning"
+                  plain
                   size="small"
                   @click="handleEdit(scope.row.id)"
                   title="修改"
@@ -80,6 +78,7 @@ onMounted(() => {
               <el-button
                   type="danger"
                   size="small"
+                  plain
                   @click="handleDel(scope.row.id)"
                   title="删除"
               >
@@ -97,6 +96,7 @@ onMounted(() => {
       <el-pagination
           v-model::current-page="page"
           v-model:page-size="pageSize"
+          size="large"
           :page-sizes="[10, 20, 30, 50]"
           :background="true"
           layout="total, prev, pager, next, jumper"
@@ -241,35 +241,6 @@ onMounted(() => {
       font-size: 13px;
     }
 
-    &--primary {
-      background-color: var(--el-color-primary);
-      border-color: var(--el-color-primary);
-      color: white;
-
-      &:hover {
-        background-color: var(--el-color-primary-light-3);
-      }
-    }
-
-    &--warning {
-      background-color: var(--el-color-warning);
-      border-color: var(--el-color-warning);
-      color: white;
-
-      &:hover {
-        background-color: var(--el-color-warning-light-3);
-      }
-    }
-
-    &--danger {
-      background-color: var(--el-color-danger);
-      border-color: var(--el-color-danger);
-      color: white;
-
-      &:hover {
-        background-color: var(--el-color-danger-light-3);
-      }
-    }
   }
 }
 </style>

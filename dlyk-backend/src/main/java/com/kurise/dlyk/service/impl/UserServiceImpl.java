@@ -1,9 +1,12 @@
 package com.kurise.dlyk.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.kurise.dlyk.dto.query.BasePageQueryDto;
 import com.kurise.dlyk.dto.request.UserAddOrUpdateDTO;
+import com.kurise.dlyk.dto.request.UserPasswordUpdateDTO;
 import com.kurise.dlyk.enums.CodeEnum;
 import com.kurise.dlyk.mapper.TPermissionMapper;
 import com.kurise.dlyk.mapper.TRoleMapper;
@@ -26,6 +29,8 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.apache.commons.lang3.StringUtils;
+
 
 import java.util.List;
 import java.util.Optional;
@@ -163,16 +168,30 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public void updateUser(UserAddOrUpdateDTO userAddOrUpdateDto) {
-        if (userAddOrUpdateDto == null) {
+    @CacheEvict(value = "user:list:page", allEntries = true)
+    public boolean updateUser(UserAddOrUpdateDTO dto) {
+        if (dto == null || dto.getId() == null) {
             throw new RuntimeException(CodeEnum.PARAMS_IS_EMPTY.getMsg());
         }
-        TUser tUser = new TUser();
-        BeanUtils.copyProperties(userAddOrUpdateDto, tUser);
-        int update = tUserMapper.updateById(tUser);
-        if (update != 1) {
+
+        // 2. 获取原始用户数据
+        TUser originalUser = tUserMapper.selectById(dto.getId());
+        if (originalUser == null) {
+            throw new RuntimeException(CodeEnum.DATA_NOT_EXIST.getMsg());
+        }
+
+        // 3. 检查敏感字段(账号和密码)变更
+        boolean isCriticalUpdate =
+                !StringUtils.equals(dto.getLoginAct(), originalUser.getLoginAct()) ||
+                        !StringUtils.equals(dto.getLoginPwd(), originalUser.getLoginPwd());
+
+        BeanUtils.copyProperties(dto, originalUser);
+
+        int update = tUserMapper.updateById(originalUser);
+        if (update <= 0) {
             throw new RuntimeException(CodeEnum.DATA_ACCESS_EXCEPTION.getMsg());
         }
+        return isCriticalUpdate;
     }
 
     @Override
@@ -211,6 +230,58 @@ public class UserServiceImpl implements UserService {
             return ResponseResult.FAIL(CodeEnum.DATA_ACCESS_EXCEPTION);
         }
         return ResponseResult.OK();
+    }
+
+    /**
+     * 更新密码
+     *
+     * @param dto
+     * @return
+     */
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public ResponseResult updatePwd(UserPasswordUpdateDTO dto) {
+
+        String oldPassword = dto.getOldPassword();
+
+        // 去空格处理
+        String newPassword = dto.getNewPassword().trim();
+        String confirmPassword = dto.getConfirmPassword().trim();
+
+        // 1. 参数校验
+        if (StringUtils.isAnyBlank(oldPassword, newPassword, confirmPassword)) {
+            return ResponseResult.FAIL(CodeEnum.PARAMS_IS_EMPTY);
+        }
+
+        // 2. 获取当前用户信息
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        TUser tUser = (TUser) authentication.getPrincipal();
+        if (tUser == null) {
+            return ResponseResult.FAIL(CodeEnum.DATA_NOT_EXIST);
+        }
+
+        // 3. 校验旧密码是否正确（与数据库对比）
+        if (!passwordEncoder.matches(oldPassword, tUser.getLoginPwd())) {
+            return ResponseResult.FAIL(CodeEnum.OLD_PASSWORD_IS_ERROR);
+        }
+
+        // 4. 校验新旧密码是否相同
+        if (passwordEncoder.matches(newPassword, tUser.getLoginPwd())) {
+            return ResponseResult.FAIL(CodeEnum.NEW_PASSWORD_SAME_AS_OLD);
+        }
+
+        // 5. 校验新密码与确认密码是否一致
+        if (!newPassword.equals(confirmPassword)) {
+            return ResponseResult.FAIL(CodeEnum.N_C_PASSWORD_IS_NOT_SAME);
+        }
+        // 6. 只更新密码
+        tUser.setLoginPwd(passwordEncoder.encode(newPassword));
+        LambdaUpdateWrapper<TUser> wrapper = new LambdaUpdateWrapper<TUser>().eq(TUser::getId, tUser.getId())
+                .set(TUser::getLoginPwd, tUser.getLoginPwd());
+
+        return tUserMapper.update(tUser, wrapper) > 0
+                ? ResponseResult.OK()
+                : ResponseResult.FAIL(CodeEnum.DATA_ACCESS_EXCEPTION);
     }
 
 }

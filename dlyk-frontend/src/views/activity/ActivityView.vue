@@ -453,10 +453,7 @@ onMounted(async () => {
           size="large"
           layout="prev, pager, next, jumper, total"
           :total="pagination.total"
-          v-model:page-size="pagination.pageSize"
           v-model:current-page="pagination.page"
-          @prev-click="handlePageChange"
-          @next-click="handlePageChange"
           @current-change="handlePageChange"/>
     </div>
   </el-card>

@@ -194,9 +194,8 @@ onMounted(() => {
     <div class="button-header">
       <el-button type="primary" plain size="large" @click="excelImport">
         <SvgIcon name="import" size="16" style="margin-right: 6px"/>
-        导入
+        Excel方式导入
       </el-button>
-
       <el-button type="danger" plain size="large" @click="deleteBatch">
         <SvgIcon name="delete" size="16" style="margin-right: 6px"/>
         批量删除
@@ -281,8 +280,6 @@ onMounted(() => {
           layout="total, prev, pager, next, jumper"
           :total="pagination.total"
           @current-change="toPage"
-          @prev-click="toPage"
-          @next-click="toPage"
       />
     </div>
   </div>

@@ -274,8 +274,6 @@ onMounted(() => {
           size="large"
           background
           layout="prev, pager, next,jumper"
-          @prev-click="handlePageChange"
-          @next-click="handlePageChange"
           @current-change="handlePageChange"
           :total="pagination.total"
       />

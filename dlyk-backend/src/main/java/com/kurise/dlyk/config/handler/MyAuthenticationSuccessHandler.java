@@ -36,7 +36,6 @@ public class MyAuthenticationSuccessHandler implements AuthenticationSuccessHand
         // 登录成功，执行该方法，在该方法中返回json给前端，就行了
         // 从Spring Security获取用户信息
         TUser user = (TUser) authentication.getPrincipal();
-
         String userJSON = JSONUtils.toJSON(user);
         // 将完整的用户信息封装成 token
         String token = JWTUtils.createJWT(userJSON);

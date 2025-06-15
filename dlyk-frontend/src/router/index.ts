@@ -95,10 +95,14 @@ const routes: Array<RouteRecordRaw> = [
                 name:'RoleView',
                 component:()=>import('@/views/role/RoleView.vue')
             },
-
-
+            {
+                path:'personal',
+                name:'MyInformationView',
+                component:()=>import('@/views/personal/MyInformationView.vue')
+            },
         ]
     },
+
 ];
 
 const router = createRouter({

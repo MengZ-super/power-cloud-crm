@@ -33,5 +33,5 @@ export const usePaginationStore = defineStore('pagination', () => {
             total: 0
         }
     }
-    return {pagination, setPage,getPage,resetPagination}
+    return {pagination, setPage, getPage, resetPagination}
 })

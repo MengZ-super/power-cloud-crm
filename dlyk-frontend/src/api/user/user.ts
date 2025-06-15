@@ -2,6 +2,7 @@
 
 // 带类型提示的请求
 import request from "@/utils/request.ts";
+import type {IPassword} from "@/type/user/userType.ts";
 
 /**
  * 免登录接口
@@ -97,7 +98,7 @@ export async function addUser(data: any) {
 }
 
 /**
- * 编辑用户
+ * 修改用户信息
  * @param data
  */
 export async function editUser(data: any) {
@@ -131,6 +132,18 @@ export async function deleteUser(id: number) {
 export async function batchDeleteUser(ids: number[]) {
     try {
         return await request.delete(`/user/batchDelete`, {data: ids});
+    } catch (err) {
+        console.error(err);
+    }
+}
+
+/**
+ * 更新密码
+ * @param params
+ */
+export async function updatePwdFunc(params: IPassword) {
+    try {
+        return await request.put('/user/pwd', params);
     } catch (err) {
         console.error(err);
     }

@@ -187,8 +187,6 @@ onMounted(async () => {
         :total="pagination.total"
         :page-size="pagination.pageSize"
         :current-page="pagination.page"
-        @prev-click="handlePageChange"
-        @next-click="handlePageChange"
         @current-change="handlePageChange"/>
   </div>
 

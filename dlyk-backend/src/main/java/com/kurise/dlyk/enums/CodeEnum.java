@@ -34,7 +34,13 @@ public enum CodeEnum {
 
     PHONE_EXIST(500, "手机号已经存在"),
 
-    DATA_NOT_EXIST(500, "数据不存在");
+    DATA_NOT_EXIST(500, "数据不存在"),
+
+    N_C_PASSWORD_IS_NOT_SAME(500, "新密码与确认密码不一致，请检查"),
+
+    OLD_PASSWORD_IS_ERROR(500, "原密码错误，请重新输入"),
+
+    NEW_PASSWORD_SAME_AS_OLD(500, "新旧密码一致，请重新输入");
 
     // 结果码
     private int code;

@@ -53,10 +53,15 @@ const fetchDataList = async (page: number) => {
   const resp = await getProductDataListByPage(page, pagination.value.pageSize)
   if (resp.code == 200) {
     tableData.value = resp.data.records
-    pagination.value.total = resp.data.total || 0
+    pagination.value.total = resp.data.total
+    pagination.value.page = resp.data.currentPage
+    pagination.value.pageSize = resp.data.pageSize
   }
 }
-const toPage = (page: number) => {
+/**
+ * 分页切换
+ */
+const handlePageChange = (page: number) => {
   pagination.value.page = page
   paginationStore.setPage(page);
   fetchDataList(page)
@@ -221,13 +226,11 @@ onMounted(() => {
     <div class="pagination-container" v-if="pagination.total > 10">
       <el-pagination
           v-model:current-page="pagination.page"
-          v-model:page-size="pagination.pageSize"
           :background="true"
+          size="large"
           layout="total, prev, pager, next, jumper"
           :total="pagination.total"
-          @current-change="toPage"
-          @prev-click="toPage"
-          @next-click="toPage"
+          @current-change="handlePageChange"
       />
     </div>
   </div>
@@ -236,7 +239,6 @@ onMounted(() => {
     <el-dialog v-model="dialogVisible" :title="(ruleForm.id??0)>0?'更新产品信息':'发布产品'" width="500" center>
       <el-form
           ref="ruleFormRef"
-          style="max-width: 600px"
           :model="ruleForm"
           :rules="rules"
           label-width="auto"
@@ -256,17 +258,16 @@ onMounted(() => {
           <el-input v-model.number="ruleForm.quotation" clearable/>
         </el-form-item>
         <el-form-item label="状态" prop="state">
-          <!--todo 0表示在售 1表示售罄-->
           <el-radio-group v-model="ruleForm.state">
             <el-radio :value="0" size="large" border>在售</el-radio>
-            <el-radio :value="1" size="large" border>售罄-</el-radio>
+            <el-radio :value="1" size="large" border>售罄</el-radio>
           </el-radio-group>
         </el-form-item>
-        <el-form-item>
-          <el-button @click="dialogVisible = false">取消</el-button>
-          <el-button type="primary" @click="submitForm(ruleFormRef)">保存</el-button>
-        </el-form-item>
       </el-form>
+      <div class="dialog-btn">
+        <el-button @click="dialogVisible = false" size="large">取消</el-button>
+        <el-button type="primary" size="large" @click="submitForm(ruleFormRef)">保存</el-button>
+      </div>
     </el-dialog>
   </div>
 </template>
@@ -347,5 +348,10 @@ onMounted(() => {
 
 :deep(.el-table__header-wrapper) {
   border-bottom: 1px solid #e4e7ed;
+}
+
+.dialog-btn {
+  display: flex;
+  justify-content: flex-end;
 }
 </style>

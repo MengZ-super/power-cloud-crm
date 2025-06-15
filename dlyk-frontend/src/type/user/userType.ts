@@ -13,7 +13,7 @@ export interface User {
     /**
      * 功能权限
      */
-    permissionList?:  Permission[] | [],
+    permissionList?: Permission[] | [],
     phone?: string
     email?: string
     accountNoExpired?: number
@@ -25,4 +25,10 @@ export interface User {
     lastLoginTime?: string
     createUser?: string
     editUser?: string
+}
+
+export interface IPassword {
+    oldPassword: string,
+    newPassword: string,
+    confirmPassword: string
 }
