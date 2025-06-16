@@ -1,0 +1,1 @@
+import{Y as a}from"./index-CO4_tK06.js";async function e(e,n){const t=new URLSearchParams;t.append("page",String(e)),t.append("pageSize",String(n));try{return a.get("/customer",{params:t})}catch(r){console.log(r)}}async function n(e){try{return a.get(`/customer/${e}`)}catch(n){console.log(n)}}export{n as a,e as g};

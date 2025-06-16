@@ -1,0 +1,1 @@
+import{aK as a,r as e}from"./index-CO4_tK06.js";const t=a("pagination",(()=>{const a=e({page:1,pageSize:10,total:0}),t=e=>{a.value.page=e},g=undefined,n=()=>{a.value={page:1,pageSize:10,total:0}};return{pagination:a,setPage:t,getPage:()=>a.value.page,resetPagination:n}}));export{t as u};
