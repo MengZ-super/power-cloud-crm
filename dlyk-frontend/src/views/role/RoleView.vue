@@ -238,7 +238,7 @@ const handleDel = async (id:number) => {
  * 授权
  */
 const handlePermission = (id:number) => {
-// todo 2025年6月9日
+  console.log('授权',id)
 }
 
 onMounted(() => {

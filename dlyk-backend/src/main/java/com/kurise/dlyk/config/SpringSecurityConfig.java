@@ -55,8 +55,20 @@ public class SpringSecurityConfig {
                             .failureHandler(myAuthenticationFailureHandler);
                 })
                 .authorizeHttpRequests((authorize) -> {
-                    authorize.requestMatchers(Constants.LOGIN_URI).permitAll()
-                            .anyRequest().authenticated(); // 其它任何请求都需要登录后才能访问
+                    authorize.requestMatchers(
+                                    Constants.LOGIN_URI,
+                                    // 单独列出所有需要放行的 Knife4j 相关路径
+                                    "/doc.html",
+                                    "/v3/api-docs",
+                                    "/v3/api-docs/**",
+                                    "/swagger-ui/**",
+                                    "/swagger-ui.html",
+                                    "/swagger-resources",
+                                    "/swagger-resources/**",
+                                    "/webjars/**",
+                                    "/favicon.ico"
+                            ).permitAll()
+                            .anyRequest().authenticated();
                 })
                 // 禁用跨站请求伪造【默认防护方式不适用于现代架构所以禁用，而且前端每次请求都要手动处理 _csrf Token，增加复杂度】
                 .csrf(AbstractHttpConfigurer::disable)

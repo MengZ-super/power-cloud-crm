@@ -1,29 +1,29 @@
 package com.kurise.dlyk.result;
 
 import com.kurise.dlyk.enums.CodeEnum;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
 
 import java.io.Serializable;
 
-/**
- * 统一封装web层向前端页面返回的结果
- */
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 @Data
+@Schema(description = "统一响应结果")
 public class ResponseResult implements Serializable {
     private static final long serialVersionUID = 1L;
 
-    // 表示返回的结果码，比如200成功，500失败
+    @Schema(description = "响应状态码", example = "200", required = true)
     private int code;
 
-    // 表示返回的结果信息，比如 用户登录状态失效了，请求参数格式有误.......
+    @Schema(description = "响应消息", example = "操作成功")
     private String msg;
 
-    // 表示返回的结果数据，数据可能是一个对象，也可以是一个List集合.....
+    @Schema(description = "响应数据")
     private Object data;
 
+    @Schema(description = "成功响应(无数据)")
     public static ResponseResult OK() {
         return ResponseResult.builder()
                 .code(CodeEnum.OK.getCode())
@@ -31,6 +31,7 @@ public class ResponseResult implements Serializable {
                 .build();
     }
 
+    @Schema(description = "自定义成功响应")
     public static ResponseResult OK(int code, String msg) {
         return ResponseResult.builder()
                 .code(code)
@@ -38,6 +39,7 @@ public class ResponseResult implements Serializable {
                 .build();
     }
 
+    @Schema(description = "成功响应(带数据)")
     public static ResponseResult OK(Object data) {
         return ResponseResult.builder()
                 .code(CodeEnum.OK.getCode())
@@ -46,6 +48,7 @@ public class ResponseResult implements Serializable {
                 .build();
     }
 
+    @Schema(description = "枚举定义的成功响应")
     public static ResponseResult OK(CodeEnum codeEnum) {
         return ResponseResult.builder()
                 .code(CodeEnum.OK.getCode())
@@ -53,6 +56,7 @@ public class ResponseResult implements Serializable {
                 .build();
     }
 
+    @Schema(description = "失败响应(默认)")
     public static ResponseResult FAIL() {
         return ResponseResult.builder()
                 .code(CodeEnum.FAIL.getCode())
@@ -60,6 +64,7 @@ public class ResponseResult implements Serializable {
                 .build();
     }
 
+    @Schema(description = "自定义失败响应")
     public static ResponseResult FAIL(String msg) {
         return ResponseResult.builder()
                 .code(CodeEnum.FAIL.getCode())
@@ -67,6 +72,7 @@ public class ResponseResult implements Serializable {
                 .build();
     }
 
+    @Schema(description = "枚举定义的失败响应")
     public static ResponseResult FAIL(CodeEnum codeEnum) {
         return ResponseResult.builder()
                 .code(codeEnum.getCode())
@@ -74,4 +80,3 @@ public class ResponseResult implements Serializable {
                 .build();
     }
 }
-

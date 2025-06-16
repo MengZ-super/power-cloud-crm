@@ -1,28 +1,22 @@
 package com.kurise.dlyk.dto.request;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.util.Date;
 
-/**
- * 线索转换客户DTO
- */
 @Data
+@Schema(description = "线索转换客户DTO")
 public class ClueToCustomerDTO {
-    /**
-     * 线索Id
-     */
+    @Schema(description = "线索ID", example = "1", required = true)
     private Integer clueId;
-    /**
-     * 意向产品编号
-     */
+
+    @Schema(description = "意向产品编号", example = "1001", required = true)
     private Integer product;
-    /**
-     * 客户描述
-     */
+
+    @Schema(description = "客户描述", example = "高净值客户，意向强烈")
     private String description;
-    /**
-     * 下次联系时间
-     */
+
+    @Schema(description = "下次联系时间", example = "2023-12-31 14:00:00")
     private Date nextContactTime;
 }

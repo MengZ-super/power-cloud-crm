@@ -4,6 +4,7 @@ import java.io.Serializable;
 import java.util.List;
 
 import com.baomidou.mybatisplus.annotation.TableField;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
@@ -11,31 +12,21 @@ import lombok.Data;
  * t_dic_type
  */
 @Data
+@Schema(description = "字典类型实体")
 public class TDicType implements Serializable {
-    /**
-     * 主键，自动增长，字典类型ID
-     */
+    @Schema(description = "主键，自动增长，字典类型ID", example = "1")
     private Integer id;
 
-    /**
-     * 字典类型代码
-     */
+    @Schema(description = "字典类型代码", example = "gender", required = true)
     private String typeCode;
 
-    /**
-     * 字典类型名称
-     */
+    @Schema(description = "字典类型名称", example = "性别", required = true)
     private String typeName;
 
-    /**
-     * 备注
-     */
+    @Schema(description = "备注信息", example = "性别字典类型")
     private String remark;
 
-    /**
-     *
-     * 字典值集合
-     */
+    @Schema(description = "关联的字典值集合")
     @TableField(exist = false)
     private List<TDicValue> dicValues;
 

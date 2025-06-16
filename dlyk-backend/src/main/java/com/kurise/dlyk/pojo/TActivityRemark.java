@@ -6,6 +6,7 @@ import java.util.Date;
 import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableLogic;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
@@ -13,50 +14,34 @@ import lombok.Data;
  * t_activity_remark
  */
 @Data
+@Schema(description = "市场活动备注实体")
 public class TActivityRemark implements Serializable {
-    /**
-     * 主键，自动增长，活动备注ID
-     */
+    @Schema(description = "主键，自动增长，活动备注ID", example = "1")
     private Integer id;
 
-    /**
-     * 活动ID
-     */
+    @Schema(description = "关联的活动ID", example = "1001", required = true)
     private Integer activityId;
 
-    /**
-     * 备注内容
-     */
+    @Schema(description = "备注内容", example = "需要重点跟进该活动", required = true)
     private String noteContent;
 
-    /**
-     * 备注创建时间
-     */
+    @Schema(description = "备注创建时间", example = "2023-01-01 12:00:00")
     @TableField(fill = FieldFill.INSERT)
     private Date createTime;
 
-    /**
-     * 备注创建人
-     */
+    @Schema(description = "备注创建人ID", example = "1001")
     @TableField(fill = FieldFill.INSERT)
     private Integer createBy;
 
-    /**
-     * 备注编辑时间
-     */
+    @Schema(description = "备注编辑时间", example = "2023-01-02 14:30:00")
     @TableField(fill = FieldFill.INSERT_UPDATE)
     private Date editTime;
 
-    /**
-     * 备注编辑人
-     */
+    @Schema(description = "备注编辑人ID", example = "1002")
     @TableField(fill = FieldFill.INSERT_UPDATE)
     private Integer editBy;
 
-    /**
-     * 逻辑删除
-     * 删除状态（0或者null正常，1删除）
-     */
+    @Schema(description = "逻辑删除标志(0-未删除,1-已删除)", example = "0")
     @TableLogic
     private Integer deleted;
 

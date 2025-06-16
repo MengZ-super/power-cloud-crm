@@ -23,7 +23,12 @@ const fetchDicTypeDataList = async (page: number) => {
 const handlePageChange = (page: number) => {
   fetchDicTypeDataList(page)
 }
-
+const handleEdit = (id: number) => {
+  console.log('id', id)
+}
+const handleDel = (id: number) => {
+  console.log('id', id)
+}
 onMounted(() => {
   fetchDicTypeDataList(page.value)
 })

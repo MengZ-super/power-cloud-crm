@@ -19,8 +19,8 @@ const fetchData = async () => {
     const res = await getSystemInfoList(1, 10)
     tableData.value = res.data.records
     pagination.value.total = res.data.total
-  } catch (e) {
-    messageTip(e.message, "error")
+  } catch (e:any) {
+    messageTip(e, "error")
   } finally {
     loading.value = false
   }
@@ -41,7 +41,6 @@ onMounted(() => {
         border
         stripe
         class="custom-table"
-        @sort-change="handleSortChange"
         :preserve-expanded-content="preserveExpanded"
     >
       <!-- 展开行内容 -->

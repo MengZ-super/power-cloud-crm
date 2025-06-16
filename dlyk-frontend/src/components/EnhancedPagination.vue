@@ -43,7 +43,6 @@
 
 <script lang="ts" setup>
 import { computed, ref, watch } from 'vue'
-import type { PaginationProps } from 'element-plus'
 
 const props = withDefaults(defineProps<{
   modelValue: number // 当前页码
@@ -110,16 +109,18 @@ const handleSizeChange = (size: number) => {
 
 // 处理上一页点击
 const handlePrevClick = (page: number) => {
+  console.log(page);
   emitPageChange()
 }
 
 // 处理下一页点击
 const handleNextClick = (page: number) => {
+  console.log(page);
   emitPageChange()
 }
 
 // 处理跳转输入框变化
-const handleJumperChange = (value: number) => {
+const handleJumperChange = (value: any) => {
   if (value && value >= 1 && value <= totalPages.value) {
     handleCurrentChange(value)
   }

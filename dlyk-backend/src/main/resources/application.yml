@@ -11,15 +11,15 @@ spring:
     password: iArT3GyiapNfjMXD
   # 数据源配置
   hikari:
-    #最大连接数，默认是10
+    # 最大连接数，默认是10
     maximum-pool-size: 30
-    #最小空闲连接，默认是10
+    # 最小空闲连接，默认是10
     minimum-idle: 30
-    #等待连接池分配连接的最大时长，超过该时长还没有可用连接则发生超时异常（单位毫秒）
+    # 等待连接池分配连接的最大时长，超过该时长还没有可用连接则发生超时异常（单位毫秒）
     connection-timeout: 5000
-    #空闲连接的最大时长，空闲多久就被释放回收，设置为0不让连接回收
+    # 空闲连接的最大时长，空闲多久就被释放回收，设置为0不让连接回收
     idle-timeout: 0
-    #一个连接的最大生命时间，超过该时间还没有使用就回收掉（单位毫秒），最好不要超过8小时
+    # 一个连接的最大生命时间，超过该时间还没有使用就回收掉（单位毫秒），最好不要超过8小时
     max-lifetime: 18000000
   # redis配置 没有设置密码
   data:
@@ -50,15 +50,53 @@ mybatis-plus:
   mapper-locations: classpath*:/mapper/**/*.xml
   global-config:
     db-config:
-      #逻辑删除字段
+      # 逻辑删除字段
       logic-delete-field: deleted
-      #逻辑已删除值
+      # 逻辑已删除值
       logic-delete-value: 1
-      #逻辑未删除值
+      # 逻辑未删除值
       logic-not-delete-value: 0
 
-#定义定时任务的调度时间
+# 定义定时任务的调度时间
 project:
   task:
     cron: '* */5 * * * *'
     delay: 1800000
+
+# springdoc-openapi项目访问访问地址: http://127.0.0.1:8090/doc.html
+springdoc:
+  # 展开 DTO参数，默认是false，需要设置为true
+  default-flat-param-object: true
+  swagger-ui:
+    path: /swagger-ui.html
+    # path: 配置swagger-ui.html/UI界面的访问路径,默认为/swagger-ui.html
+    tags-sorter: alpha
+    # tags-sorter: 接口文档中的tags排序规则,默认为alpha,可选值为alpha(按字母顺序排序)或as-is(按照在代码中定义的顺序排序)
+    operations-sorter: alpha
+
+  api-docs:
+    path: /v3/api-docs
+    # path: 配置api-docs的访问路径,默认为/v3/api-docs
+
+  group-configs:
+    # group-configs: 配置分组信息
+    - group: 'default'
+      # group: 分组名称
+      paths-to-match: '/**'
+      # paths-to-match: 配置要匹配的路径,默认为/**
+      packages-to-scan: com.kurise.dlyk.controller
+      # packages-to-scan: 配置要扫描的包的路径,直接配置为Controller类所在的包名即可
+
+# knife4j项目访问访问地址:http://localhost:8090/doc.html#/home
+knife4j:
+  enable: true
+  # 设置为true以启用Knife4j增强功能,这将再应用程序中启用Knife4j UI
+  setting:
+    swagger-model-name: 实体类列表
+    ui-config:
+      default-expand-request-params: true
+    # language: 设置Knife4j UI的语言,默认为zh_cn,可选值为zh_cn或en
+    language: zh_cn
+  # 开启生产环境屏蔽
+  production: false
+

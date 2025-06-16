@@ -3,6 +3,7 @@ package com.kurise.dlyk.pojo;
 import java.io.Serializable;
 
 import com.baomidou.mybatisplus.annotation.TableField;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -12,31 +13,22 @@ import lombok.NoArgsConstructor;
  */
 @NoArgsConstructor
 @Data
+@Schema(description = "字典值实体")
 public class TDicValue implements Serializable {
-    /**
-     * 主键，自动增长，字典值ID
-     */
+    @Schema(description = "主键，自动增长，字典值ID", example = "1")
     private Integer id;
 
-    /**
-     * 字典类型代码
-     */
+    @Schema(description = "字典类型代码", example = "gender", required = true)
     private String typeCode;
 
-    /**
-     * 字典值
-     */
+    @Schema(description = "字典值", example = "1", required = true)
     private String typeValue;
 
-    /**
-     * 字典值排序
-     */
+    @Schema(description = "排序值", example = "1")
     @TableField("`order`")
     private Integer order;
 
-    /**
-     * 备注
-     */
+    @Schema(description = "备注信息", example = "性别-男")
     private String remark;
 
     private static final long serialVersionUID = 1L;

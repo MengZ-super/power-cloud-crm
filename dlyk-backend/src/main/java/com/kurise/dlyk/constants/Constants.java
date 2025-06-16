@@ -50,4 +50,8 @@ public class Constants {
     public static final String CUSTOMER = "客户";
     public static final String DEAL = "成交";
     public static final String TRANSACTION = "交易";
-}
+    public static final String KNIFE4J = "/doc.html/**";
+    public static final String API_DOCS = "/v3/api-docs/**";
+    public static final String WEBJARS = " /webjars/**";
+
+ }

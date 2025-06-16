@@ -3,5 +3,5 @@ export interface Permission {
     name: string;
     icon: string;
     url: string;
-    subPermissionList?: Permission[];
+    subPermissionList?: any[];
 }

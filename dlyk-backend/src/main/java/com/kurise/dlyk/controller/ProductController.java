@@ -4,73 +4,58 @@ import com.kurise.dlyk.dto.query.BasePageQueryDto;
 import com.kurise.dlyk.dto.request.ProductAddOrUpdateDTO;
 import com.kurise.dlyk.result.ResponseResult;
 import com.kurise.dlyk.service.ProductService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/product")
+@Tag(name = "产品管理")
 public class ProductController {
 
     @Autowired
     private ProductService productService;
 
-    /**
-     * 获取产品名称下拉框数据
-     *
-     * @return
-     */
     @GetMapping("/nameOptions")
+    @Operation(summary = "获取产品名称下拉选项")
     public ResponseResult getNameOptions() {
         return productService.getNameOptions();
     }
 
-    /**
-     * 分页查询
-     *
-     * @return
-     */
     @GetMapping
-    public ResponseResult list(BasePageQueryDto dto) {
+    @Operation(summary = "分页查询产品列表")
+    public ResponseResult list(
+            @Parameter(description = "分页查询参数", required = true) BasePageQueryDto dto) {
         return productService.listByPage(dto);
     }
 
-    /**
-     * 根据Id单个查询
-     *
-     * @return
-     */
     @GetMapping("/{id}")
-    public ResponseResult getById(@PathVariable Integer id) {
+    @Operation(summary = "根据ID获取产品详情")
+    public ResponseResult getById(
+            @PathVariable @Parameter(description = "产品ID", example = "1", required = true) Integer id) {
         return productService.getProductById(id);
     }
 
-    /**
-     * 新增产品
-     *
-     * @return
-     */
     @PostMapping
-    public ResponseResult add(@RequestBody ProductAddOrUpdateDTO dto) {
+    @Operation(summary = "新增产品")
+    public ResponseResult add(
+            @RequestBody @Parameter(description = "产品信息", required = true) ProductAddOrUpdateDTO dto) {
         return productService.addProduct(dto);
     }
 
-    /**
-     * 单个删除产品
-     *
-     * @return
-     */
     @DeleteMapping("/{id}")
-    public ResponseResult delete(@PathVariable Integer id) {
+    @Operation(summary = "删除产品")
+    public ResponseResult delete(
+            @PathVariable @Parameter(description = "产品ID", example = "1", required = true) Integer id) {
         return productService.deleteProduct(id);
     }
 
-    /**
-     * 更新产品信息
-     *
-     * @return
-     */
     @PutMapping
-    public ResponseResult update(@RequestBody ProductAddOrUpdateDTO dto) {
+    @Operation(summary = "更新产品信息")
+    public ResponseResult update(
+            @RequestBody @Parameter(description = "产品信息", required = true) ProductAddOrUpdateDTO dto) {
         return productService.updateProduct(dto);
     }
 }

@@ -5,68 +5,53 @@ import com.kurise.dlyk.dto.request.ActivityRemarkDTO;
 import com.kurise.dlyk.pojo.TActivityRemark;
 import com.kurise.dlyk.result.ResponseResult;
 import com.kurise.dlyk.service.ActivityRemarkService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-// todo 2025年4月30日 添加逻辑删除
 @RestController
 @RequestMapping("/activity/remark")
+@Tag(name = "活动备注管理")
 public class ActivityRemarkController {
 
     @Autowired
     private ActivityRemarkService activityRemarkService;
 
-    /**
-     * 添加活动备注
-     *
-     * @param activityRemark
-     * @return
-     */
     @PostMapping
-    public ResponseResult addActivityRemark(@RequestBody TActivityRemark activityRemark) {
+    @Operation(summary = "添加活动备注")
+    public ResponseResult addActivityRemark(
+            @RequestBody @Parameter(description = "活动备注信息", required = true) TActivityRemark activityRemark) {
         return activityRemarkService.addActivityRemark(activityRemark);
     }
 
-    /**
-     * 分页查询活动备注列表
-     *
-     * @param dto
-     * @return 只能看到当前活动的备注 且只能查看自己的备注（即当前登录用户 备注人是当前登录用户）
-     */
     @GetMapping
-    public ResponseResult getActivityRemarkList(ActivityRemarkPageQueryDto dto) {
+    @Operation(summary = "分页查询活动备注列表",
+            description = "只能看到当前活动的备注且只能查看自己的备注（即当前登录用户 备注人是当前登录用户）")
+    public ResponseResult getActivityRemarkList(
+            @Parameter(description = "分页查询参数", required = true) ActivityRemarkPageQueryDto dto) {
         return activityRemarkService.getActivityRemarkList(dto);
     }
 
-    /**
-     * 根据备注id查询活动备注
-     *
-     * @param id
-     * @return
-     */
     @GetMapping("/{id}")
-    public ResponseResult getActivityRemarkById(@PathVariable("id") Integer id) {
+    @Operation(summary = "根据备注ID查询活动备注")
+    public ResponseResult getActivityRemarkById(
+            @PathVariable("id") @Parameter(description = "备注ID", required = true) Integer id) {
         return activityRemarkService.getActivityRemarkById(id);
     }
 
-    /**
-     * 修改活动备注
-     * @param dto
-     * @return
-     */
     @PutMapping
-    public ResponseResult updateActivityRemark(@RequestBody ActivityRemarkDTO dto) {
+    @Operation(summary = "修改活动备注")
+    public ResponseResult updateActivityRemark(
+            @RequestBody @Parameter(description = "活动备注信息", required = true) ActivityRemarkDTO dto) {
         return activityRemarkService.updateActivityRemark(dto);
     }
 
-    /**
-     * 删除活动备注
-     * @param id
-     * @return
-     */
     @DeleteMapping("/{id}")
-    public ResponseResult deleteActivityRemark(@PathVariable("id") Integer id) {
+    @Operation(summary = "删除活动备注")
+    public ResponseResult deleteActivityRemark(
+            @PathVariable("id") @Parameter(description = "备注ID", required = true) Integer id) {
         return activityRemarkService.deleteActivityRemark(id);
     }
-
 }

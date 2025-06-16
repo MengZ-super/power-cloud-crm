@@ -37,10 +37,22 @@ public class TokenVerifyFilterConfig extends OncePerRequestFilter {
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
-        // 1. 如果是登录请求，直接放行；
-        if (request.getRequestURI().equals(Constants.LOGIN_URI)) {
+
+        String requestURI = request.getRequestURI();
+        // 使用明确的路径检查
+        if (requestURI.equals(Constants.LOGIN_URI) ||
+                requestURI.equals("/doc.html") ||
+                requestURI.equals("/favicon.ico") ||
+                requestURI.startsWith("/webjars/") ||
+                requestURI.startsWith("/swagger-ui/") ||
+                requestURI.startsWith("/swagger-resources/") ||
+                requestURI.equals("/v3/api-docs") ||
+                requestURI.startsWith("/v3/api-docs/") ||
+                requestURI.equals("/swagger-ui.html")) {
             filterChain.doFilter(request, response);
+            return;
         }
+        //
         // 2. 否则从请求头中拿到token；
         else {
             String token = null;

@@ -1,5 +1,6 @@
 package com.kurise.dlyk.dto.request;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
 
@@ -8,107 +9,66 @@ import java.math.BigDecimal;
 import java.util.Date;
 
 @Data
+@Schema(description = "新增线索DTO")
 public class ClueAddDTO implements Serializable {
-    /**
-     * 主键，自动增长，线索ID
-     */
+    @Schema(description = "线索ID（自动增长）", example = "1")
     private Integer id;
 
-    /**
-     * 线索所属人ID
-     */
+    @Schema(description = "线索所属人ID", example = "101", required = true)
     private Integer ownerId;
 
-    /**
-     * 活动ID
-     */
+    @Schema(description = "关联活动ID", example = "5")
     private Integer activityId;
 
-    /**
-     * 姓名
-     */
+    @Schema(description = "姓名", example = "张三", required = true)
     private String fullName;
 
-    /**
-     * 称呼
-     */
+    @Schema(description = "称呼（字典值）", example = "1")
     private Integer appellation;
 
-    /**
-     * 手机号
-     */
+    @Schema(description = "手机号", example = "13800138000", required = true)
     private String phone;
 
-    /**
-     * 微信号
-     */
+    @Schema(description = "微信号", example = "wx123456")
     private String weixin;
 
-    /**
-     * QQ号
-     */
+    @Schema(description = "QQ号", example = "123456789")
     private String qq;
 
-    /**
-     * 邮箱
-     */
+    @Schema(description = "邮箱", example = "example@email.com")
     private String email;
 
-    /**
-     * 年龄
-     */
+    @Schema(description = "年龄", example = "30")
     private Integer age;
 
-    /**
-     * 职业
-     */
+    @Schema(description = "职业", example = "工程师")
     private String job;
 
-    /**
-     * 年收入
-     */
+    @Schema(description = "年收入（万元）", example = "20.5")
     private BigDecimal yearIncome;
 
-    /**
-     * 地址
-     */
+    @Schema(description = "地址", example = "北京市朝阳区")
     private String address;
 
-    /**
-     * 是否需要贷款（0不需要，1需要）
-     */
+    @Schema(description = "是否需要贷款（0不需要，1需要）", example = "1")
     private Integer needLoan;
 
-    /**
-     * 意向状态
-     */
+    @Schema(description = "意向状态（字典值）", example = "2")
     private Integer intentionState;
 
-    /**
-     * 意向产品
-     */
+    @Schema(description = "意向产品（字典值）", example = "3")
     private Integer intentionProduct;
 
-    /**
-     * 线索状态
-     */
+    @Schema(description = "线索状态（字典值）", example = "1")
     private Integer state;
 
-    /**
-     * 线索来源
-     */
+    @Schema(description = "线索来源（字典值）", example = "4")
     private Integer source;
 
-    /**
-     * 线索描述
-     */
+    @Schema(description = "线索描述", example = "对产品A非常感兴趣")
     private String description;
 
-    /**
-     * 下次联系时间
-     *
-     * 前端提交过来了一个string的日期，后端使用Date接收，那么需要加个注解转换一下
-     */
+    @Schema(description = "下次联系时间", example = "2023-12-31 14:00:00")
     @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date nextContactTime;
 }

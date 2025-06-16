@@ -5,16 +5,17 @@ import com.kurise.dlyk.pojo.TDicValue;
 import com.kurise.dlyk.result.ResponseResult;
 import com.kurise.dlyk.service.DicTypeService;
 import com.kurise.dlyk.service.DicValueService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-/**
- * 字典值控制器
- */
 @RestController
 @RequestMapping("/dicValue")
+@Tag(name = "字典值管理")
 public class DicValueController {
 
     @Autowired
@@ -23,36 +24,30 @@ public class DicValueController {
     @Autowired
     private DicValueService dicValueService;
 
-    /**
-     * 根据字典类型查询对应的字典值，比如 intentionState这个字典类型 有三个值 分别是有意向、无意向、意向不明
-     *
-     * @param typeCode
-     * @return
-     */
     @GetMapping("/{typeCode}")
-    public ResponseResult getDicValueByName(@PathVariable String typeCode) {
+    @Operation(summary = "根据字典类型查询字典值")
+    public ResponseResult getDicValueByName(
+            @PathVariable @Parameter(description = "字典类型代码", example = "intentionState", required = true)
+            String typeCode) {
         List<TDicValue> dicValuesByType = dicTypeService.getDicValuesByType(typeCode);
         return ResponseResult.OK(dicValuesByType);
     }
 
-    /**
-     * 给定字典代码 查询字典值的所有数据+分页
-     * @param typeCode
-     * @return
-     */
     @GetMapping("/typeCode")
-    public ResponseResult getDicValueByTypeCode(String typeCode,BasePageQueryDto dto) {
-        return dicValueService.getDicValueByTypeCode(typeCode,dto);
+    @Operation(summary = "根据字典代码分页查询字典值")
+    public ResponseResult getDicValueByTypeCode(
+            @Parameter(description = "字典类型代码", example = "intentionState", required = true)
+            String typeCode,
+            @Parameter(description = "分页查询参数", required = true)
+            BasePageQueryDto dto) {
+        return dicValueService.getDicValueByTypeCode(typeCode, dto);
     }
 
-
-    /**
-     * 分页查询
-     * @param dto
-     * @return
-     */
     @GetMapping
-    public ResponseResult list(BasePageQueryDto dto) {
+    @Operation(summary = "分页查询所有字典值")
+    public ResponseResult list(
+            @Parameter(description = "分页查询参数", required = true)
+            BasePageQueryDto dto) {
         return dicValueService.listByPage(dto);
     }
 }

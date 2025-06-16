@@ -2,89 +2,62 @@ package com.kurise.dlyk.controller;
 
 import com.kurise.dlyk.result.ResponseResult;
 import com.kurise.dlyk.service.StatisticService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-/**
- * 概览数据Controller
- *
- * @author admin
- */
 @RestController
 @RequestMapping("/statistic")
+@Tag(name = "数据统计")
 public class StatisticController {
     @Autowired
     private StatisticService statisticService;
 
-    /**
-     * 获取概览数据
-     *
-     * @return
-     */
     @GetMapping("/summary")
+    @Operation(summary = "获取概览数据")
     public ResponseResult getSummary() {
         return statisticService.getSummary();
     }
 
-    /**
-     * 获取销售漏斗数据
-     *
-     * @return
-     */
     @GetMapping("/saleFunnelData")
+    @Operation(summary = "获取销售漏斗数据")
     public ResponseResult getSaleFunnelData() {
         return statisticService.getSaleFunnelData();
     }
 
-    /**
-     * 获取线索来源数据饼状图
-     *
-     * @return
-     */
     @GetMapping("/clueSourcePieData")
+    @Operation(summary = "获取线索来源饼图数据")
     public ResponseResult getClueSourceData() {
         return statisticService.getClueSourceData();
     }
 
-    /**
-     * 获取市场活动柱状图数据
-     *
-     * @return
-     */
     @GetMapping("/marketActivityBarData")
+    @Operation(summary = "获取市场活动柱状图数据")
     public ResponseResult getMarketActivityBarData() {
         return statisticService.getMarketActivityBarData();
     }
 
-    /**
-     * 获取线索折线图数据
-     *
-     * @return
-     */
     @GetMapping("/clueLineChartData")
-    public ResponseResult getClueLineChartData(@RequestParam("yearMonth") String yearMonth) {
+    @Operation(summary = "获取线索折线图数据")
+    public ResponseResult getClueLineChartData(
+            @RequestParam @Parameter(description = "年月(格式:YYYY-MM)", example = "2023-01", required = true)
+            String yearMonth) {
         return statisticService.getClueLineChartData(yearMonth);
     }
 
-    /**
-     * 获取客户数据柱状图数据
-     *
-     * @return
-     */
     @GetMapping("/customerBarChartData")
+    @Operation(summary = "获取客户柱状图数据")
     public ResponseResult getCustomerBarChartData() {
         return statisticService.getCustomerBarChartData();
     }
 
-    /**
-     * 获取交易数据条形图数据
-     *
-     * @return
-     */
     @GetMapping("/tranBarChartData")
+    @Operation(summary = "获取交易条形图数据")
     public ResponseResult getTranBarChartData() {
         return statisticService.getTranBarChartData();
     }

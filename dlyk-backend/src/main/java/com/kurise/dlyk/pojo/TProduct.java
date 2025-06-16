@@ -6,6 +6,7 @@ import java.util.Date;
 
 import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.TableField;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -15,58 +16,39 @@ import lombok.NoArgsConstructor;
  */
 @NoArgsConstructor
 @Data
+@Schema(description = "产品实体")
 public class TProduct implements Serializable {
-    /**
-     * 主键，自动增长，线索ID
-     */
+    @Schema(description = "主键，自动增长，产品ID", example = "1")
     private Integer id;
 
-    /**
-     * 产品名称
-     */
+    @Schema(description = "产品名称", example = "豪华SUV", required = true)
     private String name;
 
-    /**
-     * 官方指导起始价
-     */
+    @Schema(description = "官方指导起始价(万元)", example = "30.5", required = true)
     private BigDecimal guidePriceS;
 
-    /**
-     * 官方指导最高价
-     */
+    @Schema(description = "官方指导最高价(万元)", example = "45.8", required = true)
     private BigDecimal guidePriceE;
 
-    /**
-     * 经销商报价
-     */
+    @Schema(description = "经销商报价(万元)", example = "42.0")
     private BigDecimal quotation;
 
-    /**
-     * 状态 0在售 1售罄
-     */
+    @Schema(description = "产品状态(0-在售,1-售罄)", example = "0", required = true)
     private Integer state;
 
-    /**
-     * 创建时间
-     */
+    @Schema(description = "创建时间", example = "2023-01-01 12:00:00")
     @TableField(fill = FieldFill.INSERT_UPDATE)
     private Date createTime;
 
-    /**
-     * 创建人
-     */
+    @Schema(description = "创建人ID", example = "1001")
     @TableField(fill = FieldFill.INSERT_UPDATE)
     private Integer createBy;
 
-    /**
-     * 编辑时间
-     */
+    @Schema(description = "编辑时间", example = "2023-01-02 14:30:00")
     @TableField(fill = FieldFill.UPDATE)
     private Date editTime;
 
-    /**
-     * 编辑人
-     */
+    @Schema(description = "编辑人ID", example = "1002")
     @TableField(fill = FieldFill.UPDATE)
     private Integer editBy;
 
