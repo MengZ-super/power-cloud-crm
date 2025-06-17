@@ -6,9 +6,9 @@ spring:
   #  数据库配置
   datasource:
     driver-class-name: com.mysql.jdbc.Driver
-    url: jdbc:mysql://8.138.188.16:3306/dlyk?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai
+    url: jdbc:mysql://${aliyun.ip}/dlyk?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai
     username: root
-    password: 6pa5GiNnDrw4ZLZ8
+    password: your password
   # 数据源配置
   hikari:
     #最大连接数，默认是10
@@ -24,7 +24,7 @@ spring:
   # redis配置 没有设置密码
   data:
     redis:
-      host: 8.138.188.16
+      host: ${aliyun.ip}
       port: 6379
       database: 0
       connect-timeout: 5000ms
@@ -61,3 +61,6 @@ project:
   task:
     cron: '* */5 * * * *'
     delay: 180000
+
+aliyun:
+  ip: xxxxx
