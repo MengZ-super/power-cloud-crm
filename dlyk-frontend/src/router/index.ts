@@ -106,7 +106,8 @@ const routes: Array<RouteRecordRaw> = [
 ];
 
 const router = createRouter({
-    history: createWebHistory(),
+    // 路由模式
+    history: createWebHistory(import.meta.env.VITE_BROWSER_BASE_URL),
     routes,
 });
 

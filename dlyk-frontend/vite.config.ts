@@ -11,19 +11,21 @@ export default defineConfig(({mode}) => {
     // 获取环境变量 process.cwd()是获取node的工作目录
     const env = loadEnv(mode, process.cwd());
     return {
+        // /dlyk
+        base: env.VITE_BROWSER_BASE_URL,
         // 服务器设置
         server: {
             // 代理设置
             proxy: {
                 // 拦截 /api 开头的请求
-                [env.VITE_API_PREFIX]: {
+                '/dlyk/api': {
                     // 代理到后端地址 http://127.0.0.1:8090
                     target: env.VITE_API_BASE_URL,
                     // 允许跨域 后端也要配置跨域
                     changeOrigin: true,
                     // 访问后端时去掉 /api
-                    // rewrite: (path) => path.replace(/^\/api/, ""),
-                    rewrite: (path) => path.replace(new RegExp(`^${env.VITE_API_PREFIX}`), ''),
+                    rewrite: (path) => path.replace(/^\/dlyk\/api/, ''),
+                    // rewrite: (path) => path.replace(new RegExp(`^${env.VITE_API_PREFIX}`), ''),
                 },
             },
             hmr: true,// 禁用 HMR 覆盖层，有时能解决奇怪的路由问题
